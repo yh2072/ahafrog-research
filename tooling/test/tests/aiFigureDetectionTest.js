@@ -4,7 +4,7 @@
 // page needing an SVG filter threw in the DOM-less worker, the empty result
 // was cached, and the cache was believed from then on.
 describe("Ahafrog.AI.MainFigures detection failures", function () {
-	var item, attachment;
+	var item, attachment, prepare;
 	let MF = () => Ahafrog.AI.MainFigures;
 
 	// A one-page PDF with a luminosity soft mask, which pdf.js draws through a
@@ -34,11 +34,15 @@ describe("Ahafrog.AI.MainFigures detection failures", function () {
 	}
 
 	beforeEach(async function () {
+		// Importing a file also prepares it in the background, which runs the
+		// detector on it and would be joined by the calls below
+		prepare = sinon.stub(Ahafrog.AI.Prepare, 'enqueue');
 		item = await createDataObject('item');
 		attachment = await importFileAttachment('test.pdf', { parentID: item.id });
 	});
 
 	afterEach(async function () {
+		prepare.restore();
 		await item.eraseTx();
 	});
 
