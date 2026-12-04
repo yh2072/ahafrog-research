@@ -1,0 +1,67 @@
+%% Nature-style preprint (nature class, from TeX Live). The class is a
+%% community one, not Nature's own: it follows their manuscript layout --
+%% double spacing, superscript citations, Methods and addendum at the end.
+%% Check the journal's own guide before you submit:
+%% https://www.nature.com/nature/for-authors/formatting-guide
+\documentclass{nature}
+
+\usepackage{graphicx}
+
+\title{A Title That Says What You Found}
+
+\author{First Author$^{1}$ \& Second Author$^{2}$}
+
+\begin{document}
+
+\maketitle
+
+\begin{affiliations}
+	\item Department of Psychology, Example University, City, Country.
+	\item Institute of Example Studies, City, Country.
+\end{affiliations}
+
+\begin{abstract}
+	One paragraph for the whole paper: what is known, what was missing, what
+	you did, what you found, and what it changes. Nature asks for about 150
+	words and no citations here.
+\end{abstract}
+
+The body opens where the abstract left off: the state of the field, the gap,
+and your approach\cite{knuth1984texbook}. Citations are superscripts and your
+project's references are in \texttt{refs.bib}.
+
+Then the result itself, in the order a reader needs it, with the figures
+carrying the evidence (Figure~\ref{fig:example}).
+
+Close on what the finding means and what it does not settle\cite{lamport1994latex}.
+
+\begin{methods}
+	Everything another group would need to repeat the work: materials,
+	procedure, analysis, and the statistics as they were planned.
+
+	\subsection{Data analysis.}
+	The model, fitted as
+	\begin{equation}
+		y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+		\label{eq:model}
+	\end{equation}
+\end{methods}
+
+\bibliographystyle{naturemag}
+\bibliography{refs,sample}
+
+\begin{addendum}
+	\item Who helped, and who paid for it.
+	\item[Competing Interests] The authors declare no competing interests.
+	\item[Correspondence] Correspondence and requests for materials should be
+		addressed to First Author (first.author@example.org).
+\end{addendum}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\end{document}

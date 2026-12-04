@@ -1,0 +1,143 @@
+// Ahafrog "Pastel" colour maps -- the Zotero-side half of the design system.
+//
+// Two maps feed the app and they answer different questions. These bind
+// *Zotero's own* token vocabulary (--fill-*, --color-*, --accent-*), which the
+// library chrome, item tree, collection tree and panes all read, so changing
+// them repaints the main window. The semantic --af-* layer lives in
+// features/capture/shared/theme/af-tokens.css and is what the AI/creative
+// surfaces and the iframe hosts read. Keep the two agreeing: the hexes below are
+// the same six pastels (Sky, Butter, Pink, Lavender, Matcha, Tangerine).
+//
+// Light and dark are separate maps because Zotero's Appearance setting
+// (automatic / light / dark) reaches CSS as prefers-color-scheme; _ahafrog.scss
+// emits each map under its media query.
+//
+// Consumed by themes/_ahafrog.scss and, separately, by scss/ahafrog-reader.scss
+// for the PDF reader, which runs in its own document and needs them emitted again.
+//
+// Tags deliberately keep Zotero's stock colours. A user's coloured tags are
+// stored as those exact hexes in their library, and the --tag-* variables are
+// how the UI recognises them -- repainting them would recolour the user's own
+// data rather than the chrome.
+$ahafrog-colors: (
+	// Accents. The old names are kept because hundreds of call sites use them.
+	// Zotero uses accent-blue for selection and primary controls, so that is
+	// Sky; the pastels themselves are too light to carry white text, which is
+	// why --color-accent-text is overridden to deep ink in _ahafrog.scss.
+	accent-azure: #7fb9e6,
+	accent-blue: #4f93c9,
+	accent-blue10: #7fb9e61f,
+	accent-blue30: #7fb9e64d,
+	accent-blue50: #7fb9e680,
+	accent-gold: #e0b93a,
+	accent-green: #8fa83c,
+	accent-orange: #ff8f45,
+	accent-red: #e0507a,
+	accent-red10: #e0507a1a,
+	accent-teal: #5fa3c9,
+	accent-white: #ffffff,
+	accent-wood-dark: #a84a08,
+	accent-wood: #ff8f45,
+	accent-yellow: #f4d77a,
+	accent-highlight: #f4d77a80,
+
+	// Text and subtle fills: ink, then the same ink at lower alpha.
+	fill-primary: #1e2430,
+	fill-secondary: #1e2430b3,
+	fill-tertiary: #1e243080,
+	fill-quarternary: #1e24301a,
+	fill-quinary: #1e24300d,
+	fill-senary: #1e243008,
+
+	color-background: #f7f9fc,
+	color-background30: #f7f9fc4d,
+	color-background50: #f7f9fc80,
+	color-background70: #f7f9fcb2,
+
+	color-border: #dde3ec,
+	color-border50: #dde3ec80,
+
+	color-button: #ffffff,
+	color-control: #ffffff,
+	color-menu: #fffffff5,
+	color-panedivider: #dde3ec,
+	color-sidepane: #f0f4f9,
+	color-tabbar: #eef2f7,
+	color-toolbar: #f7f9fc,
+
+	color-scrollbar: #1e243033,
+	color-scrollbar-hover: #1e243059,
+	color-scrollbar-background: transparent,
+	color-stripe: #1e243006,
+
+	tag-blue: #2ea8e5,
+	tag-gray: #aaa,
+	tag-green: #5fb236,
+	tag-indigo: #576dd9,
+	tag-magenta: #e56eee,
+	tag-orange: #f19837,
+	tag-plum: #a6507b,
+	tag-purple: #a28ae5,
+	tag-red: #ff6666,
+	tag-teal: #009980,
+	tag-yellow: #ffd400,
+);
+
+$ahafrog-colors-dark: (
+	accent-azure: #7fb9e6,
+	accent-blue: #7fb9e6,
+	accent-blue10: #7fb9e626,
+	accent-blue30: #7fb9e659,
+	accent-blue50: #7fb9e68c,
+	accent-gold: #f4d77a,
+	accent-green: #b7c96a,
+	accent-orange: #ff8f45,
+	accent-red: #f98ba9,
+	accent-red10: #f98ba926,
+	accent-teal: #7fb9e6,
+	accent-white: #ffffff,
+	accent-wood-dark: #ffa466,
+	accent-wood: #ff8f45,
+	accent-yellow: #f4d77a,
+	accent-highlight: #f4d77a40,
+
+	fill-primary: #e8ecf2,
+	fill-secondary: #e8ecf2b3,
+	fill-tertiary: #e8ecf280,
+	fill-quarternary: #e8ecf21f,
+	fill-quinary: #e8ecf20f,
+	fill-senary: #e8ecf208,
+
+	color-background: #15171c,
+	color-background30: #15171c4d,
+	color-background50: #15171c80,
+	color-background70: #15171cb2,
+
+	color-border: #2e333d,
+	color-border50: #2e333d80,
+
+	color-button: #252932,
+	color-control: #252932,
+	color-menu: #1e2128f5,
+	color-panedivider: #2e333d,
+	color-sidepane: #1a1d23,
+	color-tabbar: #111317,
+	color-toolbar: #15171c,
+
+	color-scrollbar: #e8ecf233,
+	color-scrollbar-hover: #e8ecf259,
+	color-scrollbar-background: transparent,
+	color-stripe: #e8ecf205,
+
+	tag-blue: #2ea8e5d9,
+	tag-gray: #aaac,
+	tag-green: #5fb236d9,
+	tag-indigo: #576dd9,
+	tag-magenta: #e56eeed9,
+	tag-orange: #f19837cc,
+	tag-plum: #a6507b,
+	tag-purple: #a28ae5e5,
+	tag-red: #ff6666e5,
+	tag-teal: #009980,
+	tag-yellow: #ffd400bf,
+);

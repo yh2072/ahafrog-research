@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Concept Explainer · PFC neural geometry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-900: #414b36; --ink-700: #5c6650; --ink-500: #7d856e;
+      --green-100: #d3edc5; --green-300: #afcf69; --green-400: #8fb14b;
+      --aqua-050: #d9f2f0; --aqua-300: #36c9d1; --aqua-400: #25a7ae;
+      --cream-000: #fffdf8; --cream-100: #fdf3d6; --pink-200: #f9b2bc;
+      --border-soft: #f0e3d4; --surface-card: #fff;
+      --font-display: 'Quicksand', ui-rounded, system-ui, sans-serif;
+      --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
+      --radius-lg: 22px; --radius-pill: 999px;
+      --shadow-card: 0 2px 4px rgba(65,75,54,.05), 0 8px 20px rgba(65,75,54,.08);
+      --ring-focus: 0 0 0 3px rgba(54,201,209,.35);
+      --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--cream-000); color: var(--ink-900);
+      font: 400 16px/1.55 var(--font-body); padding: clamp(24px, 4vw, 48px);
+    }
+    .shell { max-width: 960px; margin: 0 auto; }
+    .eyebrow { font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
+    h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); margin: 8px 0 12px; line-height: 1.2; }
+    .lede { color: var(--ink-700); max-width: 54ch; margin: 0 0 24px; }
+    .layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 20px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border-radius: var(--radius-pill); font-size: 13px; font-weight: 700;
+    }
+    .tag.fact { background: var(--green-100); }
+    .tag.model { background: var(--aqua-050); border: 1.5px dashed var(--aqua-300); }
+    .swatch { width: 18px; height: 4px; border-radius: 2px; }
+    .swatch.solid { background: var(--green-400); }
+    .swatch.dash { background: repeating-linear-gradient(90deg, var(--aqua-400) 0 6px, transparent 6px 10px); height: 3px; }
+    svg { width: 100%; height: auto; display: block; }
+    label.ctrl { display: block; margin: 0 0 18px; font-weight: 700; font-size: 14px; }
+    label.ctrl span.val { font-weight: 800; color: var(--aqua-400); }
+    input[type="range"] {
+      width: 100%; margin-top: 8px; accent-color: var(--green-300); height: 40px;
+    }
+    input[type="range"]:focus-visible { outline: none; box-shadow: var(--ring-focus); border-radius: 8px; }
+    .hint { font-size: 13px; color: var(--ink-500); margin: 0; }
+    .wordmark { font-family: var(--font-display); font-weight: 700; color: var(--green-400); font-size: 14px; }
+    footer { margin-top: 20px; display: flex; justify-content: space-between; color: var(--ink-500); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <p class="eyebrow">Interactive explainer</p>
+    <h1>High-dimensional vs low-dimensional PFC representations</h1>
+    <p class="lede">Drag learning stage and task epoch. The solid line tracks observed neural dimensionality during XOR rule learning; the dashed line is the low-dimensional target after generalization — inspired by Wójcik et al. 2026.</p>
+
+    <div class="layout">
+      <div class="card">
+        <div class="legend" aria-label="Legend">
+          <span class="tag fact"><span class="swatch solid" aria-hidden="true"></span> Early learning (high-D)</span>
+          <span class="tag model"><span class="swatch dash" aria-hidden="true"></span> Late / generalized (low-D)</span>
+        </div>
+        <svg id="chart" viewBox="0 0 400 240" role="img" aria-labelledby="chartTitle chartDesc">
+          <title id="chartTitle">PFC dimensionality across learning</title>
+          <desc id="chartDesc">Two curves over training days: solid high-dimensional early representation and dashed low-dimensional abstract geometry.</desc>
+          <rect x="40" y="20" width="340" height="180" fill="#fffdf8" stroke="#f0e3d4" stroke-width="1.5" rx="12" />
+          <text x="48" y="210" fill="#7d856e" font-size="11" font-family="Nunito,sans-serif">training days</text>
+          <text x="8" y="30" fill="#7d856e" font-size="11" font-family="Nunito,sans-serif">dim.</text>
+          <path id="linearPath" fill="none" stroke="#8fb14b" stroke-width="3" stroke-linecap="round" />
+          <path id="expPath" fill="none" stroke="#25a7ae" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round" />
+        </svg>
+        <p class="hint" data-od-source="">Demo schematic — Wójcik et al. 2026, macaque PFC during XOR learning. Not empirical data from this widget.</p>
+      </div>
+
+      <div class="card">
+        <label class="ctrl" for="rate">Mixing rate <span class="val" id="rateVal">1.15×</span>
+          <input id="rate" type="range" min="1.05" max="1.35" step="0.01" value="1.15" />
+        </label>
+        <label class="ctrl" for="steps">Training days <span class="val" id="stepsVal">12</span>
+          <input id="steps" type="range" min="6" max="20" step="1" value="12" />
+        </label>
+        <p class="hint">Early XOR learning expands dimensionality for flexible rule exploration; after generalization, PFC compresses into abstract stimulus-invariant geometry.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Wójcik et al. teaching demo · not empirical data</span>
+      <span class="wordmark">ahafrog</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const rateEl = document.getElementById('rate');
+      const stepsEl = document.getElementById('steps');
+      const rateVal = document.getElementById('rateVal');
+      const stepsVal = document.getElementById('stepsVal');
+      const linearPath = document.getElementById('linearPath');
+      const expPath = document.getElementById('expPath');
+
+      function draw() {
+        const rate = Number(rateEl.value);
+        const steps = Number(stepsEl.value);
+        rateVal.textContent = rate.toFixed(2) + '×';
+        stepsVal.textContent = String(steps);
+
+        const x0 = 48, y0 = 188, w = 320, h = 150;
+        let lin = 1, exp = 1;
+        const linPts = [], expPts = [];
+        for (let i = 0; i <= steps; i++) {
+          const x = x0 + (i / steps) * w;
+          linPts.push([x, y0 - Math.min(h, (lin / 20) * h)]);
+          expPts.push([x, y0 - Math.min(h, (exp / 20) * h)]);
+          lin += 1.2;
+          exp *= rate;
+        }
+        const toD = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+        linearPath.setAttribute('d', toD(linPts));
+        expPath.setAttribute('d', toD(expPts));
+      }
+
+      rateEl.addEventListener('input', draw);
+      stepsEl.addEventListener('input', draw);
+      draw();
+    })();
+  </script>
+</body>
+</html>

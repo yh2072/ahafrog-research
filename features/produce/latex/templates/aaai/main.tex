@@ -1,0 +1,110 @@
+%% AAAI. aaai<year>.sty is AAAI Press's own file -- it says in its header
+%% that it may not be modified for any reason, and grants no permission to
+%% redistribute it -- so it is not shipped with this app: the gallery
+%% downloads the newest Author Kit from aaai.org into this folder, or copies
+%% in the one you already have, and points the \usepackage below at it.
+%% Author instructions: https://aaai.org/authorkit27/
+%%
+%% The lines AAAI marks "DO NOT CHANGE" are theirs, not ours. In particular
+%% aaai<year>.sty does not work with hyperref: loading it garbles the
+%% references and gets the paper returned.
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+
+%% [submission] is the anonymous version. Use [camera] for the accepted one.
+\usepackage[submission]{aaai2027}
+
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx}      % DO NOT CHANGE THIS
+\urlstyle{rm}              % DO NOT CHANGE THIS
+\def\UrlFont{\rm}          % DO NOT CHANGE THIS
+\usepackage{natbib}        % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption}       % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing             % DO NOT CHANGE THIS
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+%% AAAI checks this against the Author Kit you used: when the style file
+%% above moves to another year, move the version with it.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+%% 0 for no section numbers, 1 for sections, 2 for subsections. The style
+%% file does not number subsubsections, so never go above 2.
+\setcounter{secnumdepth}{0}
+
+\title{A Title That Says What You Found}
+
+%% Authors and affiliations are dropped while the paper is under review.
+%% \equalcontrib and \corresponding mark the footnote symbols.
+\author{
+	First Author\textsuperscript{\rm 1}\equalcontrib,
+	Second Author\textsuperscript{\rm 2}\equalcontrib\corresponding
+}
+\affiliations{
+	\textsuperscript{\rm 1}Department of Computer Science, Example University\\
+	\textsuperscript{\rm 2}Institute of Example Studies\\
+	first.author@example.org, second.author@example.org
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. Keep it under 250 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+Use \citet{lamport1994latex} when the authors are the subject of the sentence.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Experiments}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next.
+
+\section{Acknowledgements}
+Who helped, and who paid for it. Leave this out of the submitted version.
+
+%% aaai<year>.sty sets the bibliography style itself, so there is no
+%% \bibliographystyle here -- adding one gets the paper returned.
+\bibliography{refs,sample}
+
+\end{document}

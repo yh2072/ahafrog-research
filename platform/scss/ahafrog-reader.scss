@@ -1,0 +1,375 @@
+// AhaFrog look for the PDF/EPUB reader.
+//
+// The reader runs in its own document (resource://zotero/reader/reader.html)
+// and loads only the reader bundle's stylesheet, so nothing from the chrome
+// stylesheet reaches it. And the reader cannot be rebuilt from source here
+// (packages/reader falls back to its prebuilt output), so a change under
+// packages/reader/src never ships. This sheet is therefore compiled with the
+// chrome styles and injected into reader.html at runtime
+// (Zotero.AF.ReaderTheme, xpcom/ahafrog/readerTheme.js, called from
+// ReaderInstance._open) -- after reader.css, so it wins ties.
+//
+// Why it has to win ties: the prebuilt reader.css carries a block appended by
+// an old reload script, with the Creative Mode greens and creams, under a
+// selector list naming every colour scheme -- so before this the reader stayed
+// light, pale green and beige even in dark mode.
+//
+// The reader is built against Zotero's own token vocabulary (--material-*,
+// --fill-*, --color-*, --accent-*). Pointing those at the --af-* tokens
+// re-skins it through its own design system; the handful of hardcoded colours
+// in reader.css get explicit rules at the end.
+
+@import "abstracts/variables";
+@import "abstracts/functions";
+@import "abstracts/mixins";
+@import "themes/ahafrog-palette";
+// The shared --af-* palette (light, dark via prefers-color-scheme, the accent
+// and style choices keyed on data-af-accent/data-af-style, which
+// Zotero.AF.Appearance puts on reader.html like on every resource://zotero/
+// document)
+@import "themes/af-tokens-generated";
+
+// Literal first paint of Zotero's vocabulary, light and dark. Specificity
+// matches the reader's own theme blocks (0,2,0); this sheet comes later.
+:root[data-color-scheme="light"] {
+	@include derive-colors($ahafrog-colors);
+}
+
+:root[data-color-scheme="dark"] {
+	@include derive-colors($ahafrog-colors-dark);
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-color-scheme]) {
+		@include derive-colors($ahafrog-colors);
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) {
+		@include derive-colors($ahafrog-colors-dark);
+	}
+}
+
+// Then the roles, bound to the live tokens so the user's accent and
+// light/dark follow without a reload. Same specificity again, later still.
+:root:is([data-af-accent], :not([data-af-accent])) {
+	// Surfaces: the toolbar sits on the page ground like the library's
+	// toolbars; the sidebar takes the accent-tinted ground of the library's
+	// collection pane; popups and menus are raised cards.
+	--color-toolbar: var(--af-surface);
+	--material-toolbar: var(--af-surface);
+	--color-sidepane: var(--af-surface-accent);
+	--material-sidepane: var(--af-surface-accent);
+	--color-background: var(--af-surface);
+	--material-background: var(--af-surface);
+	--color-menu: var(--af-surface-raised);
+	--material-menu: var(--af-surface-raised);
+	--color-button: var(--af-surface-raised);
+	--material-button: var(--af-surface-raised);
+	--color-panedivider: var(--af-line);
+	--color-border: var(--af-line);
+	--material-panedivider: var(--af-rule-thin);
+	--material-border: var(--af-rule-thin);
+
+	// Ink
+	--fill-primary: var(--af-ink);
+	--fill-secondary: var(--af-ink-soft);
+	--fill-tertiary: var(--af-ink-faint);
+	--fill-quinary: var(--af-hover);
+
+	// The primary: selection, focus, toggled tools
+	--color-accent: var(--af-accent);
+	--color-accent-text: var(--af-accent-ink);
+	--accent-blue: var(--af-accent-text);
+	--accent-azure: var(--af-accent);
+	--accent-blue10: color-mix(in srgb, var(--af-accent) 12%, transparent);
+	--accent-blue30: color-mix(in srgb, var(--af-accent) 30%, transparent);
+	--accent-blue50: color-mix(in srgb, var(--af-accent) 50%, transparent);
+	--color-focus-border: var(--af-accent);
+	--color-focus-search: var(--af-accent);
+}
+
+body {
+	font-family: var(--af-font-body);
+	color: var(--af-ink);
+}
+
+// -- Toolbar ---------------------------------------------------------------
+.toolbar {
+	// reader.css: color: #404040, which vanishes on a dark toolbar
+	color: var(--af-ink);
+	background: var(--af-surface);
+	border-bottom: var(--af-rule);
+
+	.toolbar-button {
+		border-radius: var(--af-radius-sm);
+		color: var(--af-ink-soft);
+
+		&:hover {
+			background: var(--af-hover);
+		}
+
+		&.active, &:active {
+			background: var(--af-accent-soft);
+			color: var(--af-accent-text);
+		}
+	}
+
+	.toolbar-text-input {
+		border-radius: var(--af-radius-sm);
+		border: var(--af-rule-thin);
+		background: var(--af-surface-raised);
+		color: var(--af-ink);
+	}
+
+	// The translate controls (readerTranslate.js) are text buttons; without a
+	// line-height of their own they wrapped into a three-line stack
+	.ai-translate-doc-button, .ai-translate-save-button {
+		width: auto;
+		white-space: nowrap;
+		padding-inline: var(--af-space-2);
+		font-size: var(--af-fs-sm);
+	}
+}
+
+// -- Sidebar ---------------------------------------------------------------
+#sidebarContainer {
+	background: var(--af-surface-accent);
+	border-color: var(--af-line);
+}
+
+.sidebar-toolbar .toolbar-button {
+	border-radius: var(--af-radius-sm);
+	color: var(--af-ink-soft);
+
+	&.active {
+		background: var(--af-surface-raised);
+		color: var(--af-accent-text);
+		box-shadow: var(--af-shadow-hard-press);
+	}
+}
+
+.thumbnails-view .thumbnail {
+	.image {
+		border-radius: var(--af-radius-sm);
+	}
+
+	&.selected .image {
+		outline: 2px solid var(--af-accent);
+		outline-offset: 2px;
+	}
+
+	.label {
+		color: var(--af-ink-soft);
+	}
+}
+
+.outline-view ul li .item {
+	.title {
+		border-radius: var(--af-radius-sm);
+		color: var(--af-ink);
+	}
+
+	.title:hover {
+		background: var(--af-hover);
+	}
+
+	// reader.css drew a 3px outline in accent-blue50 -- the lime ring. The
+	// current section is filled like the library's selected collection: the
+	// sidebar ground is already the soft accent, so a soft fill would vanish
+	&.active .title {
+		outline: none;
+		background: var(--af-accent);
+		color: var(--af-accent-ink);
+	}
+}
+
+// -- Popups ----------------------------------------------------------------
+// Selection popup, annotation popup, link/citation previews
+.view-popup {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	box-shadow: var(--af-shadow-hard-lg);
+}
+
+.selection-popup {
+	.tool-toggle {
+		background: var(--af-surface-sunken);
+		border-radius: var(--af-radius-sm);
+		box-shadow: none;
+
+		.highlight, .underline {
+			border-radius: calc(var(--af-radius-sm) - 2px);
+			color: var(--af-ink-soft);
+
+			&.active {
+				background: var(--af-surface-raised);
+				color: var(--af-accent-text);
+				border-color: var(--af-line);
+				box-shadow: var(--af-shadow-hard-press);
+			}
+		}
+	}
+
+	.wide-button {
+		background: var(--af-surface-raised);
+		color: var(--af-ink);
+		border: var(--af-rule-thin);
+		border-radius: var(--af-radius-pill);
+		box-shadow: none;
+
+		&:hover {
+			background: var(--af-accent-soft);
+			color: var(--af-accent-text);
+		}
+	}
+
+	// Each feature's buttons arrive as their own section (custom-sections.js
+	// wraps every append in a div with a rule above it), which stacked
+	// 改写, 练习 and 翻译 one per line between dividers. Flatten the sections
+	// and their rows so all the actions share one line under one rule;
+	// a translation, once there is one, takes the full width below them.
+	.custom-sections {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		margin-top: 8px;
+		padding-top: 8px;
+		border-top: var(--af-rule-thin);
+
+		.section,
+		.af-reader-actions,
+		.ai-translate {
+			display: contents;
+		}
+	}
+
+	.af-reader-action,
+	.ai-translate-button,
+	.ai-translate-save-button {
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+		white-space: nowrap;
+	}
+
+	.ai-translate-passage,
+	.ai-translate-note {
+		order: 10;
+		flex-basis: 100%;
+	}
+
+	.ai-translate-save-button {
+		order: 11;
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+}
+
+// Buttons that our chrome code places into the reader's popups and toolbar
+// (renderTextSelectionPopup / renderToolbar): one shape for all of them
+.ai-translate-button, .ai-translate-save-button:not(.toolbar-button), .af-reader-action {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-height: 26px;
+	padding: 2px 10px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12px;
+	cursor: default;
+
+	&:hover:not(:disabled) {
+		background: var(--af-accent-soft);
+		color: var(--af-accent-text);
+		border-color: var(--af-accent);
+	}
+
+	&:disabled {
+		opacity: .55;
+	}
+}
+
+.af-reader-action.is-primary {
+	background: var(--af-accent);
+	border-color: var(--af-accent);
+	color: var(--af-accent-ink);
+	font-weight: var(--af-weight-strong);
+
+	&:hover:not(:disabled) {
+		background: var(--af-accent-hover);
+		color: var(--af-accent-ink);
+	}
+}
+
+.af-reader-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+// Annotation cards: the sidebar list and the popup over the page
+.annotation {
+	border-radius: var(--af-radius-md);
+
+	&.selected {
+		box-shadow: 0 0 0 2px var(--af-accent);
+	}
+}
+
+.annotation-popup .annotation {
+	box-shadow: none;
+}
+
+// -- Context menus ----------------------------------------------------------
+// The reader's own menu component; ReaderInstance routes every reader menu
+// through it (see _openContextMenu) so the colour menu looks like the app
+// rather than like a stock platform menu.
+.context-menu {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	box-shadow: var(--af-shadow-hard-lg);
+	padding: 4px;
+	font-size: 13px;
+
+	.group button.row {
+		border-radius: var(--af-radius-sm);
+		color: var(--af-ink);
+
+		&:hover, &:focus {
+			background: var(--af-accent-soft);
+			color: var(--af-ink);
+		}
+
+		&.checked::before {
+			color: var(--af-accent-text);
+		}
+	}
+
+	.group:not(:last-child) {
+		// reader.css: a beige rgba(166, 145, 113, .2) rule
+		box-shadow: 0 1px 0 0 var(--af-line);
+	}
+}
+
+// -- Search, inputs, focus --------------------------------------------------
+input[type="text"], input[type="search"], .search-box input {
+	border-radius: var(--af-radius-sm);
+}
+
+:focus-visible {
+	outline-color: var(--af-accent);
+}

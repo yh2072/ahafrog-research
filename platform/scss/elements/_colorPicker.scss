@@ -1,0 +1,54 @@
+// The colour picker was the last user-visible surface still painted in stock
+// greys -- #a7a7a7, white, #ddd, #C0C0C0 -- so it stayed light regardless of the
+// palette or the colour scheme. Bound to Zotero's own vocabulary rather than to
+// --af-* directly: that vocabulary is what _ahafrog-palette.scss maps onto this
+// product's colours, so this surface now moves with every other pane instead of
+// needing to be restyled again the next time the palette does.
+//
+// The tile colours themselves are deliberately untouched -- those are the
+// user's chosen highlight and tag colours, not chrome.
+color-picker {
+	.button {
+		width: 38px;
+		height: 24px;
+		appearance: none;
+		border: 1px solid var(--color-panedivider);
+		background-color: var(--material-background);
+		padding: 3px;
+
+		&:active {
+			background-color: var(--material-button-active, var(--material-mix-quinary));
+		}
+	}
+
+	.button-tile {
+		display: block;
+		background-color: #000000;
+		width: 100%;
+		height: 100%;
+	}
+
+	.grid {
+		display: grid;
+		margin: 2px;
+		gap: 2px;
+	}
+
+	.grid-tile, .grid-tile:hover {
+		appearance: none;
+		height: auto;
+		border: 0;
+		border-radius: 0;
+		margin: 0;
+		padding: 0;
+	}
+
+	.grid-tile[selected="true"] {
+		border: 1px solid var(--fill-primary);
+	}
+
+	.grid-tile:hover:not([selected="true"]) {
+		border: 1px dotted var(--color-panedivider);
+	}
+}
+

@@ -1,0 +1,72 @@
+notes-box, related-box {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+
+	&[hidden] {
+		display: none;
+	}
+
+	&[readonly] {
+		.add {
+			display: none;
+		}
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		padding-inline-start: 12px;
+	
+		.row {
+			display: flex;
+			gap: 4px;
+			align-items: flex-start;
+			
+			@include comfortable {
+				padding-block: 2px;
+			}
+	
+			.box {
+				@include clicky-item;
+				flex: 1;
+			}
+
+			@include contains-toolbarbutton-show-on-hover;
+		}
+	}
+}
+
+// Tree-specific rules. Kept out of the shared block above, which related-box uses too.
+notes-box {
+	.body .row {
+		position: relative;
+		// One step of indent per branch level, so nesting reads at a glance
+		padding-inline-start: calc(var(--note-depth, 0) * 16px);
+
+		// Drop indicators follow the item tree's convention (see _virtualized-table.scss)
+		&.drop-before::after,
+		&.drop-after::after {
+			content: "";
+			position: absolute;
+			inset-inline: 0;
+			height: 1px;
+			background-color: var(--af-ink-soft);
+			pointer-events: none;
+		}
+
+		&.drop-before::after {
+			top: 0;
+		}
+
+		&.drop-after::after {
+			bottom: -1px;
+		}
+
+		// Dropping onto a row makes it the parent, so highlight the row itself rather
+		// than drawing a line between rows
+		&.drop-into .box {
+			background-color: var(--af-hover);
+		}
+	}
+}

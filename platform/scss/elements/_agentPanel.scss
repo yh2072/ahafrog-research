@@ -1,0 +1,561 @@
+// The agent panel beside Draw, Documents and Slides (ui/agent/agentPanel.js).
+//
+// Built to Apple's sidebar-inspector pattern rather than the proposal
+// panel's ribbon: one column, context at the top, the conversation in the
+// middle, the prompt pinned to the bottom. System type at its native sizes
+// (13 / 11), an 8pt grid, separators instead of boxes, and exactly one
+// filled control -- Send -- so the eye knows where the action is.
+
+.af-agent {
+	box-sizing: border-box;
+	width: 360px;
+	min-width: 300px;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	background: var(--af-surface-sunken);
+	border-inline-start: var(--af-rule);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+	font-size: 13px;
+	line-height: 1.45;
+
+	&[hidden] {
+		display: none;
+	}
+
+	button {
+		// Not the theme's lifted button: plain controls, like an inspector's
+		max-height: none;
+		min-height: 0;
+		box-shadow: none;
+		font: inherit;
+		cursor: pointer;
+	}
+}
+
+.af-agent-header {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 16px 16px 12px;
+	border-bottom: 1px solid var(--af-divider);
+}
+
+.af-agent-titles {
+	flex: 1;
+	min-width: 0;
+}
+
+.af-agent-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.af-agent-context {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+	color: var(--af-ink-soft);
+	font-size: 11px;
+}
+
+.af-agent-chip {
+	padding: 2px 8px;
+	border: 1px solid var(--af-border);
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface);
+	color: var(--af-ink-soft);
+	font-size: 11px;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&:is(button):hover {
+		color: var(--af-ink);
+		border-color: var(--af-border-strong);
+	}
+}
+
+.af-agent-chip-quiet {
+	background: transparent;
+}
+
+.af-agent-close {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--af-ink-faint);
+	font-size: 18px;
+	line-height: 24px;
+
+	&:hover {
+		background: var(--af-hover);
+		color: var(--af-ink);
+	}
+}
+
+.af-agent-log {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+}
+
+.af-agent-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	margin: auto 0;
+	text-align: center;
+	color: var(--af-ink-soft);
+}
+
+.af-agent-empty-text {
+	margin: 0;
+	max-width: 28em;
+}
+
+.af-agent-suggestions {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	gap: 6px;
+}
+
+.af-agent-suggestion {
+	padding: 8px 12px;
+	border: 1px solid var(--af-border);
+	border-radius: 10px;
+	background: var(--af-surface);
+	color: var(--af-ink);
+	text-align: start;
+
+	&:hover {
+		border-color: var(--af-accent);
+		background: var(--af-accent-soft);
+	}
+}
+
+.af-agent-msg {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+// The user's turn: a quiet bubble, right-aligned like Messages
+.af-agent-user {
+	align-self: flex-end;
+	max-width: 85%;
+	padding: 8px 12px;
+	border-radius: 14px 14px 4px 14px;
+	background: var(--af-accent-soft);
+	color: var(--af-ink);
+}
+
+.af-agent-assistant {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.af-agent-status {
+	color: var(--af-ink-faint);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+
+	&.failed {
+		color: var(--af-danger);
+	}
+}
+
+.af-agent-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.af-agent-step {
+	padding-inline-start: 14px;
+	position: relative;
+	color: var(--af-ink-soft);
+	font-family: var(--af-font-mono);
+	font-size: 11px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 2px;
+		top: 0.6em;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--af-ink-faint);
+	}
+}
+
+.af-agent-text:empty {
+	display: none;
+}
+
+.af-agent-error {
+	margin-top: 4px;
+	color: var(--af-danger);
+}
+
+.af-agent-result {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 8px 8px 12px;
+	border: 1px solid var(--af-border);
+	border-radius: 10px;
+	background: var(--af-surface);
+}
+
+.af-agent-result-name {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--af-ink);
+	font-weight: 600;
+	text-align: start;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.af-agent-result-actions {
+	display: flex;
+	gap: 6px;
+}
+
+.af-agent-action {
+	padding: 4px 10px;
+	border: 1px solid var(--af-border);
+	border-radius: 7px;
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font-size: 12px;
+	white-space: nowrap;
+
+	&.primary {
+		border-color: var(--af-accent);
+		background: var(--af-accent);
+		color: var(--af-accent-ink);
+	}
+
+	&:disabled {
+		opacity: 0.5;
+	}
+}
+
+// The prompt: one field, the agent picker and Send under it
+.af-agent-composer {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 12px 12px;
+	padding: 10px 10px 8px;
+	border: 1px solid var(--af-border);
+	border-radius: 12px;
+	background: var(--af-surface-raised);
+
+	&:focus-within {
+		border-color: var(--af-accent);
+		box-shadow: 0 0 0 3px var(--af-accent-soft);
+	}
+}
+
+.af-agent-input {
+	resize: none;
+	min-height: 3.6em;
+	max-height: 40vh;
+	padding: 0;
+	border: 0;
+	outline: none;
+	background: transparent;
+	color: var(--af-ink);
+	font: inherit;
+
+	&::placeholder {
+		color: var(--af-ink-faint);
+	}
+}
+
+.af-agent-footer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.af-agent-spacer {
+	flex: 1;
+}
+
+.af-agent-select {
+	max-width: 60%;
+	padding: 3px 6px;
+	border: 1px solid var(--af-border);
+	border-radius: 7px;
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12px;
+}
+
+.af-agent-send {
+	padding: 5px 14px;
+	border: 0;
+	border-radius: 7px;
+	background: var(--af-accent);
+	color: var(--af-accent-ink);
+	font-weight: 600;
+
+	&:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	&.stop {
+		background: var(--af-surface);
+		color: var(--af-ink);
+		box-shadow: inset 0 0 0 1px var(--af-border-strong);
+	}
+}
+
+.af-agent-toggle.active {
+	background: var(--af-accent-soft);
+	color: var(--af-accent-text);
+}
+
+// -- In the look of Academic Design -------------------------------------------
+//
+// The workspace's chat is the reference: starter cards in the empty state,
+// tool calls as quiet one-line chips, and one composer card whose controls
+// sit inside it -- the agent as a chip, Send as the accent pill.
+
+.af-agent-empty {
+	align-items: stretch;
+	text-align: start;
+
+	.af-mascot,
+	.af-agent-empty-text {
+		align-self: center;
+		text-align: center;
+	}
+}
+
+.af-agent-suggestions-title {
+	margin: 8px 2px 2px;
+	color: var(--af-ink-faint);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.af-agent-suggestion {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--af-surface-raised);
+
+	&:hover {
+		border-color: var(--af-border-strong);
+		background: var(--af-surface-raised);
+	}
+}
+
+.af-agent-suggestion-title {
+	font-weight: 600;
+	color: var(--af-ink);
+}
+
+.af-agent-suggestion-prompt {
+	color: var(--af-ink-soft);
+	font-size: 12px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.af-agent-step {
+	display: flex;
+	gap: 6px;
+	align-items: baseline;
+	padding: 3px 8px 3px 20px;
+	border-radius: 6px;
+	background: var(--af-surface-raised);
+	font-family: inherit;
+	font-size: 12px;
+
+	&::before {
+		inset-inline-start: 8px;
+		top: 0.75em;
+		background: var(--af-accent);
+	}
+}
+
+.af-agent-step-tool {
+	flex-shrink: 0;
+	font-weight: 600;
+	color: var(--af-ink);
+}
+
+.af-agent-step-what {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--af-ink-soft);
+	font-family: var(--af-font-mono);
+	font-size: 11px;
+}
+
+.af-agent-composer {
+	// Studio's composer (open-design chat.css .composer-shell): a soft card,
+	// a white input inside it, chips and Send under it. Never shrinks under
+	// the log, and never wider than the panel -- it was cut off at the
+	// bottom and Send ran out past the right edge
+	flex-shrink: 0;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0 12px 12px;
+	padding: 8px 10px 6px;
+	gap: 6px;
+	border: 1px solid color-mix(in srgb, var(--af-ink) 7%, transparent);
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--af-ink) 4%, var(--af-surface));
+	box-shadow: none;
+	container-type: inline-size;
+
+	&:focus-within {
+		border-color: color-mix(in srgb, var(--af-accent) 22%, var(--af-border-strong));
+		box-shadow: 0 1px 2px rgba(30, 36, 48, 0.06);
+	}
+}
+
+.af-agent-input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 72px;
+	max-height: min(184px, 34vh);
+	overflow-y: auto;
+	padding: 8px 9px;
+	border: 1px solid var(--af-border);
+	border-radius: 12px;
+	background: var(--af-surface-raised);
+	font-size: 13.5px;
+	line-height: 1.6;
+	caret-color: var(--af-accent);
+
+	&:focus {
+		border-color: color-mix(in srgb, var(--af-accent) 28%, var(--af-border));
+	}
+}
+
+.af-agent-footer {
+	gap: 6px;
+	min-width: 0;
+	padding-top: 2px;
+}
+
+// The agent: a chip with its own chevron, not a form control
+.af-agent-select {
+	appearance: none;
+	-moz-appearance: none;
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: none;
+	height: 32px;
+	padding: 0 26px 0 10px;
+	border: 1px solid var(--af-border);
+	border-radius: 10px;
+	background-color: var(--af-surface-raised);
+	background-image: url("chrome://zotero/skin/16/universal/chevron-12.svg");
+	background-repeat: no-repeat;
+	background-position: right 9px center;
+	background-size: 10px;
+	-moz-context-properties: fill;
+	fill: var(--af-ink-soft);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	box-shadow: 0 1px 1px rgba(22, 34, 56, 0.05);
+}
+
+.af-agent-send {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 5px;
+	height: 32px;
+	padding: 0 11px;
+	border: 1px solid var(--af-accent);
+	border-radius: 8px;
+	color: #fff;
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 650;
+	white-space: nowrap;
+
+	&.stop {
+		border-color: var(--af-ink);
+		background: var(--af-ink);
+		color: var(--af-surface-raised);
+		box-shadow: none;
+	}
+}
+
+// Narrow: Send keeps its icon and drops its word, as Studio's does
+@container (max-width: 300px) {
+	.af-agent-send {
+		width: 32px;
+		padding: 0;
+		justify-content: center;
+	}
+
+	.af-agent-send-label {
+		display: none;
+	}
+}
+
+.af-agent-send-icon {
+	width: 14px;
+	height: 14px;
+	background-color: currentColor;
+	mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1.5 1.6 15 8 1.5 14.4 3.2 8.8 9.5 8 3.2 7.2z'/></svg>") center / contain no-repeat;
+}
+
+.af-agent-send.stop .af-agent-send-icon {
+	mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='3' width='10' height='10' rx='2'/></svg>") center / contain no-repeat;
+}

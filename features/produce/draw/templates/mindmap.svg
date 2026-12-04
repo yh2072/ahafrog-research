@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="1200" height="800" fill="#f7f9fc"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M600 400C480 400 420 220 300 200" stroke="#7fb9e6"/><path d="M600 400C480 400 420 600 300 600" stroke="#b7c96a"/>
+    <path d="M600 400C720 400 780 220 900 200" stroke="#ff8f45"/><path d="M600 400C720 400 780 600 900 600" stroke="#d6beea"/>
+  </g>
+  <rect x="470" y="350" width="260" height="100" rx="50" fill="#1e2430"/><text x="600" y="410" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">核心问题</text>
+  <g font-size="20" text-anchor="middle">
+    <rect x="170" y="165" width="200" height="70" rx="35" fill="#e5f0fa"/><text x="270" y="208" fill="#2b6a9b">理论基础</text>
+    <rect x="170" y="565" width="200" height="70" rx="35" fill="#eef3da"/><text x="270" y="608" fill="#556a12">研究方法</text>
+    <rect x="830" y="165" width="200" height="70" rx="35" fill="#ffeadb"/><text x="930" y="208" fill="#a84a08">预期结果</text>
+    <rect x="830" y="565" width="200" height="70" rx="35" fill="#f3ecfa"/><text x="930" y="608" fill="#6e4a9e">潜在影响</text>
+  </g>
+</svg>

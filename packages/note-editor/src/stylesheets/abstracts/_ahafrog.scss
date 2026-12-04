@@ -1,0 +1,168 @@
+// ahafrog 2.0 设计系统的 token 层。
+// 取值来自 "references/design-system/tokens/"，按该系统的语义命名重新映射。
+//
+// 两点与原系统不同，都是为了活在 Zotero 里：
+//
+// 1. 原系统写明 "no dark mode"。但笔记编辑器嵌在 Zotero 的条目面板里，
+//    必须跟随宿主主题，否则夜间会是一块刺眼的亮牌。所以这里保留同一套
+//    语义名，深色下映射到同色相、低亮度的变体 —— 品牌感在，眼睛也不痛。
+//
+// 2. 原系统的字体是一句指向 Google Fonts 的 @import，没有字体文件。
+//    编辑器跑在 resource:// 的 iframe 里，运行时联网取字体既不可靠也不该做。
+//    现在字体由宿主页面加载的 af-tokens.css 给出：Quicksand / Nunito /
+//    霞鹜文楷都随 app 一起打包（chrome://zotero/skin/fonts/），不联网，
+//    并且跟随设置 → 通用 → 界面字体，与 app 其余部分同一种字体。
+//
+// 主题选择沿用 themes/_light.scss 与 _dark.scss 的同一套选择器。
+
+@mixin -ahafrog-light {
+	--af-surface: #fffdf8;          // cream-000，奶油纸
+	--af-surface-raised: #ffffff;   // 浮层用纯白，与底色拉开
+	--af-surface-sunken: #fff1df;   // cream-050
+	--af-surface-accent: #eef7e4;   // green-050，选中态底色
+
+	--af-ink: #414b36;              // ink-900，橄榄墨
+	--af-ink-soft: #5c6650;         // ink-700
+	--af-ink-faint: #7d856e;        // ink-500
+
+	--af-border: #f0e3d4;           // border-soft，暖砂
+	--af-border-strong: #ebdac1;    // sand-100
+
+	--af-accent: #afcf69;           // green-300，叶绿，主操作色
+	--af-accent-hover: #8fb14b;     // green-400
+	// 叶绿亮度偏高，配白字对比不足；橄榄墨压在绿上更清晰也更像手绘标签
+	--af-accent-ink: #2f3826;
+
+	--af-focus: #36c9d1;            // aqua-300
+	--af-link: #25a7ae;             // aqua-400
+	--af-focus-ring: 0 0 0 3px rgba(54, 201, 209, .35);
+
+	--af-secondary: #f9b2bc;        // pink-200
+	--af-warning: #fcc190;          // peach-200
+	--af-danger: #ff9977;           // coral-300
+	--af-success: #afcf69;          // green-300
+
+	--af-callout-warning-border: #fcc190;
+	--af-callout-warning-bg: #fdf3d6;
+	--af-callout-tip-border: #36c9d1;
+	--af-callout-tip-bg: #d9f2f0;
+	--af-callout-pin-border: #b9abd3;
+	--af-callout-pin-bg: #ede3ff;
+	--af-callout-important-border: #ff9977;
+	--af-callout-important-bg: #fee3d7;
+
+	--af-code-bg: #fff1df;
+	--af-divider: #ebdac1;
+	--af-quote: #d3edc5;
+	--af-hover: #eef7e4;
+	--af-selection: #d3edc5;
+
+	--af-syntax-keyword: #b9abd3;
+	--af-syntax-string: #8fb14b;
+	--af-syntax-number: #fcc190;
+	--af-syntax-comment: #7d856e;
+	--af-syntax-title: #25a7ae;
+	--af-syntax-attr: #ff9977;
+
+	--af-shadow-card: 0 2px 4px rgba(65, 75, 54, .05), 0 8px 20px rgba(65, 75, 54, .08);
+	--af-shadow-float: 0 4px 10px rgba(65, 75, 54, .08), 0 16px 36px rgba(65, 75, 54, .14);
+	--af-shadow-press: inset 0 2px 4px rgba(65, 75, 54, .12);
+}
+
+@mixin -ahafrog-dark {
+	// 色相全部保留，只降亮度 —— 深色下仍读得出"这是同一个品牌"
+	--af-surface: #21231d;
+	--af-surface-raised: #2b2e26;
+	--af-surface-sunken: #1a1c16;
+	--af-surface-accent: #36402b;
+
+	--af-ink: #e8ecdf;
+	--af-ink-soft: #c2c9b5;
+	--af-ink-faint: #99a18b;
+
+	--af-border: #3d4136;
+	--af-border-strong: #4b5142;
+
+	--af-accent: #8fb14b;           // 深色下用 green-400，亮度更合适
+	--af-accent-hover: #afcf69;
+	--af-accent-ink: #16180f;
+
+	--af-focus: #36c9d1;
+	--af-link: #25a7ae;
+	--af-focus-ring: 0 0 0 3px rgba(54, 201, 209, .4);
+
+	--af-secondary: #f9b2bc;
+	--af-warning: #fcc190;
+	--af-danger: #ff9977;
+	--af-success: #afcf69;
+
+	--af-callout-warning-border: #fcc190;
+	--af-callout-warning-bg: rgba(252, 193, 144, .12);
+	--af-callout-tip-border: #36c9d1;
+	--af-callout-tip-bg: rgba(54, 201, 209, .12);
+	--af-callout-pin-border: #b9abd3;
+	--af-callout-pin-bg: rgba(185, 171, 211, .14);
+	--af-callout-important-border: #ff9977;
+	--af-callout-important-bg: rgba(255, 153, 119, .12);
+
+	--af-code-bg: #252b1e;
+	--af-divider: #3d4634;
+	--af-quote: #36402b;
+	--af-hover: #36402b;
+	--af-selection: #414b36aa;
+
+	--af-syntax-keyword: #b9abd3;
+	--af-syntax-string: #8fb14b;
+	--af-syntax-number: #fcc190;
+	--af-syntax-comment: #aab29b;
+	--af-syntax-title: #36c9d1;
+	--af-syntax-attr: #ff9977;
+
+	// 深色下阴影要更黑才看得出层次，橄榄色阴影会糊掉
+	--af-shadow-card: 0 2px 4px rgba(0, 0, 0, .2), 0 8px 20px rgba(0, 0, 0, .28);
+	--af-shadow-float: 0 4px 10px rgba(0, 0, 0, .26), 0 16px 36px rgba(0, 0, 0, .4);
+	--af-shadow-press: inset 0 2px 4px rgba(0, 0, 0, .35);
+}
+
+// 与主题无关的量：圆角、间距、动效
+@mixin -ahafrog-static {
+	--af-radius-sm: 10px;
+	--af-radius-md: 16px;
+	--af-radius-lg: 22px;
+	--af-radius-pill: 999px;
+
+	--af-space-1: 4px;
+	--af-space-2: 8px;
+	--af-space-3: 12px;
+	--af-space-4: 16px;
+
+	--af-ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+	--af-ease-soft: cubic-bezier(.25, .6, .35, 1);
+	--af-duration-quick: 150ms;
+	--af-duration-normal: 250ms;
+
+	// 字体不在这里定义。编辑器所在的宿主页面（features/capture/note/src/index.html）
+	// 加载 af-tokens.css，--af-font-display / -body / -mono 由用户在
+	// 设置 → 通用 → 界面字体 选的那一种字体拼出来。这里曾经自己写了一句
+	// `ui-rounded, system-ui, ...`：Gecko 根本没实现 ui-* 这一族通用字体族，
+	// 所以它实际等于系统字体 —— 笔记编辑器因此是全 app 唯一不跟随设置的地方。
+}
+
+:root {
+	@include -ahafrog-static;
+	@include -ahafrog-light;
+}
+
+:root[data-color-scheme=light] {
+	@include -ahafrog-light;
+}
+
+:root[data-color-scheme=dark] {
+	@include -ahafrog-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) {
+		@include -ahafrog-dark;
+	}
+}

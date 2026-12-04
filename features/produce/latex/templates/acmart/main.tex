@@ -1,0 +1,77 @@
+%% ACM conference paper (acmart class, sigconf format, from TeX Live).
+%% Official template: https://www.acm.org/publications/proceedings-template
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+
+%% Rights and conference data come from the ACM after acceptance
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\begin{document}
+
+\title{A Title That Says What You Found}
+
+\author{First Author}
+\affiliation{%
+	\institution{Example University}
+	\city{City}
+	\country{Country}}
+\email{first.author@example.org}
+
+\author{Second Author}
+\affiliation{%
+	\institution{Institute of Example Studies}
+	\city{City}
+	\country{Country}}
+
+\begin{abstract}
+One paragraph: the problem, the approach, the result, and why it matters.
+\end{abstract}
+
+\keywords{first keyword, second keyword, third keyword}
+
+\maketitle
+
+\section{Introduction}
+Start from what is known and what is missing \cite{knuth1984texbook}. Your
+project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\Description{A bar chart of five conditions.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\caption{Descriptive statistics}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Conclusion}
+What the result means and what comes next \cite{lamport1994latex}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs,sample}
+
+\end{document}

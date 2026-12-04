@@ -1,0 +1,9 @@
+{
+  "name": "idle",
+  "frames": 120,
+  "fps": 30,
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "seconds": 4,
+  "lottie": "reference/lottie/idle.json"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "crying",
+  "frames": 60,
+  "fps": 30,
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "seconds": 2,
+  "lottie": "reference/lottie/crying.json"
+}

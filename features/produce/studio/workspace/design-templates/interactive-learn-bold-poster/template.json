@@ -1,0 +1,47 @@
+{
+  "slug": "interactive-learn-bold-poster",
+  "name": "Bold Poster · Key-Claim Flash Challenge",
+  "tagline": "Shrikhand red poster skin for big-claim flash-card quizzes.",
+  "mood": [
+    "poster",
+    "declarative",
+    "bold",
+    "campaign-like"
+  ],
+  "occasion": [
+    "journal club prep",
+    "classroom",
+    "self-study",
+    "interactive learning",
+    "science communication",
+    "critical thinking",
+    "knowledge visualization",
+    "public lecture warm-up"
+  ],
+  "tone": [
+    "provocative",
+    "direct",
+    "memorable",
+    "editorial"
+  ],
+  "formality": "medium",
+  "density": "low",
+  "palette": {
+    "red": "#D8000F",
+    "dark": "#1C1410",
+    "light": "#F5F2EF",
+    "description": "high-contrast red poster headlines on warm off-white with black rules"
+  },
+  "typography": {
+    "display": "Shrikhand",
+    "body": "Libre Baskerville",
+    "ui": "Space Grotesk",
+    "style": "poster display face for claims, serif body, grotesk UI buttons"
+  },
+  "scheme": "light",
+  "best_for": "Interactive learning PPT, knowledge visualization deck, game-based learning slides — T/F and multi-choice flash challenges embedded in full Bold Poster multi-slide deck.",
+  "avoid_for": "Dense data-heavy methods slides that need small type and multi-panel figures.",
+  "slide_count": 10,
+  "navigation": "multi-slide deck (click halves, keyboard, swipe) + flash-card quiz on summary slide",
+  "source": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/bold-poster"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ahafrog-agent",
+  "displayName": "AhaFrog: the chat runs the agent you picked",
+  "description": "Runs a coding agent CLI found on this machine (Claude Code first) in the project folder and streams it into the chat panel: its messages, tool calls and permission requests. Each turn is recorded in AhaFrog-Research's provenance ledger.",
+  "version": "1.0.0",
+  "publisher": "ahafrog",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:ahafrog.agent.send",
+    "onCommand:ahafrog.agent.respond",
+    "onCommand:ahafrog.agent.interrupt",
+    "onCommand:ahafrog.agent.close",
+    "onCommand:ahafrog.agent.pick",
+    "onCommand:ahafrog.agent.openTerminal"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}

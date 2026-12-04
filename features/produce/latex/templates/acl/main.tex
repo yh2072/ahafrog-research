@@ -1,0 +1,95 @@
+%% *ACL (ACL, EMNLP, NAACL, EACL, AACL, Findings). acl.sty is the
+%% association's own file and is published with no licence of any kind, so it
+%% is not shipped with this app: the gallery downloads it from
+%% github.com/acl-org/acl-style-files into this folder, or copies in the one
+%% you already have, and points the \usepackage below at it.
+%% Author instructions: https://github.com/acl-org/acl-style-files
+\documentclass[11pt]{article}
+
+%% [review] is the anonymous, line-numbered submission. Use [final] for the
+%% camera-ready copy and [preprint] for arXiv.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+
+\title{A Title That Says What You Found}
+
+\author{First Author \\
+	Affiliation / Address line 1 \\
+	\texttt{first.author@example.org} \\\And
+	Second Author \\
+	Affiliation / Address line 1 \\
+	\texttt{second.author@example.org}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. *ACL abstracts run to about 150 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+Use \citet{lamport1994latex} when the authors are the subject of the sentence.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Experiments}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+What the result means, what it does not show, and what comes next.
+
+\section*{Limitations}
+A named section, required by *ACL and not counted against the page limit.
+
+\section*{Ethics Statement}
+Required where the work touches human data, annotation or deployment.
+
+\section*{Acknowledgements}
+Who helped, and who paid for it.
+
+%% acl.sty sets \bibliographystyle{acl_natbib} itself, so there is none here.
+\bibliography{refs,sample}
+
+\end{document}

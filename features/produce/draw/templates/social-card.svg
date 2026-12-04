@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="1080" height="1080" fill="#d6beea"/>
+  <rect x="70" y="70" width="940" height="940" rx="48" fill="#ffffff"/>
+  <rect x="130" y="140" width="190" height="48" rx="24" fill="#f3ecfa"/><text x="225" y="172" font-size="22" fill="#6e4a9e" text-anchor="middle">新论文发表</text>
+  <text x="130" y="320" font-size="62" font-weight="700" fill="#1e2430">一句话讲清</text>
+  <text x="130" y="400" font-size="62" font-weight="700" fill="#1e2430">你的核心发现</text>
+  <rect x="130" y="470" width="820" height="330" rx="24" fill="#f7f9fc"/><text x="540" y="645" font-size="22" fill="#636c7c" text-anchor="middle">在这里放关键图</text>
+  <text x="130" y="880" font-size="26" fill="#4a5363">期刊名 · 2026</text>
+  <text x="130" y="925" font-size="22" fill="#6e4a9e">doi.org/10.xxxx/xxxxx</text>
+</svg>

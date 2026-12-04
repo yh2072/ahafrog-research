@@ -1,0 +1,36 @@
+Bundled brand fonts
+===================
+
+quicksand-latin.woff2, quicksand-latin-ext.woff2
+	Quicksand -- Copyright (c) Andrew Paglinawan
+	https://fonts.google.com/specimen/Quicksand
+	Variable font, weight axis 500-700.
+
+nunito-latin.woff2, nunito-latin-ext.woff2
+	Nunito -- Copyright (c) The Nunito Project Authors
+	https://fonts.google.com/specimen/Nunito
+	Variable font, weight axis 400-800.
+
+Both families are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/
+
+Only the `latin` and `latin-ext` subsets are bundled. `latin-ext` is included
+because author names in a reference manager routinely carry European diacritics
+(Müller, Łukasz, Šimon) that the base `latin` subset does not cover.
+
+Two CJK faces are bundled (below); the rest of the Chinese options come from
+the system. See features/capture/shared/theme/af-tokens.css -- search for
+data-af-font -- for every face and the stack it sits in.
+
+To refresh these files, re-download the subsets referenced by:
+	https://fonts.googleapis.com/css2?family=Quicksand:wght@500..700&display=swap
+	https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap
+(request with a modern browser User-Agent to be served WOFF2), and update the
+`unicode-range` descriptors in af-tokens.css to match.
+
+lxgw-wenkai-regular.ttf, lxgw-wenkai-medium.ttf
+	LXGW WenKai (霞鹜文楷) v1.530 -- Copyright (c) LXGW
+	https://github.com/lxgw/LxgwWenKai
+	LXGWWenKai-Regular.ttf and LXGWWenKai-Medium.ttf from the v1.530
+	release, unmodified, renamed. SIL Open Font License, Version 1.1.
+	The default face for Chinese text (Settings → General → 界面字体).

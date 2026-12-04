@@ -1,0 +1,304 @@
+#!/bin/bash
+set -euo pipefail
+
+# Assemble the Coding workbench that ships inside the app bundle.
+#
+#   stage_coding <outdir>
+#
+# <outdir> becomes Contents/Resources/coding, holding `shell/` -- the parts of
+# features/experiment/coding/shell the server runs from, in the same layout:
+#
+#   shell/scripts/code-server.sh|js   what Coding.Server looks for
+#   shell/out/                        the built workbench, AhaFrog's patches in
+#   shell/node_modules/               what the server and its hosts require
+#                                     (remote/node_modules links here; see below)
+#   shell/extensions/                 the built-in extensions, production deps
+#                                     only, the ones they share kept once
+#   shell/product.json, package.json
+#
+# It runs on Studio's Node 24 (Resources/studio/node/<platform>-<arch>/node):
+# every native module the server loads is N-API, so the shell's .nvmrc
+# (20.18.2) pins nothing that matters at runtime. Checked end to end, on
+# 24.18.0 and on 20.18.2 with the same results, and again on this script's
+# output: workbench, explorer, editor, file watching, extension host, and a
+# command run in the integrated terminal.
+#
+# Before this, an installed app had no Coding at all: the shell lived only in
+# a source checkout, and the tab asked the user to locate one.
+#
+# The source tree is 3.1 GB, nearly all of it build and dev dependencies;
+# this copies what runs, about 530 MB, every binary in it universal.
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+CALLDIR="$(dirname "$SCRIPT_DIR")"
+REPO_DIR="$(dirname "$(dirname "$CALLDIR")")"
+. "$CALLDIR/config.sh"
+
+SHELL_SRC="$REPO_DIR/features/experiment/coding/shell"
+
+if command -v shasum > /dev/null; then
+	sha256="shasum -a 256"
+else
+	sha256=sha256sum
+fi
+
+if [ -z "${1:-}" ]; then
+	echo "Usage: $0 <outdir>" >&2
+	exit 1
+fi
+OUT="$1"
+DEST="$OUT/shell"
+
+for need in out/server-main.js remote/node_modules scripts/code-server.js product.json; do
+	if [ ! -e "$SHELL_SRC/$need" ]; then
+		echo "stage_coding: $SHELL_SRC/$need is missing -- build the Coding shell first" >&2
+		exit 1
+	fi
+done
+
+# The workbench must carry AhaFrog's changes, which live in out/ only by way
+# of shell-patches (a rebuilt out/ is Void's until they are applied)
+if ! node "$REPO_DIR/features/experiment/coding/scripts/apply-shell-patches.mjs" --check > /dev/null; then
+	echo "stage_coding: shell/out is missing AhaFrog patches -- run apply-shell-patches.mjs" >&2
+	exit 1
+fi
+
+rm -rf "$OUT"
+mkdir -p "$DEST/scripts" "$DEST/remote" "$DEST/node_modules"
+
+# cp -c clones on APFS: no extra disk until something changes
+clone() { cp -cR "$@" 2>/dev/null || cp -R "$@"; }
+
+# --- the server and the workbench it serves --------------------------------
+clone "$SHELL_SRC/out" "$DEST/out"
+cp "$SHELL_SRC/product.json" "$SHELL_SRC/package.json" "$DEST/"
+# The server reads the brand theme from the shell's root
+# (out/vs/server/node/webClientServer.js); without it the workbench comes up
+# in VS Code's stock colours. And the upstream license notices travel with
+# upstream's code
+for f in ahafrog-brand-theme.json LICENSE.txt LICENSE-VS-Code.txt ThirdPartyNotices.txt; do
+	[ -f "$SHELL_SRC/$f" ] && cp "$SHELL_SRC/$f" "$DEST/"
+done
+# scripts/package.json says "commonjs": without it code-server.js is read as
+# an ES module (the shell's own package.json is "type": "module") and fails
+cp "$SHELL_SRC/scripts/code-server.js" "$SHELL_SRC/scripts/code-server.sh" "$SHELL_SRC/scripts/package.json" "$DEST/scripts/"
+[ -f "$SHELL_SRC/scripts/code-server.bat" ] && cp "$SHELL_SRC/scripts/code-server.bat" "$DEST/scripts/"
+cp "$SHELL_SRC/remote/package.json" "$DEST/remote/"
+# Not remote/web (62 MB): nothing in out/ serves it, and the workbench passes
+# the same checks without it
+if [ -d "$SHELL_SRC/resources/server" ]; then
+	mkdir -p "$DEST/resources"
+	clone "$SHELL_SRC/resources/server" "$DEST/resources/server"
+fi
+
+# --- what the server requires ------------------------------------------------
+# remote/package.json names the server's dependencies (upstream's release
+# server ships exactly those). Their copies come from the shell's own
+# node_modules, not remote/node_modules, because that is what runs: from
+# sources (VSCODE_DEV), out/bootstrap-import.js means to point the server at
+# remote/node_modules but computes its folder one level too high, and serves
+# shell/package.json's dependencies out of shell/node_modules, as CommonJS.
+# remote/'s newer @vscode/ripgrep is an ES module, which that redirect then
+# fails to load. So the copy here is what the source tree has been running,
+# and has been tested on.
+NM="$DEST/node_modules"
+rm -rf "$NM"
+mkdir -p "$NM"
+server_deps=$(node -p "Object.keys(require('$SHELL_SRC/remote/package.json').dependencies).join(' ')")
+# Plus: open for code-server.js, and the SDKs Void's chat calls the model
+# with, on the server (out/vs/workbench/contrib/void/node/llmMessage) -- not
+# the ones only its desktop (electron-main) code imports: MCP, posthog
+node "$SCRIPT_DIR/copy_pkg_closure.mjs" "$SHELL_SRC/node_modules" "$NM" \
+	$server_deps open \
+	openai @anthropic-ai/sdk @google/genai ollama @mistralai/mistralai google-auth-library
+ln -s ../node_modules "$DEST/remote/node_modules"
+
+# Windows-only payload and native-module build inputs: never loaded on a Mac
+rm -rf "$NM"/node-pty/prebuilds/win32-* "$NM"/node-pty/deps "$NM"/node-pty/third_party \
+	"$NM"/node-pty/src "$NM"/node-pty/scripts \
+	"$NM"/@vscode/windows-* "$NM"/@vscode/deviceid/build/Release/windows.node
+find "$NM" -type d \( -name test -o -name tests -o -name __tests__ -o -name '.github' \) -prune -exec rm -rf {} +
+
+# --- built-in extensions, each with its production dependencies only -------
+# npm ls --omit=dev lists the installed production closure; everything else
+# under node_modules (typescript's 49 MB is the exception that is needed: the
+# TypeScript extension runs it as tsserver) is the extensions' build tooling
+EXT_SRC="$SHELL_SRC/extensions"
+EXT_DEST="$DEST/extensions"
+mkdir -p "$EXT_DEST"
+copy_prod_closure() {
+	# $1 = package dir in the source tree, $2 = the same dir in the copy
+	local src="$1" dest="$2"
+	[ -d "$src/node_modules" ] || return 0
+	(cd "$src" && npm ls --omit=dev --all --parseable 2>/dev/null || true) \
+		| tail -n +2 | while read -r dep; do
+			case "$dep" in "$src"/node_modules/*) ;; *) continue ;; esac
+			local rel="${dep#"$src"/}"
+			# A nested dependency arrives with (or after) its parent; copy
+			# each directory once, without its own node_modules, which is
+			# walked by the lines that name it
+			mkdir -p "$dest/$rel"
+			(cd "$dep" && find . -mindepth 1 -maxdepth 1 ! -name node_modules -exec cp -cR {} "$dest/$rel/" \; 2>/dev/null \
+				|| find . -mindepth 1 -maxdepth 1 ! -name node_modules -exec cp -R {} "$dest/$rel/" \;)
+		done
+}
+for dir in "$EXT_SRC"/*/; do
+	name="$(basename "$dir")"
+	[ "$name" = node_modules ] && continue
+	[ -f "$dir/package.json" ] || continue
+	mkdir -p "$EXT_DEST/$name"
+	(cd "$dir" && find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name test ! -name '.vscode-test*' \
+		-exec cp -cR {} "$EXT_DEST/$name/" \; 2>/dev/null \
+		|| find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name test -exec cp -R {} "$EXT_DEST/$name/" \;)
+	copy_prod_closure "${dir%/}" "$EXT_DEST/$name"
+done
+cp "$EXT_SRC/package.json" "$EXT_DEST/"
+copy_prod_closure "$EXT_SRC" "$EXT_DEST"
+# Most extensions carry the same ~100 MB telemetry stack; keep one copy
+node "$SCRIPT_DIR/hoist_extension_deps.mjs" "$EXT_DEST"
+
+# --- both Mac architectures ---------------------------------------------------
+# The app is universal; the shell was installed on one machine, so its
+# native pieces are that machine's architecture only. Without the other, an
+# Intel Mac's server starts and then fails at its first terminal, search or
+# file watch. Found rather than listed, in two kinds:
+#
+#   per-platform packages  rg (@vscode/ripgrep-darwin-*), the file watcher
+#                          (@parcel/watcher-darwin-*): a package that names
+#                          them as optional dependencies gets both Mac ones,
+#                          from npm, at the version it names. (remote's file
+#                          watcher was installed without either.)
+#   built from source      build/Release/*.node (kerberos, native-watchdog,
+#                          @vscode/spdlog): N-API, built here for the other
+#                          architecture and welded into one file with lipo
+#
+# node-pty ships prebuilds for both and needs nothing.
+if [ "$(uname)" = Darwin ]; then
+	node "$SCRIPT_DIR/fetch_platform_packages.mjs" "$NM" "$DEST/extensions/node_modules"
+
+	here="$(uname -m)"; [ "$here" = x86_64 ] && here=x64
+	other=x64; [ "$here" = x64 ] && other=arm64
+	other_lipo=x86_64; [ "$other" = arm64 ] && other_lipo=arm64
+
+	# rg: an @vscode/ripgrep that keeps it in bin/ (the 1.15 line) gets the
+	# other architecture from the release its own install fetched from
+	for rg in $(find "$NM" -path '*/@vscode/ripgrep/bin/rg' -type f); do
+		lipo "$rg" -verify_arch "$other_lipo" 2>/dev/null && continue
+		triple=x86_64; [ "$other" = arm64 ] && triple=aarch64
+		sum_var="RIPGREP_PREBUILT_SHA256_$triple"
+		tgz_name="ripgrep-$RIPGREP_PREBUILT_VERSION-$triple-apple-darwin.tar.gz"
+		tmp=$(mktemp -d)
+		curl -fL --retry 3 -sS -o "$tmp/$tgz_name" \
+			"https://github.com/microsoft/ripgrep-prebuilt/releases/download/$RIPGREP_PREBUILT_VERSION/$tgz_name"
+		got=$($sha256 "$tmp/$tgz_name" | cut -d' ' -f1)
+		if [ "$got" != "${!sum_var}" ]; then
+			echo "stage_coding: $tgz_name checksum $got does not match config.sh" >&2
+			exit 1
+		fi
+		tar -xzf "$tmp/$tgz_name" -C "$tmp"
+		lipo -create "$rg" "$(find "$tmp" -name rg -type f | head -1)" -output "$rg.universal"
+		mv "$rg.universal" "$rg"
+		chmod 755 "$rg"
+		echo "stage_coding: rg -> $(lipo -archs "$rg")"
+		rm -rf "$tmp"
+	done
+	npm_dir="$(dirname "$(dirname "$(command -v npm)")")/lib/node_modules/npm"
+	node_gyp="$npm_dir/node_modules/node-gyp/bin/node-gyp.js"
+	# Compile leftovers ship nothing anyone runs
+	find "$NM" -type d -path '*/build/Release/obj.target' -prune -exec rm -rf {} +
+	find "$NM" -type d -path '*/build/Release/.deps' -prune -exec rm -rf {} +
+
+	# Natives compiled at install time: everything Mach-O in a package's
+	# build/Release (node-pty keeps its spawn-helper there beside pty.node)
+	find "$NM" -type d -path '*/build/Release' -prune | while read -r release; do
+		pkg_dir="${release%/build/Release}"
+		pkg="${pkg_dir#"$NM"/}"
+		needs=0
+		while read -r f; do
+			lipo -archs "$f" > /dev/null 2>&1 || continue
+			lipo "$f" -verify_arch "$other_lipo" 2>/dev/null || needs=1
+		done < <(find "$release" -type f)
+		[ $needs = 1 ] || continue
+		# Loads a per-platform package first, and has both: the local build
+		# is never used (@parcel/watcher)
+		both=$(node -e '
+			const fs = require("fs"), path = require("path");
+			const pj = JSON.parse(fs.readFileSync(path.join(process.argv[1], "package.json")));
+			const names = Object.keys(pj.optionalDependencies || {}).filter(n => /-darwin-(arm64|x64)$/.test(n));
+			const here = n => [path.join(process.argv[2], n), path.join(process.argv[1], "node_modules", n)]
+				.some(d => fs.existsSync(path.join(d, "package.json")));
+			console.log(names.length >= 2 && names.every(here) ? 1 : 0);
+		' "$pkg_dir" "$NM")
+		if [ "$both" = 1 ]; then
+			rm -rf "$pkg_dir/build"
+			echo "stage_coding: $pkg -> its darwin-arm64 and darwin-x64 packages (local build dropped)"
+			continue
+		fi
+		# Rebuilt from the source tree's copy (pruning took node-pty's sources
+		# out of this one), laid out as node_modules/<pkg> in a scratch folder
+		# with what its binding.gyp includes -- built where it sits, gyp's
+		# relative paths into the staged tree reach outside the build folder
+		src_pkg="$SHELL_SRC/node_modules/$pkg"
+		[ -d "$src_pkg/src" ] || [ -f "$src_pkg/binding.gyp" ] || {
+			echo "stage_coding: no sources to build $pkg for $other" >&2
+			exit 1
+		}
+		tmp=$(mktemp -d)
+		mkdir -p "$tmp/node_modules/$(dirname "$pkg")"
+		cp -R "$src_pkg" "$tmp/node_modules/$pkg"
+		rm -rf "$tmp/node_modules/$pkg/build"
+		for dep in node-addon-api nan; do
+			[ -d "$SHELL_SRC/node_modules/$dep" ] && [ ! -e "$tmp/node_modules/$dep" ] \
+				&& cp -R "$SHELL_SRC/node_modules/$dep" "$tmp/node_modules/$dep"
+		done
+		(cd "$tmp/node_modules/$pkg" && node "$node_gyp" rebuild --arch="$other" > "$tmp/gyp.log" 2>&1) || {
+			echo "stage_coding: building $pkg for $other failed:" >&2
+			tail -20 "$tmp/gyp.log" >&2
+			exit 1
+		}
+		other_release="$tmp/node_modules/$pkg/build/Release"
+		while read -r f; do
+			lipo -archs "$f" > /dev/null 2>&1 || continue
+			rel="${f#"$release"/}"
+			slice="$other_release/$rel"
+			[ -f "$slice" ] || { echo "stage_coding: $pkg: no $other build of $rel" >&2; exit 1; }
+			# kerberos's binding.gyp builds both architectures itself on an
+			# arm64 host; the others build the one asked for
+			if lipo "$slice" -verify_arch arm64 x86_64 2>/dev/null; then
+				cp "$slice" "$f"
+			else
+				lipo -create "$f" "$slice" -output "$f.universal"
+				mv "$f.universal" "$f"
+			fi
+			chmod 755 "$f"
+			echo "stage_coding: $pkg/$rel -> $(lipo -archs "$f")"
+		done < <(find "$release" -type f)
+		rm -rf "$tmp"
+	done
+
+	# Nothing left that one kind of Mac cannot run: every Mach-O is either
+	# universal or in a folder named for its architecture
+	missing=$(find "$DEST" -type f \( -name '*.node' -o -perm -u+x \) 2>/dev/null \
+		| grep -vE 'darwin-(arm64|x64)/' | while read -r f; do
+			lipo -archs "$f" > /dev/null 2>&1 || continue   # not Mach-O
+			lipo "$f" -verify_arch arm64 x86_64 2>/dev/null || echo "$f"
+		done)
+	if [ -n "$missing" ]; then
+		echo "stage_coding: these run on one architecture only:" >&2
+		echo "$missing" >&2
+		exit 1
+	fi
+fi
+
+# Apple Silicon runs no unsigned code. What lipo merged keeps each half's
+# own signature, which a linker or an upstream build may or may not have
+# made; sign every binary here so none depends on that
+if [ "$(uname)" = Darwin ]; then
+	find "$DEST" -type f \( -name '*.node' -o -perm -u+x \) | while read -r f; do
+		lipo -archs "$f" > /dev/null 2>&1 || continue
+		/usr/bin/codesign --force --sign - "$f" > /dev/null 2>&1 \
+			|| { echo "stage_coding: could not sign $f" >&2; exit 1; }
+	done
+fi
+
+echo "stage_coding: $(du -sh "$OUT" | cut -f1) at $OUT"

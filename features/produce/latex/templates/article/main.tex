@@ -1,0 +1,73 @@
+%% A plain LaTeX article: no publisher style, just a clean starting point.
+%% Everything here is in TeX Live; swap the class when you pick a venue.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\title{A Title That Says What You Found}
+\author{First Author\thanks{first.author@example.org} \and Second Author}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. Keep it under 250 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next
+\citep{lamport1994latex}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs,sample}
+
+\end{document}

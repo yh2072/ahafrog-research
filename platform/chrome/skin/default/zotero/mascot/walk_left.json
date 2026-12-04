@@ -1,0 +1,9 @@
+{
+  "name": "walk_left",
+  "frames": 20,
+  "fps": 30,
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "seconds": 0.667,
+  "lottie": "reference/lottie/walk_left.json"
+}

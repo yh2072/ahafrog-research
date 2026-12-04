@@ -1,0 +1,5 @@
+{
+  "name": "serious-game-build",
+  "description": "Turn research knowledge into a playable serious game (not a quiz) using OpenGame's template + debug layer; zero-key skill mode drives via the local agent.",
+  "version": "0.1.0"
+}

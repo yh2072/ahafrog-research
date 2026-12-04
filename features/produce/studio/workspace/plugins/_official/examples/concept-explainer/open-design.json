@@ -1,0 +1,133 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "example-concept-explainer",
+  "title": "Concept Explainer",
+  "title_i18n": {
+    "zh-CN": "概念探究页",
+    "zh-TW": "概念探究頁",
+    "ja": "コンセプト解説",
+    "ko": "개념 탐구",
+    "de": "Concept Explainer",
+    "fr": "Concept Explainer",
+    "ru": "Concept Explainer",
+    "es": "Concept Explainer",
+    "pt-BR": "Concept Explainer",
+    "it": "Concept Explainer",
+    "vi": "Concept Explainer",
+    "pl": "Concept Explainer",
+    "id": "Concept Explainer",
+    "nl": "Concept Explainer",
+    "ar": "Concept Explainer",
+    "tr": "Concept Explainer",
+    "uk": "Concept Explainer",
+    "en": "Concept Explainer"
+  },
+  "version": "0.1.0",
+  "description": "Interactive concept explainer with controls, schematic chart, and teaching hints for a scientific mechanism. Legacy \"explainer\" / \"interactive demo\" triggers still match.",
+  "description_i18n": {
+    "zh-CN": "ahafrog 风格的交互概念页：拖动 1–2 个参数看模型响应，并区分事实与模型图例。",
+    "zh-TW": "ahafrog 風格的交互概念頁：拖動 1–2 個參數看模型響應，並區分事實與模型圖例。",
+    "ja": "ahafrog スタイルのインタラクティブな概念解説ページ。",
+    "ko": "ahafrog 스타일 인터랙티브 개념 탐구 페이지.",
+    "de": "Interactive concept explainer in the ahafrog system.",
+    "fr": "Interactive concept explainer in the ahafrog system.",
+    "ru": "Interactive concept explainer in the ahafrog system.",
+    "es": "Interactive concept explainer in the ahafrog system.",
+    "pt-BR": "Interactive concept explainer in the ahafrog system.",
+    "it": "Interactive concept explainer in the ahafrog system.",
+    "vi": "Interactive concept explainer in the ahafrog system.",
+    "pl": "Interactive concept explainer in the ahafrog system.",
+    "id": "Interactive concept explainer in the ahafrog system.",
+    "nl": "Interactive concept explainer in the ahafrog system.",
+    "ar": "Interactive concept explainer in the ahafrog system.",
+    "tr": "Interactive concept explainer in the ahafrog system.",
+    "uk": "Interactive concept explainer in the ahafrog system.",
+    "en": "Interactive concept explainer with controls, schematic chart, and teaching hints for a scientific mechanism. Legacy \"explainer\" / \"interactive demo\" triggers still match."
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Open Design",
+    "url": "https://github.com/nexu-io"
+  },
+  "homepage": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/concept-explainer",
+  "tags": [
+    "example",
+    "first-party",
+    "prototype",
+    "science",
+    "concept-explainer",
+    "interactive-explainer",
+    "eli5",
+    "science-learning",
+    "education",
+    "ahafrog"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "platform": "desktop",
+    "scenario": "science",
+    "surface": "web",
+    "preview": {
+      "type": "html",
+      "entry": "./example.html"
+    },
+    "useCase": {
+      "query": {
+        "en": "Interactive concept explainer with controls, schematic chart, and teaching hints for a scientific mechanism. Legacy \"explainer\" / \"interactive demo\" triggers still match.",
+        "zh-CN": "使用这个插件完成以下任务：用 ahafrog 风格做指数增长 vs 线性增长的交互探究页，含两个滑条和事实/模型图例。"
+      },
+      "exampleOutputs": [
+        {
+          "path": "./example.html",
+          "title": "Concept Explainer"
+        }
+      ]
+    },
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ],
+      "designSystem": {
+        "primary": true
+      },
+      "craft": [
+        "typography",
+        "color",
+        "anti-ai-slop",
+        "figure-integrity",
+        "scientific-visual",
+        "accessibility-baseline"
+      ],
+      "assets": [
+        "./example.html"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}

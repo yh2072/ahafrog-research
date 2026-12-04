@@ -1,0 +1,23 @@
+// 斜杠菜单与插入菜单是同一份清单的两个入口，所以共用 .af-menu 的外观
+// （见 _ahafrog-menu.scss）。这里只补它作为浮层特有的部分。
+.slash-menu-popup {
+	border-radius: var(--af-radius-md);
+	border: 1.5px solid var(--af-border);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-float);
+	padding: var(--af-space-1);
+	// 出现是"弹"一下而不是硬切 -- 设计系统对入场动效的要求
+	animation: af-menu-in var(--af-duration-quick) var(--af-ease-bounce);
+}
+
+@keyframes af-menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-2px) scale(.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="841" height="1189" viewBox="0 0 841 1189" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="841" height="1189" fill="#f7f9fc"/>
+  <rect width="841" height="190" fill="#7fb9e6"/>
+  <circle cx="770" cy="40" r="120" fill="#d6beea" opacity=".55"/>
+  <circle cx="60" cy="180" r="70" fill="#f4d77a" opacity=".6"/>
+  <text x="48" y="92" font-size="40" font-weight="700" fill="#13202e">研究题目：一句话说清你的发现</text>
+  <text x="48" y="134" font-size="18" fill="#13202e">作者一¹, 作者二², 作者三¹ · ¹机构名称 ²机构名称</text>
+  <text x="48" y="164" font-size="14" fill="#13202e" opacity=".8">会议名称 2026 · 联系邮箱 name@university.edu</text>
+  <g>
+    <rect x="40" y="220" width="370" height="250" rx="16" fill="#ffffff" stroke="#dde3ec"/>
+    <rect x="40" y="220" width="8" height="250" rx="4" fill="#7fb9e6"/>
+    <text x="68" y="258" font-size="22" font-weight="700" fill="#1e2430">背景</text>
+    <text x="68" y="292" font-size="14" fill="#4a5363">用 2–3 句话说明问题是什么、为什么重要。</text>
+    <text x="68" y="316" font-size="14" fill="#4a5363">已有工作的局限在哪里？</text>
+    <text x="68" y="352" font-size="22" font-weight="700" fill="#1e2430">研究问题</text>
+    <text x="68" y="386" font-size="14" fill="#4a5363">• 问题一</text>
+    <text x="68" y="410" font-size="14" fill="#4a5363">• 问题二</text>
+  </g>
+  <g>
+    <rect x="431" y="220" width="370" height="250" rx="16" fill="#ffffff" stroke="#dde3ec"/>
+    <rect x="431" y="220" width="8" height="250" rx="4" fill="#b7c96a"/>
+    <text x="459" y="258" font-size="22" font-weight="700" fill="#1e2430">方法</text>
+    <rect x="459" y="280" width="314" height="160" rx="10" fill="#eef3da"/>
+    <text x="616" y="366" font-size="14" fill="#556a12" text-anchor="middle">在这里放流程图或实验设计图</text>
+  </g>
+  <g>
+    <rect x="40" y="492" width="761" height="420" rx="16" fill="#ffffff" stroke="#dde3ec"/>
+    <rect x="40" y="492" width="8" height="420" rx="4" fill="#ff8f45"/>
+    <text x="68" y="532" font-size="22" font-weight="700" fill="#1e2430">结果</text>
+    <rect x="68" y="556" width="340" height="250" rx="10" fill="#ffeadb"/>
+    <text x="238" y="686" font-size="14" fill="#a84a08" text-anchor="middle">图 1</text>
+    <rect x="432" y="556" width="340" height="250" rx="10" fill="#fee5ec"/>
+    <text x="602" y="686" font-size="14" fill="#b8325c" text-anchor="middle">图 2</text>
+    <text x="68" y="842" font-size="15" fill="#1e2430">关键发现一句话：效应量、显著性和方向。</text>
+    <text x="68" y="870" font-size="14" fill="#4a5363">图注：说明图中每个元素表示什么。</text>
+  </g>
+  <g>
+    <rect x="40" y="934" width="500" height="200" rx="16" fill="#ffffff" stroke="#dde3ec"/>
+    <rect x="40" y="934" width="8" height="200" rx="4" fill="#d6beea"/>
+    <text x="68" y="974" font-size="22" font-weight="700" fill="#1e2430">结论</text>
+    <text x="68" y="1008" font-size="14" fill="#4a5363">• 结论一</text>
+    <text x="68" y="1032" font-size="14" fill="#4a5363">• 结论二</text>
+    <text x="68" y="1056" font-size="14" fill="#4a5363">• 下一步工作</text>
+  </g>
+  <g>
+    <rect x="561" y="934" width="240" height="200" rx="16" fill="#fcf4d9" stroke="#f4d77a"/>
+    <rect x="621" y="964" width="120" height="120" rx="8" fill="#ffffff" stroke="#f4d77a"/>
+    <text x="681" y="1028" font-size="12" fill="#7f5f00" text-anchor="middle">二维码</text>
+    <text x="681" y="1110" font-size="12" fill="#7f5f00" text-anchor="middle">扫码阅读全文</text>
+  </g>
+  <text x="48" y="1166" font-size="11" fill="#636c7c">参考文献：[1] 作者, 年份. 题目. 期刊.  [2] ……</text>
+</svg>

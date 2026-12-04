@@ -1,0 +1,305 @@
+.coding-split {
+	min-height: 0;
+	height: 100%;
+	// anchor for the edge-floating context handle
+	position: relative;
+}
+
+// Keep this a plain XUL box. CSS display:flex on a XUL vbox collapses the
+// child <browser flex="1"> to 0×0 — looks like a permanent white pane while
+// the right rail still works.
+.coding-workbench-wrap {
+	position: relative;
+	min-width: 0;
+	min-height: 0;
+}
+
+.coding-workbench {
+	min-width: 0;
+	min-height: 0;
+}
+
+.coding-workbench-fallback {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+
+	// display: flex above defeats the UA sheet's [hidden] { display: none },
+	// so this opaque overlay would permanently cover the workbench (uniform
+	// cream pane -- reads as a white screen) unless re-hidden explicitly.
+	&[hidden] {
+		display: none;
+	}
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 24px;
+	background: var(--af-surface);
+	text-align: center;
+
+	p {
+		max-width: 36em;
+		margin: 0;
+		opacity: 0.85;
+	}
+
+	button {
+		@extend .af-btn;
+		min-height: 32px;
+	}
+}
+
+.coding-context-strip {
+	// Edge-floating handle: takes NO layout space (workbench stays full
+	// width) and is invisible until the pointer reaches the bottom-right
+	// edge -- the rail reopens from here when collapsed.
+	position: absolute;
+	inset-inline-end: 0;
+	bottom: 12px;
+	width: 18px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+	z-index: 3;
+	// invisible container must never eat pointer events meant for the
+	// workbench (e.g. the chat scrollbar underneath) -- only the button is
+	// interactive
+	pointer-events: none;
+
+	button {
+		pointer-events: auto;
+	}
+
+	&:hover,
+	&:focus-within {
+		opacity: 1;
+	}
+
+	&:hover {
+		opacity: 1;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	button {
+		writing-mode: vertical-rl;
+		border: 1px solid var(--material-border-quinary, rgba(0, 0, 0, 0.1));
+		border-inline-end: none;
+		border-start-start-radius: 6px;
+		border-end-start-radius: 6px;
+		background: var(--material-background, #fffdf8);
+		cursor: pointer;
+		font: inherit;
+		font-size: 11px;
+		opacity: 0.85;
+		padding: 10px 3px;
+
+		&:hover {
+			opacity: 1;
+		}
+	}
+}
+
+coding-context-pane {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	height: 100%;
+
+	// display: flex above would defeat the UA [hidden] rule (same trap as the
+	// workbench fallback overlay) -- re-hide explicitly.
+	&[hidden] {
+		display: none;
+	}
+	overflow: auto;
+	// The workbench beside this rail is skinned with 3px ink edges by the
+	// coding skin (features/experiment/coding/bridge/skin.js). A 1px grey
+	// hairline here made the seam between the two halves of one tab look like
+	// two different products meeting.
+	border-inline-start: var(--af-rule);
+	background: var(--af-surface-sunken);
+}
+
+.coding-context-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 10px 12px 16px;
+	font-size: 0.92em;
+
+	// html:button + Fluent .label previously painted empty pills
+	button {
+		@extend .af-btn;
+		@extend .af-btn-ghost;
+		min-height: 28px;
+		font-size: 0.9em;
+
+		&:hover:not(:disabled) {
+			background: var(--af-surface-raised);
+		}
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+}
+
+.coding-context-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.coding-context-title {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.coding-context-section h3 {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	opacity: 0.6;
+}
+
+.coding-ai-status {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 0.85em;
+	opacity: 0.8;
+	margin-bottom: 2px;
+}
+
+.coding-context-collection,
+.coding-context-folder,
+.coding-context-server {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	margin-bottom: 2px;
+}
+
+.coding-context-folder {
+	font-size: 0.85em;
+	opacity: 0.8;
+}
+
+.coding-context-project-actions,
+.coding-context-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.coding-context-lit-list,
+.coding-context-run-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-height: 140px;
+	overflow: auto;
+	scrollbar-width: thin;
+}
+
+.coding-context-lit-item,
+.coding-context-run-item {
+	padding: 4px 6px;
+	border-radius: var(--af-radius-sm);
+	cursor: pointer;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.coding-context-lit-item:hover,
+.coding-context-run-item:hover {
+	background: var(--material-button, rgba(0, 0, 0, 0.06));
+}
+
+.coding-context-run-item.selected {
+	background: var(--color-accent, rgba(0, 0, 0, 0.1));
+}
+
+.coding-context-empty {
+	opacity: 0.5;
+	font-size: 12px;
+	padding: 4px 0;
+}
+
+.coding-context-run-events {
+	margin-top: 6px;
+	max-height: 120px;
+	overflow: auto;
+	font-size: 0.85em;
+	opacity: 0.9;
+}
+
+.coding-context-event {
+	padding: 2px 0;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.coding-context-export {
+	margin-top: 6px;
+}
+
+.coding-context-export-hint {
+	margin-top: 4px;
+	font-size: 0.85em;
+	opacity: 0.7;
+}
+
+// Which local agent runs in the project folder. One quiet row above the
+// workbench, in the app's chrome colours, so it reads as part of the tab
+// rather than of the editor.
+.coding-agent-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 36px;
+	padding: 4px 12px;
+	background: var(--af-surface-raised, var(--material-toolbar));
+	border-bottom: 1px solid var(--af-line, var(--fill-quinary));
+	font-size: 12px;
+	color: var(--af-ink-soft, var(--fill-secondary));
+
+	&:empty,
+	&[hidden] {
+		display: none;
+	}
+
+	button {
+		height: 26px;
+		padding: 0 10px;
+		border-radius: 8px;
+		border: 1px solid var(--af-line, var(--fill-quinary));
+		background: var(--af-surface, var(--material-background));
+		color: var(--af-ink, var(--fill-primary));
+		font: inherit;
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--af-accent, var(--accent-blue));
+		}
+
+		&:disabled {
+			opacity: .5;
+			cursor: default;
+		}
+	}
+}

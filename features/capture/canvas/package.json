@@ -1,0 +1,10 @@
+{
+	"name": "zotero-canvas",
+	"version": "0.2.0",
+	"private": true,
+	"description": "Ahafrog Canvas host (Page/Edgeless + packages/block-engine)",
+	"scripts": {
+		"build": "node scripts/build.js"
+	},
+	"license": "AGPL-3.0"
+}

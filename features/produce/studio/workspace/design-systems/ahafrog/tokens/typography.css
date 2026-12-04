@@ -1,0 +1,13 @@
+:root{
+--font-display:'Quicksand',ui-rounded,system-ui,sans-serif;
+--font-body:'Nunito',ui-rounded,system-ui,sans-serif;
+--text-hero:clamp(40px,5vw,56px); --text-h1:36px; --text-h2:28px; --text-h3:22px; --text-h4:18px;
+--text-body-lg:17px; --text-body-md:15px; --text-body-sm:13px; --text-caption:12px;
+--weight-display:700; --weight-heading:600; --weight-body:400; --weight-bold:700;
+--leading-tight:1.15; --leading-heading:1.25; --leading-body:1.55;
+--tracking-display:.01em; --tracking-caps:.14em;
+}
+body{font-family:var(--font-body);color:var(--text-body)}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:var(--weight-heading);line-height:var(--leading-heading)}
+a{color:var(--text-link);text-decoration-color:var(--aqua-100)}
+a:hover{color:var(--aqua-300)}

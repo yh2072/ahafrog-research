@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"name": "main-figure",
+	"assets": {
+		"model.onnx": {
+			"bytes": 12265324,
+			"sha256": "29a73a337a83ec4fa1cb0113387ec0563deff931979f91064a188afa5b5b95cb"
+		}
+	}
+}

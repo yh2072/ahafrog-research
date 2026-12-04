@@ -1,0 +1,138 @@
+/* Ahafrog semantic tokens for note-editor + Track 2 hosts.
+ * Aligns with note-editor/src/stylesheets/abstracts/_ahafrog.scss (--af-*).
+ * Light is DS-canonical; dark keeps hue, lowers luminance (Zotero host needs dark).
+ */
+:root {
+	/* static (theme-independent) */
+	--af-radius-sm: 10px;
+	--af-radius-md: 16px;
+	--af-radius-lg: 22px;
+	--af-radius-pill: 999px;
+	--af-space-1: 4px;
+	--af-space-2: 8px;
+	--af-space-3: 12px;
+	--af-space-4: 16px;
+	--af-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--af-ease-soft: cubic-bezier(0.25, 0.6, 0.35, 1);
+	--af-duration-quick: 150ms;
+	--af-duration-normal: 250ms;
+	--af-font-display: ui-rounded, system-ui, -apple-system, sans-serif;
+	--af-font-body: ui-rounded, system-ui, -apple-system, sans-serif;
+
+	/* light (default) — Ahafrog 2.0 */
+	--af-surface: var(--cream-000, #fffdf8);
+	--af-surface-raised: var(--surface-card, #ffffff);
+	--af-surface-sunken: var(--cream-050, #fff1df);
+	--af-surface-accent: var(--green-050, #eef7e4);
+
+	--af-ink: var(--ink-900, #414b36);
+	--af-ink-soft: var(--ink-700, #5c6650);
+	--af-ink-faint: var(--ink-500, #7d856e);
+
+	--af-border: var(--border-soft, #f0e3d4);
+	--af-border-strong: var(--sand-100, #ebdac1);
+
+	--af-accent: var(--green-300, #afcf69);
+	--af-accent-hover: var(--green-400, #8fb14b);
+	/* pastel green + white fails contrast — ink on green */
+	--af-accent-ink: #2f3826;
+
+	--af-focus: var(--aqua-300, #36c9d1);
+	--af-link: var(--aqua-400, #25a7ae);
+	--af-focus-ring: 0 0 0 3px rgba(54, 201, 209, 0.35);
+
+	--af-secondary: var(--pink-200, #f9b2bc);
+	--af-warning: var(--peach-200, #fcc190);
+	--af-danger: var(--coral-300, #ff9977);
+	--af-success: var(--green-300, #afcf69);
+
+	--af-callout-warning-border: var(--peach-200, #fcc190);
+	--af-callout-warning-bg: var(--cream-100, #fdf3d6);
+	--af-callout-tip-border: var(--aqua-300, #36c9d1);
+	--af-callout-tip-bg: var(--aqua-050, #d9f2f0);
+	--af-callout-pin-border: var(--lilac-200, #b9abd3);
+	--af-callout-pin-bg: var(--lilac-050, #ede3ff);
+	--af-callout-important-border: var(--coral-300, #ff9977);
+	--af-callout-important-bg: var(--peach-050, #fee3d7);
+
+	--af-code-bg: var(--cream-050, #fff1df);
+	--af-divider: var(--sand-100, #ebdac1);
+	--af-quote: var(--green-100, #d3edc5);
+	--af-hover: var(--green-050, #eef7e4);
+	--af-selection: var(--green-100, #d3edc5);
+
+	--af-shadow-card: 0 2px 4px rgba(65, 75, 54, 0.05),
+		0 8px 20px rgba(65, 75, 54, 0.08);
+	--af-shadow-float: 0 4px 10px rgba(65, 75, 54, 0.08),
+		0 16px 36px rgba(65, 75, 54, 0.14);
+	--af-shadow-press: inset 0 2px 4px rgba(65, 75, 54, 0.12);
+
+	/* syntax (note code-highlight) — pastel Ahafrog scopes */
+	--af-syntax-keyword: var(--lilac-200, #b9abd3);
+	--af-syntax-string: var(--green-400, #8fb14b);
+	--af-syntax-number: var(--peach-200, #fcc190);
+	--af-syntax-comment: var(--ink-500, #7d856e);
+	--af-syntax-title: var(--aqua-400, #25a7ae);
+	--af-syntax-attr: var(--coral-300, #ff9977);
+}
+
+:root[data-color-scheme='dark'],
+:root.theme-dark {
+	--af-surface: #1e2418;
+	--af-surface-raised: #2e3526;
+	--af-surface-sunken: #252b1e;
+	--af-surface-accent: #36402b;
+
+	--af-ink: #fff1df;
+	--af-ink-soft: #d3edc5;
+	--af-ink-faint: #aab29b;
+
+	--af-border: #323a2a;
+	--af-border-strong: #3d4634;
+
+	--af-accent: #afcf69;
+	--af-accent-hover: #8fb14b;
+	--af-accent-ink: #16180f;
+
+	--af-focus: #36c9d1;
+	--af-link: #25a7ae;
+	--af-focus-ring: 0 0 0 3px rgba(54, 201, 209, 0.4);
+
+	--af-code-bg: #252b1e;
+	--af-divider: #3d4634;
+	--af-quote: #36402b;
+	--af-hover: #36402b;
+	--af-selection: #414b36aa;
+
+	--af-callout-warning-bg: rgba(252, 193, 144, 0.12);
+	--af-callout-tip-bg: rgba(54, 201, 209, 0.12);
+	--af-callout-pin-bg: rgba(185, 171, 211, 0.14);
+	--af-callout-important-bg: rgba(255, 153, 119, 0.12);
+
+	--af-shadow-card: 0 2px 4px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+	--af-shadow-float: 0 4px 10px rgba(0, 0, 0, 0.26),
+		0 16px 36px rgba(0, 0, 0, 0.4);
+	--af-shadow-press: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]):not(.theme-light) {
+		--af-surface: #1e2418;
+		--af-surface-raised: #2e3526;
+		--af-surface-sunken: #252b1e;
+		--af-surface-accent: #36402b;
+		--af-ink: #fff1df;
+		--af-ink-soft: #d3edc5;
+		--af-ink-faint: #aab29b;
+		--af-border: #323a2a;
+		--af-border-strong: #3d4634;
+		--af-accent: #afcf69;
+		--af-accent-hover: #8fb14b;
+		--af-accent-ink: #16180f;
+		--af-code-bg: #252b1e;
+		--af-divider: #3d4634;
+		--af-quote: #36402b;
+		--af-hover: #36402b;
+		--af-selection: #414b36aa;
+	}
+}

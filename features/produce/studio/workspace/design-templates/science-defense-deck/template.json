@@ -1,0 +1,44 @@
+{
+  "slug": "science-defense-deck",
+  "name": "Science Defense Deck",
+  "tagline": "Ahafrog-styled thesis / lab-talk deck — cream paper, olive ink, leaf-green data accents.",
+  "mood": [
+    "playful-academic",
+    "soft",
+    "spring",
+    "rigorous"
+  ],
+  "occasion": [
+    "thesis defense",
+    "lab talk",
+    "group meeting",
+    "scientific seminar",
+    "course research presentation"
+  ],
+  "tone": [
+    "clear",
+    "warm",
+    "evidence-first"
+  ],
+  "formality": "medium-high",
+  "density": "medium",
+  "palette": {
+    "paper": "#FFFDF8",
+    "ink": "#414B36",
+    "leaf": "#AFCF69",
+    "aqua": "#36C9D1",
+    "blush": "#F9B2BC",
+    "description": "ahafrog cream paper with olive ink; leaf green and aqua for data emphasis"
+  },
+  "typography": {
+    "display": "Quicksand",
+    "body": "Nunito",
+    "style": "rounded geometric display with friendly rounded body; numerals in Nunito"
+  },
+  "scheme": "light",
+  "best_for": "Thesis defense, lab talks, scientific seminars, and teaching decks that should feel warm and rigorous rather than corporate or cold-academic.",
+  "avoid_for": "Aggressive brand manifestos, dark newspaper broadside drama, or SaaS pitch heat.",
+  "slide_count": 12,
+  "navigation": "stacked slides with keyboard, wheel, touch, and dots; .slide.active sync",
+  "source": "open-design design-systems/ahafrog"
+}

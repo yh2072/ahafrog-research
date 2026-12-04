@@ -1,0 +1,66 @@
+.DS_Store
+node_modules
+build/
+dist/build/
+.signatures.json
+tmp
+dist/app/win/codesign
+
+# Downloaded runtime and generated app bundles -- ~1GB, all reproducible
+dist/app/xulrunner/
+dist/app/staging/
+# The developer's running copy (tooling/scripts/restart-user-app.sh)
+dist/app/user-run/
+# tooling/test/isotest.sh builds a throwaway clone of dist/app per tag, so that a
+# test run never rebuilds the app the developer is using, and writes its runner
+# beside the tests. Both are deleted when the run ends -- but a run that is
+# interrupted leaves them behind, and they are an app bundle, not source.
+dist/app-test-*/
+tooling/test/.runtests-isolated-*.sh
+dist/app/dist/
+
+# Dev profile and data dir for the separate ahafrog instance
+.ahafrog-zotero/
+
+# Manual snapshots taken during work
+.backups/
+
+# Reference / staging trees -- study material only, not part of the product build.
+references/*
+!references/README.md
+docs/references/
+
+.ahafrog-dev-profile/
+
+# Local git worktrees (feature isolation)
+.worktrees/
+
+# Superpowers brainstorm companion sessions (local mockups)
+.superpowers/
+
+# Open Design (nexu-io, Apache-2.0) -- vendored locally as the Studio surface.
+# ~4.6GB including its own pnpm store. Kept out of history entirely: what we
+# ship is built from it, not the tree itself. The tree now lives in
+# docs/references/open-design (ignored with docs/references/); the app builds
+# features/produce/studio/workspace instead. open-design is a symlink to the
+# reference copy until the daemon started from it has exited -- no trailing
+# slash, so the symlink is ignored too.
+/open-design
+
+# Rebrand backups: vendored Open Design source, same reason open-design/ is out
+/tooling/scripts/.rebrand/
+features/produce/draw/vendor/
+
+# Studio workspace (features/produce/studio/workspace): source is tracked,
+# build output and runtime data are not
+/features/produce/studio/workspace/**/node_modules/
+/features/produce/studio/workspace/**/dist/
+/features/produce/studio/workspace/apps/web/out/
+/features/produce/studio/workspace/apps/web/.next/
+/features/produce/studio/workspace/**/*.tsbuildinfo
+/features/produce/studio/workspace/.od/
+/features/produce/studio/workspace/.tmp/
+
+# repo-mirror 的语料是 sync.mjs 拉下来的,不进仓库
+/tooling/repo-mirror/data/
+dist/app/user-run-installed/

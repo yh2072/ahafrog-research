@@ -1,0 +1,26 @@
+:root{
+/* ink (dark olive from board headlines) */
+--ink-900:#414b36; --ink-700:#5c6650; --ink-500:#7d856e; --ink-300:#aab29b;
+/* greens — the frog family */
+--green-050:#eef7e4; --green-100:#d3edc5; --green-200:#bfe0a4; --green-300:#afcf69; --green-400:#8fb14b; --green-500:#729539;
+/* pinks & blushes */
+--pink-050:#fee3ec; --pink-100:#fbc9d6; --pink-200:#f9b2bc; --pink-300:#f3a8a8; --pink-400:#e98a95;
+/* peaches & corals */
+--peach-050:#fee3d7; --peach-100:#f7c2ab; --peach-200:#fcc190; --peach-300:#ffbe98; --coral-300:#ff9977; --coral-400:#f0917e;
+/* aquas & blues */
+--aqua-050:#d9f2f0; --aqua-100:#a3dbcf; --aqua-150:#a0d9c5; --aqua-200:#a1dadc; --aqua-250:#9ccfce; --aqua-300:#36c9d1; --aqua-400:#25a7ae; --blue-200:#9fc2dd; --blue-300:#7ca7cc; --sage-100:#c2dad6;
+/* lilacs */
+--lilac-050:#ede3ff; --lilac-100:#e8c1f4; --lilac-200:#b9abd3;
+/* creams & sands */
+--cream-000:#fffdf8; --cream-050:#fff1df; --cream-100:#fdf3d6; --cream-200:#f8e8cb; --sand-100:#ebdac1; --sand-200:#ebc797; --mauve-200:#d5b4b3; --moss-100:#d1d1a5; --chartreuse-100:#e6ed7e;
+/* semantic status (pastel-first) */
+--status-success:var(--green-300); --status-success-soft:var(--green-100);
+--status-info:var(--aqua-300); --status-info-soft:var(--aqua-050);
+--status-warning:var(--peach-200); --status-warning-soft:var(--cream-100);
+--status-danger:var(--coral-300); --status-danger-soft:var(--peach-050);
+/* semantic aliases */
+--surface-page:var(--cream-000); --surface-card:#ffffff; --surface-cream:var(--cream-050); --surface-mint:var(--green-050); --surface-blush:var(--pink-050);
+--text-body:var(--ink-900); --text-soft:var(--ink-700); --text-faint:var(--ink-500); --text-on-accent:#ffffff; --text-link:var(--aqua-400);
+--accent-primary:var(--green-300); --accent-primary-hover:var(--green-400); --accent-secondary:var(--pink-200); --accent-secondary-hover:var(--pink-400); --accent-tertiary:var(--aqua-300);
+--border-soft:#f0e3d4; --border-strong:var(--ink-900); --focus-ring:var(--aqua-300);
+}

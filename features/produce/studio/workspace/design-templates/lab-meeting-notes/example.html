@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lab meeting · hippocampal ripples · 14 Oct notes</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --paper: #ffffff;
+    --ink: #1a1d24;
+    --muted: #5d6371;
+    --line: #e8e9ed;
+    --accent: #2c5fae;
+    --accent-soft: #e8efff;
+    --positive: #2c8a4f;
+    --warn: #b58522;
+    --danger: #b13b3b;
+    --display: 'Charter', Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14.5px; line-height: 1.6; }
+  .page { max-width: 920px; margin: 24px auto; padding: 48px 56px 64px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+
+  header.head { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 28px; }
+  .crumb { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { font-family: var(--display); font-size: 32px; margin: 6px 0 14px; letter-spacing: -0.005em; font-weight: 700; }
+  .meta-row { display: flex; gap: 28px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .meta-row strong { color: var(--ink); display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; font-weight: 500; }
+
+  .attendees { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 14px 16px; background: var(--bg); border-radius: 8px; }
+  .attendees-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .av-row { display: flex; }
+  .av { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--paper); margin-left: -8px; font-size: 11px; font-weight: 700; color: white; display: inline-flex; align-items: center; justify-content: center; }
+  .av:first-child { margin-left: 0; }
+  .a-dp { background: linear-gradient(135deg, #2c5fae, #6e9bf0); }
+  .a-mr { background: linear-gradient(135deg, #d6336c, #ff7a9b); }
+  .a-pb { background: linear-gradient(135deg, #b58522, #f1b13a); }
+  .a-ca { background: linear-gradient(135deg, #1a8e8e, #56c1c1); }
+  .a-sl { background: linear-gradient(135deg, #5b3df0, #a991ff); }
+  .away { color: var(--muted); font-size: 12.5px; }
+
+  section { margin-top: 36px; }
+  h2 { font-family: var(--display); font-size: 21px; margin: 0 0 14px; letter-spacing: -0.005em; }
+
+  /* Agenda */
+  .agenda { display: flex; flex-direction: column; gap: 8px; }
+  .agenda-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-radius: 6px; background: var(--bg); }
+  .agenda-item .check { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: transparent; margin-top: 2px; }
+  .agenda-item.done .check { background: var(--positive); border-color: var(--positive); color: white; }
+  .agenda-item .body { flex: 1; }
+  .agenda-item .body strong { font-weight: 600; }
+  .agenda-item .body small { color: var(--muted); display: block; margin-top: 2px; font-size: 12.5px; }
+  .agenda-item .time { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; }
+
+  /* Decisions */
+  .decisions { padding: 22px 24px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; }
+  .decisions h3 { font-family: var(--display); font-size: 15px; margin: 0 0 12px; color: var(--accent); }
+  .decisions ul { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .decisions li::marker { color: var(--accent); }
+
+  /* Action items */
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+  tr:last-child td { border-bottom: none; }
+  td.owner { display: flex; align-items: center; gap: 8px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pill-todo { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .pill-progress { background: rgba(44,95,174,0.12); color: var(--accent); }
+  .pill-blocked { background: rgba(177,59,59,0.12); color: var(--danger); }
+  .pill-done { background: rgba(44,138,79,0.12); color: var(--positive); }
+
+  /* Open + next */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .panel { padding: 20px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  .panel h3 { font-family: var(--display); font-size: 16px; margin: 0 0 8px; }
+  .panel p { color: var(--muted); margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .next-meeting { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; margin-top: 10px; }
+  .next-meeting strong { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: block; font-weight: 500; }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+  @media (max-width: 700px) {
+    .page { padding: 28px 24px; margin: 0; border-radius: 0; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div class="crumb">Strange Lab / Memory &amp; prediction / Lab meetings</div>
+    <h1>Lab meeting · W42 · hippocampal ripples &amp; attention</h1>
+    <div class="meta-row">
+      <span><strong>Date</strong>Tuesday, 14 October 2025</span>
+      <span><strong>Time</strong>10:00 – 11:30 CET</span>
+      <span><strong>Where</strong>Hybrid · Zoom + UPM seminar room</span>
+      <span><strong>Notes by</strong>Ningfei Li</span>
+    </div>
+    <div class="attendees">
+      <span class="attendees-label">Present</span>
+      <div class="av-row">
+        <span class="av a-dp" title="Darya Frank">DF</span>
+        <span class="av a-mr" title="Robin Hellerstedt">RH</span>
+        <span class="av a-pb" title="Johannes Sarnthein">JS</span>
+        <span class="av a-ca" title="Ningfei Li">NL</span>
+        <span class="av a-sl" title="Bryan A. Strange">BS</span>
+      </div>
+      <span class="away">Apologies — Stephan Moratti (teaching)</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Agenda</h2>
+    <div class="agenda">
+      <div class="agenda-item done">
+        <div class="check">✓</div>
+        <div class="body"><strong>Journal club — Frank et al. 2026 (Nat Neurosci)</strong><small>Hippocampal ripples tune cortical responses based on predicted uncertainty. iEEG + visuomotor paradigm.</small></div>
+        <div class="time">10:00 · 25m</div>
+      </div>
+      <div class="agenda-item done">
+        <div class="check">✓</div>
+        <div class="body"><strong>Briefing — Warsi et al. attention-shifting signature</strong><small>Closed-loop TMS–EEG in children; theta/beta ratio predicts delayed set-shifts.</small></div>
+        <div class="time">10:25 · 15m</div>
+      </div>
+      <div class="agenda-item done">
+        <div class="check">✓</div>
+        <div class="body"><strong>Pipeline update — ripple detection QC</strong><small>Automated vs manual marking on last three iEEG sessions; agreement at 87%.</small></div>
+        <div class="time">10:40 · 10m</div>
+      </div>
+      <div class="agenda-item done">
+        <div class="check">✓</div>
+        <div class="body"><strong>Grant prep — precision-weighting pilot</strong><small>Align analysis plan with Frank et al. gamma-band prediction-error readout.</small></div>
+        <div class="time">10:50 · 10m</div>
+      </div>
+      <div class="agenda-item done">
+        <div class="check">✓</div>
+        <div class="body"><strong>Rotation planning — fall recruits</strong><small>EEG/TMS slotting for attention-set-shifting replication cohort.</small></div>
+        <div class="time">11:00 · 12m</div>
+      </div>
+      <div class="agenda-item">
+        <div class="check"></div>
+        <div class="body"><strong>Open thread — anything else</strong><small>Pushed to async — see #strange-lab-meetings.</small></div>
+        <div class="time">11:12 · 3m</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decisions</h2>
+    <div class="decisions">
+      <h3>What we agreed to, on the record</h3>
+      <ul>
+        <li><strong>Ripple QC threshold</strong> stays at ≥85% inter-rater agreement before batch preprocessing; Ningfei owns the updated SOP by Friday.</li>
+        <li><strong>Journal-club follow-up</strong> — replicate Frank et al. prestimulus ripple–gamma coupling analysis on our Zurich iEEG subset (n=4 available).</li>
+        <li><strong>Attention pilot</strong> — adopt Warsi-style theta/beta classifier features for scalp EEG in healthy adults before pediatric TMS arm.</li>
+        <li><strong>Meeting format</strong> — starting next week, methods demos move to Friday async video; Tuesday is papers + pipeline only.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Action items</h2>
+    <table>
+      <thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Draft ripple-detection QC SOP v2 (automated + manual)</td>
+          <td class="owner"><span class="av a-ca">NL</span>Ningfei</td>
+          <td>Fri Oct 17</td>
+          <td><span class="pill pill-progress">In progress</span></td>
+        </tr>
+        <tr>
+          <td>Pull Frank et al. supplementary gamma-band code into shared repo</td>
+          <td class="owner"><span class="av a-dp">DF</span>Darya</td>
+          <td>Thu Oct 16</td>
+          <td><span class="pill pill-todo">To do</span></td>
+        </tr>
+        <tr>
+          <td>Schedule healthy-adult EEG set-shifting sessions (n=12 target)</td>
+          <td class="owner"><span class="av a-pb">JS</span>Johannes</td>
+          <td>Thu Oct 16</td>
+          <td><span class="pill pill-todo">To do</span></td>
+        </tr>
+        <tr>
+          <td>Write one-page bridge note: ripples ↔ precision-weighted prediction errors</td>
+          <td class="owner"><span class="av a-sl">BS</span>Bryan</td>
+          <td>Mon Oct 20</td>
+          <td><span class="pill pill-todo">To do</span></td>
+        </tr>
+        <tr>
+          <td>IRB amendment draft for closed-loop TMS feasibility arm</td>
+          <td class="owner"><span class="av a-mr">RH</span>Robin</td>
+          <td>Tue Oct 21</td>
+          <td><span class="pill pill-blocked">Blocked · awaiting ethics consult</span></td>
+        </tr>
+        <tr>
+          <td>Switch meeting format to demos-on-Friday</td>
+          <td class="owner"><span class="av a-dp">DF</span>Darya</td>
+          <td>Mon Oct 20</td>
+          <td><span class="pill pill-done">Done</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Open questions &amp; next meeting</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>Open questions</h3>
+        <p>Can we treat prestimulus ripple rate as a precision proxy without explicit memory demands, as Frank et al. argue?</p>
+        <p style="margin-top: 8px;">Should the attention pilot include pupillometry alongside EEG, matching the Warsi briefing design?</p>
+      </div>
+      <div class="panel">
+        <h3>Next meeting</h3>
+        <div class="next-meeting"><strong>Date</strong>Tuesday, 21 October 2025</div>
+        <div class="next-meeting"><strong>Time</strong>10:00 – 11:30 CET · Hybrid</div>
+        <div class="next-meeting"><strong>Pre-read</strong>Wójcik et al. 2026 — PFC neural geometry during XOR learning</div>
+        <div class="next-meeting"><strong>Notes by</strong>Robin Hellerstedt (rotation)</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Strange Lab · Meeting notes v1</span>
+    <span>Filed in #strange-lab-meetings · 15 Oct 2025</span>
+  </footer>
+</div>
+</body>
+</html>

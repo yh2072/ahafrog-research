@@ -1,0 +1,7 @@
+/* Gingham — the core brand texture. Apply .pattern-gingham-* to any block; tune with --gingham-size. */
+:root{--gingham-size:28px}
+.pattern-gingham-pink{background-color:#fff;background-image:linear-gradient(rgba(249,178,188,.55) 50%,transparent 50%),linear-gradient(90deg,rgba(249,178,188,.55) 50%,transparent 50%);background-size:var(--gingham-size) var(--gingham-size)}
+.pattern-gingham-mint{background-color:#fff;background-image:linear-gradient(rgba(175,207,105,.42) 50%,transparent 50%),linear-gradient(90deg,rgba(175,207,105,.42) 50%,transparent 50%);background-size:var(--gingham-size) var(--gingham-size)}
+.pattern-gingham-sky{background-color:#fff;background-image:linear-gradient(rgba(159,194,221,.5) 50%,transparent 50%),linear-gradient(90deg,rgba(159,194,221,.5) 50%,transparent 50%);background-size:var(--gingham-size) var(--gingham-size)}
+.pattern-gingham-butter{background-color:#fffdf4;background-image:linear-gradient(rgba(248,222,140,.5) 50%,transparent 50%),linear-gradient(90deg,rgba(248,222,140,.5) 50%,transparent 50%);background-size:var(--gingham-size) var(--gingham-size)}
+.pattern-grid-peach{background-color:var(--peach-050);background-image:linear-gradient(rgba(247,194,171,.6) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(247,194,171,.6) 1.5px,transparent 1.5px);background-size:34px 34px}

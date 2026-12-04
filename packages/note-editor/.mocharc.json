@@ -1,0 +1,4 @@
+{
+	"spec": "test/**/*.js",
+	"node-option": ["import=./test/resolve-hook.mjs"]
+}

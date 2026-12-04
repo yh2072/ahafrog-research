@@ -1,0 +1,62 @@
+/* Map BlockSuite / AFFiNE CSS vars → Ahafrog --af-* (Track 1 UX port + Track 2 host).
+ * Load after colors.css + af-tokens.css.
+ * Refs under track-*/refs use --affine-*; this bridge makes them Ahafrog-branded
+ * when previewed or when copied into a host that includes this file.
+ */
+:root {
+	/* surfaces */
+	--affine-background-primary-color: var(--af-surface);
+	--affine-background-secondary-color: var(--af-surface-sunken);
+	--affine-background-overlay-panel-color: var(--af-surface-raised);
+	--affine-background-tertiary-color: var(--af-surface-accent);
+	--affine-background-code-block: var(--af-code-bg);
+	--affine-quote-color: var(--af-quote);
+	--affine-hover-color: var(--af-hover);
+	--affine-hover-color-filled: var(--af-selection);
+
+	/* text / icons */
+	--affine-text-primary-color: var(--af-ink);
+	--affine-text-secondary-color: var(--af-ink-soft);
+	--affine-text-secondary: var(--af-ink-soft);
+	--affine-text-disable-color: var(--af-ink-faint);
+	--affine-placeholder-color: var(--af-ink-faint);
+	--affine-icon-color: var(--af-ink-soft);
+	--affine-icon-secondary: var(--af-ink-faint);
+
+	/* brand / links */
+	--affine-primary-color: var(--af-accent);
+	--affine-brand-color: var(--af-accent);
+	--affine-link-color: var(--af-link);
+	--affine-blue-700: var(--af-focus);
+	--affine-blue-50: var(--aqua-050, #d9f2f0);
+
+	/* borders / dividers */
+	--affine-border-color: var(--af-border);
+	--affine-divider-color: var(--af-divider);
+
+	/* blacks used as translucent overlays in BS */
+	--affine-black: var(--af-ink);
+	--affine-black-10: color-mix(in srgb, var(--af-ink) 10%, transparent);
+	--affine-black-30: color-mix(in srgb, var(--af-ink) 30%, transparent);
+	--affine-white-10: color-mix(in srgb, var(--af-surface-raised) 10%, transparent);
+
+	/* type */
+	--affine-font-family: var(--af-font-body);
+	--affine-font-code-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--affine-font-base: 15px;
+	--affine-font-sm: 13px;
+	--affine-font-xs: 12px;
+	--affine-font-h-1: 28px;
+	--affine-font-h-2: 24px;
+	--affine-font-h-3: 20px;
+	--affine-font-h-4: 18px;
+	--affine-font-h-5: 16px;
+	--affine-font-h-6: 15px;
+	--affine-line-height: 1.55;
+	--affine-paragraph-space: 8px;
+
+	/* elevation */
+	--affine-menu-shadow: var(--af-shadow-float);
+	--affine-active-shadow: var(--af-focus-ring);
+	--affine-z-index-popover: 1000;
+}

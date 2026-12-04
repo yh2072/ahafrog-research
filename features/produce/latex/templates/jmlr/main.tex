@@ -1,0 +1,88 @@
+%% JMLR / PMLR (jmlr class, from TeX Live). Use the plain class for JMLR and
+%% the [wcp] option for a PMLR workshop or conference volume.
+%% Author instructions: https://www.jmlr.org/author-info.html
+\documentclass[twoside,11pt]{jmlr}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\jmlrvolume{1}
+\jmlryear{2026}
+\jmlrsubmitted{1/26}
+\jmlrpublished{6/26}
+
+\title[Short Title]{A Title That Says What You Found}
+
+\author{%
+	\Name{First Author} \Email{first.author@example.org}\\
+	\addr Department of Computer Science, Example University, City, Country
+	\AND
+	\Name{Second Author} \Email{second.author@example.org}\\
+	\addr Institute of Example Studies, City, Country
+}
+
+\editor{Editor Name}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. Keep it under 250 words.
+\end{abstract}
+
+\begin{keywords}
+	first keyword, second keyword, third keyword
+\end{keywords}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Experiments}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next
+\citep{lamport1994latex}.
+
+\acks{Who helped, and who paid for it.}
+
+\bibliography{refs,sample}
+
+\end{document}

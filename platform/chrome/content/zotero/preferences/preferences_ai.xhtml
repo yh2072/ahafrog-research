@@ -1,0 +1,306 @@
+<!--
+    ***** BEGIN LICENSE BLOCK *****
+
+    Copyright © 2026 Ahafrog
+
+    This file is part of Zotero.
+
+    Zotero is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Zotero is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with Zotero.  If not, see <http://www.gnu.org/licenses/>.
+
+    ***** END LICENSE BLOCK *****
+-->
+<vbox id="zotero-prefpane-ai"
+	onload="Zotero_Preferences.AI.init()"
+	onunload="Zotero_Preferences.AI.uninit()"
+>
+	<vbox class="main-section">
+		<groupbox aria-labelledby="preferences-ai-direct-title">
+			<label><html:h2 id="preferences-ai-direct-title" data-l10n-id="preferences-ai-direct-title"/></label>
+			<html:div class="description" data-l10n-id="preferences-ai-direct-intro"/>
+
+			<html:div id="ai-direct-grid" class="form-grid ai-form-grid">
+				<label data-l10n-id="preferences-ai-provider" control="ai-provider"/>
+				<hbox align="center">
+					<menulist id="ai-provider" native="true">
+						<menupopup>
+						<menuitem value="openai" data-l10n-id="preferences-ai-provider-openai"/>
+						<menuitem value="anthropic" data-l10n-id="preferences-ai-provider-anthropic"/>
+						<menuitem value="deepseek" data-l10n-id="preferences-ai-provider-deepseek"/>
+						<menuitem value="dashscope" data-l10n-id="preferences-ai-provider-dashscope"/>
+						<menuitem value="moonshot" data-l10n-id="preferences-ai-provider-moonshot"/>
+						<menuitem value="zhipu" data-l10n-id="preferences-ai-provider-zhipu"/>
+						<menuitem value="openrouter" data-l10n-id="preferences-ai-provider-openrouter"/>
+						<menuitem value="ollama" data-l10n-id="preferences-ai-provider-ollama"/>
+						<menuitem value="custom" data-l10n-id="preferences-ai-provider-custom"/>
+						</menupopup>
+					</menulist>
+					<label id="ai-get-key" class="text-link" data-l10n-id="preferences-ai-get-key"/>
+				</hbox>
+
+				<label data-l10n-id="preferences-ai-base-url" control="ai-base-url"/>
+				<html:input type="text" id="ai-base-url"
+					preference="extensions.zotero.ai.baseURL"
+					placeholder="https://api.openai.com/v1"/>
+
+				<label data-l10n-id="preferences-ai-api-key" control="ai-api-key"/>
+				<hbox align="center">
+					<html:input type="password" id="ai-api-key" style="flex: 1;"/>
+					<button id="ai-api-key-save" data-l10n-id="preferences-ai-api-key-save"/>
+					<button id="ai-api-key-clear" data-l10n-id="preferences-ai-api-key-clear"/>
+				</hbox>
+			</html:div>
+
+			<html:div class="description" data-l10n-id="preferences-ai-api-key-storage"/>
+
+			<hbox align="center">
+				<button id="ai-test" data-l10n-id="preferences-ai-test"/>
+				<html:div id="ai-test-frog" class="ai-frog-slot"/>
+				<html:span id="ai-test-result" class="ai-test-result"/>
+			</hbox>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-models-title">
+			<label><html:h2 id="preferences-ai-models-title" data-l10n-id="preferences-ai-models-title"/></label>
+			<html:div class="description" data-l10n-id="preferences-ai-models-intro"/>
+
+			<hbox align="center">
+				<button id="ai-models-fetch" data-l10n-id="preferences-ai-models-fetch"/>
+				<html:div id="ai-models-frog" class="ai-frog-slot"/>
+				<html:span id="ai-models-status" class="ai-test-result"/>
+			</hbox>
+
+			<hbox align="center">
+				<html:input type="text" id="ai-models-filter" class="ai-models-filter"/>
+				<checkbox id="ai-models-mine-only" data-l10n-id="preferences-ai-models-mine-only"
+					native="true"/>
+			</hbox>
+
+			<hbox flex="1">
+				<richlistbox id="ai-models-list" class="ai-models-list"
+					style="min-height: 180px; min-width: 260px;"/>
+
+				<vbox flex="1" class="ai-models-detail">
+					<html:div id="ai-models-detail-id" class="ai-models-detail-id"/>
+					<html:div id="ai-models-detail-note" class="description"/>
+
+					<html:div class="form-grid ai-form-grid">
+						<label data-l10n-id="preferences-ai-model-name" control="ai-model-name"/>
+						<html:input type="text" id="ai-model-name"/>
+					</html:div>
+
+					<label><html:h3 data-l10n-id="preferences-ai-model-roles"/></label>
+					<checkbox id="ai-model-role-language" native="true"
+						data-l10n-id="preferences-ai-model-role-language"/>
+					<checkbox id="ai-model-role-fast" native="true"
+						data-l10n-id="preferences-ai-model-role-fast"/>
+					<checkbox id="ai-model-role-embedding" native="true"
+						data-l10n-id="preferences-ai-model-role-embedding"/>
+					<checkbox id="ai-model-role-image" native="true"
+						data-l10n-id="preferences-ai-model-role-image"/>
+				</vbox>
+			</hbox>
+
+			<hbox align="center">
+				<html:input type="text" id="ai-model-add-id" class="ai-models-add"/>
+				<button id="ai-model-add" data-l10n-id="preferences-ai-model-add"/>
+				<button id="ai-model-remove" data-l10n-id="preferences-ai-model-remove"/>
+			</hbox>
+
+			<html:div id="ai-models-in-use" class="description"/>
+
+			<vbox id="ai-image-settings">
+				<label><html:h3 data-l10n-id="preferences-ai-image-title"/></label>
+				<html:div class="description" data-l10n-id="preferences-ai-image-intro"/>
+
+				<html:div class="form-grid ai-form-grid">
+					<label data-l10n-id="preferences-ai-image-protocol" control="ai-image-protocol"/>
+					<menulist id="ai-image-protocol" native="true">
+						<menupopup>
+							<menuitem value="" data-l10n-id="preferences-ai-image-protocol-auto"/>
+							<menuitem value="openai-images"
+								data-l10n-id="preferences-ai-image-protocol-openai"/>
+							<menuitem value="gemini-generate"
+								data-l10n-id="preferences-ai-image-protocol-gemini"/>
+						</menupopup>
+					</menulist>
+
+					<label data-l10n-id="preferences-ai-image-size" control="ai-image-size"/>
+					<menulist id="ai-image-size" native="true">
+						<menupopup>
+							<menuitem value="1024x1024" label="1024 × 1024"/>
+							<menuitem value="1024x1536" label="1024 × 1536"/>
+							<menuitem value="1536x1024" label="1536 × 1024"/>
+							<menuitem value="2048x2048" label="2048 × 2048"/>
+						</menupopup>
+					</menulist>
+
+					<label data-l10n-id="preferences-ai-image-base-url" control="ai-image-base-url"/>
+					<html:input type="text" id="ai-image-base-url"/>
+				</html:div>
+			</vbox>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-routes-title">
+			<label><html:h2 id="preferences-ai-routes-title" data-l10n-id="preferences-ai-routes-title"/></label>
+			<html:div class="description" data-l10n-id="preferences-ai-routes-intro"/>
+
+			<html:div id="ai-routes" class="ai-routes-grid"/>
+
+			<hbox align="center">
+				<html:div id="ai-agents-frog" class="ai-frog-slot"/>
+				<html:span id="ai-agents-status" class="ai-agents-status"/>
+				<button id="ai-agents-redetect" data-l10n-id="preferences-ai-agents-redetect"/>
+			</hbox>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-speed-title">
+			<label><html:h2 id="preferences-ai-speed-title" data-l10n-id="preferences-ai-speed-title"/></label>
+
+			<hbox align="center">
+				<label data-l10n-id="preferences-ai-chat-budget" control="ai-chat-budget"/>
+				<html:input type="number" id="ai-chat-budget" min="2000" step="1000"
+					placeholder="12000"/>
+			</hbox>
+			<html:div class="description" data-l10n-id="preferences-ai-chat-budget-description"/>
+			<checkbox id="ai-chat-full-text" data-l10n-id="preferences-ai-chat-full-text"/>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-paper-search-title">
+			<label><html:h2 id="preferences-ai-paper-search-title" data-l10n-id="preferences-ai-paper-search-title"/></label>
+			<html:div class="description" data-l10n-id="preferences-ai-paper-search-intro"/>
+			<html:div id="ai-paper-search-filters"/>
+			<hbox align="center">
+				<button id="ai-paper-search-reset" data-l10n-id="preferences-ai-paper-search-reset"/>
+			</hbox>
+
+			<label><html:h3 data-l10n-id="preferences-ai-paper-search-keys-title"/></label>
+			<html:div class="description" data-l10n-id="preferences-ai-paper-search-keys-intro"/>
+			<html:div id="ai-paper-search-keys" class="form-grid ai-form-grid">
+				<label value="OpenAlex" control="ai-paper-search-key-openalex"/>
+				<hbox align="center">
+					<html:input type="password" id="ai-paper-search-key-openalex" data-source="openalex" style="flex: 1;"/>
+					<button id="ai-paper-search-key-openalex-save" data-l10n-id="preferences-ai-api-key-save"/>
+					<button id="ai-paper-search-key-openalex-clear" data-l10n-id="preferences-ai-api-key-clear"/>
+					<label id="ai-paper-search-key-openalex-get" class="text-link" data-l10n-id="preferences-ai-get-key"/>
+				</hbox>
+				<label value="Semantic Scholar" control="ai-paper-search-key-semanticscholar"/>
+				<hbox align="center">
+					<html:input type="password" id="ai-paper-search-key-semanticscholar" data-source="semanticscholar" style="flex: 1;"/>
+					<button id="ai-paper-search-key-semanticscholar-save" data-l10n-id="preferences-ai-api-key-save"/>
+					<button id="ai-paper-search-key-semanticscholar-clear" data-l10n-id="preferences-ai-api-key-clear"/>
+					<label id="ai-paper-search-key-semanticscholar-get" class="text-link" data-l10n-id="preferences-ai-get-key"/>
+				</hbox>
+				<label value="Crossref" control="ai-paper-search-key-crossref"/>
+				<hbox align="center">
+					<html:input type="password" id="ai-paper-search-key-crossref" data-source="crossref" style="flex: 1;"/>
+					<button id="ai-paper-search-key-crossref-save" data-l10n-id="preferences-ai-api-key-save"/>
+					<button id="ai-paper-search-key-crossref-clear" data-l10n-id="preferences-ai-api-key-clear"/>
+					<label id="ai-paper-search-key-crossref-get" class="text-link" data-l10n-id="preferences-ai-get-key"/>
+				</hbox>
+			</html:div>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-connectors-title">
+			<label><html:h2 id="preferences-ai-connectors-title" data-l10n-id="preferences-ai-connectors-title"/></label>
+			<checkbox id="ai-connectors-enabled" preference="extensions.zotero.ai.connectors.enabled"
+				data-l10n-id="preferences-ai-connectors-enabled" native="true"/>
+			<html:div class="description" data-l10n-id="preferences-ai-connectors-description"/>
+
+			<label><html:h3 data-l10n-id="preferences-ai-mcp-title"/></label>
+			<html:div class="description" data-l10n-id="preferences-ai-mcp-intro"/>
+
+			<html:div id="ai-mcp-servers" class="ai-mcp-servers"/>
+
+			<html:div id="ai-mcp-add" class="form-grid ai-form-grid">
+				<label data-l10n-id="preferences-ai-mcp-url" control="ai-mcp-url"/>
+				<html:input type="text" id="ai-mcp-url" placeholder="https://example.org/mcp"/>
+				<label data-l10n-id="preferences-ai-mcp-token" control="ai-mcp-token"/>
+				<html:input type="password" id="ai-mcp-token"/>
+			</html:div>
+			<hbox align="center">
+				<button id="ai-mcp-test" data-l10n-id="preferences-ai-mcp-test"/>
+				<button id="ai-mcp-add-server" data-l10n-id="preferences-ai-mcp-add"/>
+				<html:div id="ai-mcp-frog" class="ai-frog-slot"/>
+				<html:span id="ai-mcp-result" class="ai-test-result"/>
+			</hbox>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-transformations-title">
+			<label><html:h2 id="preferences-ai-transformations-title"
+				data-l10n-id="preferences-ai-transformations-title"/></label>
+
+			<html:div class="description" data-l10n-id="preferences-ai-transformations-intro"/>
+
+			<hbox flex="1">
+				<richlistbox id="ai-transformations-list" style="min-height: 160px; min-width: 180px;"/>
+
+				<vbox flex="1">
+					<hbox align="center">
+						<label data-l10n-id="preferences-ai-transformation-title" control="ai-transformation-title"/>
+						<html:input type="text" id="ai-transformation-title" style="flex: 1;"/>
+					</hbox>
+					<html:textarea id="ai-transformation-prompt" rows="10" style="flex: 1;"/>
+					<hbox align="center">
+						<button id="ai-transformation-save" data-l10n-id="preferences-ai-transformation-save"/>
+						<button id="ai-transformation-revert" data-l10n-id="preferences-ai-transformation-revert"/>
+					</hbox>
+				</vbox>
+			</hbox>
+
+			<hbox align="center">
+				<button id="ai-transformation-add" data-l10n-id="preferences-ai-transformation-add"/>
+				<button id="ai-transformation-remove" data-l10n-id="preferences-ai-transformation-remove"/>
+				<button id="ai-transformations-reset" data-l10n-id="preferences-ai-transformations-reset"/>
+			</hbox>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-context-title">
+			<label><html:h2 id="preferences-ai-context-title" data-l10n-id="preferences-ai-context-title"/></label>
+
+			<hbox align="center">
+				<label data-l10n-id="preferences-ai-context-budget" control="ai-context-budget"/>
+				<html:input type="number" id="ai-context-budget" min="1000" step="1000"
+					preference="extensions.zotero.ai.contextBudget"/>
+			</hbox>
+			<html:div class="description" data-l10n-id="preferences-ai-context-budget-description"/>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-ai-coding-title">
+			<label><html:h2 id="preferences-ai-coding-title" data-l10n-id="preferences-ai-coding-title"/></label>
+
+			<hbox align="center">
+				<label data-l10n-id="preferences-ai-coding-server" control="ai-coding-server"/>
+				<html:input type="text" id="ai-coding-server" style="flex: 1;"
+					preference="extensions.zotero.ahafrog.codingServer"
+					placeholder=".../features/experiment/coding/shell/scripts/code-server.sh"/>
+			</hbox>
+			<html:div class="description" data-l10n-id="preferences-ai-coding-server-description"/>
+		</groupbox>
+
+		<groupbox aria-labelledby="preferences-browser-title">
+			<label><html:h2 id="preferences-browser-title" data-l10n-id="preferences-browser-title"/></label>
+
+			<hbox align="center">
+				<label data-l10n-id="preferences-browser-libkey-library" control="browser-libkey-library"/>
+				<html:input type="text" id="browser-libkey-library" inputmode="numeric" style="width: 10em;"
+					preference="extensions.zotero.ahafrog.browser.libkey.libraryID"/>
+			</hbox>
+			<html:div class="description" data-l10n-id="preferences-browser-libkey-description"/>
+			<checkbox data-l10n-id="preferences-browser-autosave"
+				preference="extensions.zotero.ahafrog.browser.autoSavePDF"/>
+			<checkbox data-l10n-id="preferences-browser-scholarly-links"
+				preference="extensions.zotero.ahafrog.browser.openScholarlyLinks"/>
+		</groupbox>
+	</vbox>
+</vbox>

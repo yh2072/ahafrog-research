@@ -1,0 +1,532 @@
+// 找论文 (features/library/ui/paperSearchDialog.js): the paper-search
+// agent's card. Built on .af-dialog / .af-dialog-card (_afDialog.scss), wider,
+// with a scrolling result list between a fixed head and a fixed foot.
+
+dialog.af-ps {
+	max-width: min(860px, calc(100vw - 48px));
+	max-height: calc(100vh - 48px);
+}
+
+.af-ps-card {
+	max-height: calc(100vh - 48px);
+	box-sizing: border-box;
+	border-top-color: var(--af-matcha, var(--af-accent));
+	gap: 14px;
+}
+
+.af-ps-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.af-ps-titles {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.af-ps-sub {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.af-ps-close,
+.af-ps-x {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--af-ink-soft);
+	font: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--af-surface-sunken);
+		color: var(--af-ink);
+	}
+}
+
+.af-ps-step {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+textarea.af-ps-need-input {
+	height: auto;
+	min-height: 84px;
+	padding: 10px 12px;
+	resize: vertical;
+	line-height: 1.5;
+}
+
+.af-ps-auto {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: var(--af-ink-soft);
+	cursor: pointer;
+
+	input {
+		margin: 0;
+		accent-color: var(--af-accent);
+	}
+}
+
+.af-ps-step-head {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.af-ps-query-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.af-ps-query {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	.af-ps-query-input {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+.af-ps-spacer {
+	flex: 1;
+}
+
+.af-ps-status {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+	font-size: 13px;
+
+	&[hidden] {
+		display: none;
+	}
+
+	.af-frog {
+		flex: none;
+	}
+
+	&.af-ps-status-error {
+		color: var(--af-danger);
+	}
+}
+
+.af-ps-count {
+	font-family: var(--af-font-display);
+	font-weight: 700;
+	font-size: 14px;
+	color: var(--af-ink);
+}
+
+.af-ps-notices {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.af-ps-notice-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	.af-ps-notice {
+		flex: 1;
+	}
+}
+
+// The full sprite is 64x80; in a one-line notice it sits at half size
+.af-ps-notice-frog {
+	flex: none;
+	zoom: 0.5;
+}
+
+.af-ps-empty-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 16px 0;
+
+	.af-ps-empty {
+		padding: 0 24px;
+	}
+}
+
+.af-ps-notice {
+	padding: 6px 10px;
+	border-radius: 8px;
+	background: var(--af-butter-soft, var(--af-surface-sunken));
+	color: var(--af-ink);
+	font-size: 12px;
+}
+
+.af-ps-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	// The card is capped to the window; the list is what gives
+	max-height: calc(100vh - 330px);
+	min-height: 120px;
+	overflow-y: auto;
+	margin: 0 -8px;
+	padding: 0 8px;
+}
+
+.af-ps-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1px solid var(--af-line);
+	background: var(--af-surface);
+
+	&:hover {
+		border-color: var(--af-line-strong, var(--af-line));
+	}
+
+	&.af-ps-checked {
+		border-color: var(--af-accent);
+		background: var(--af-surface-accent, var(--af-surface));
+	}
+
+	&.af-ps-owned {
+		opacity: 0.78;
+	}
+}
+
+.af-ps-check {
+	flex: none;
+	margin: 3px 0 0;
+	accent-color: var(--af-accent);
+	cursor: pointer;
+}
+
+.af-ps-main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.af-ps-titleline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.af-ps-title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--af-ink);
+	cursor: pointer;
+}
+
+.af-ps-badge {
+	flex: none;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.af-ps-badge-owned {
+	background: var(--af-sky-soft, var(--af-surface-sunken));
+	color: var(--af-sky-ink, var(--af-ink));
+}
+
+.af-ps-badge-oa {
+	background: var(--af-matcha-soft, var(--af-surface-sunken));
+	color: var(--af-matcha-ink, var(--af-ink));
+}
+
+.af-ps-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 12px;
+	color: var(--af-ink-soft);
+}
+
+.af-ps-cites {
+	color: var(--af-ink-faint, var(--af-ink-soft));
+}
+
+.af-ps-why {
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--af-ink);
+
+	&::before {
+		content: "→ ";
+		color: var(--af-accent-text, var(--af-accent));
+	}
+}
+
+.af-ps-abstract {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+
+	summary {
+		cursor: pointer;
+		width: max-content;
+		color: var(--af-link, var(--af-ink-soft));
+	}
+
+	p {
+		margin: 6px 0 2px;
+		line-height: 1.55;
+		color: var(--af-ink);
+	}
+
+	&.af-ps-abstract-empty summary {
+		cursor: default;
+		list-style: none;
+		color: var(--af-ink-faint, var(--af-ink-soft));
+	}
+}
+
+.af-ps-empty {
+	padding: 24px;
+	text-align: center;
+	color: var(--af-ink-soft);
+}
+
+.af-ps-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--af-line);
+
+	&[hidden] {
+		display: none;
+	}
+
+	.af-dialog-buttons {
+		margin-top: 0;
+	}
+}
+
+.af-ps-target {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	.af-ps-target-select {
+		max-width: 280px;
+		padding: 0 8px;
+	}
+}
+
+.af-ps-import:disabled,
+.af-ps-search:disabled,
+.af-ps-to-queries:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+// -- Filters: chips under the head, the form in a panel below them
+
+.af-ps-filterbar {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.af-ps-chips {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.af-ps-chip-none {
+	padding: 3px 0;
+	font-size: 12px;
+	color: var(--af-ink-soft);
+}
+
+.af-ps-chip {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 999px;
+	background: var(--af-accent-soft, var(--af-surface-sunken));
+	color: var(--af-accent-ink, var(--af-ink));
+	font-size: 12px;
+
+	&.af-ps-chip-estimate {
+		background: var(--af-butter-soft, var(--af-surface-sunken));
+		color: var(--af-butter-ink, var(--af-ink));
+	}
+}
+
+.af-ps-chip-label,
+.af-ps-chip-x {
+	padding: 3px 4px 3px 10px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.af-ps-chip-x {
+	padding: 3px 9px 3px 4px;
+	opacity: 0.7;
+
+	&:hover {
+		opacity: 1;
+	}
+}
+
+.af-ps-filter-toggle {
+	flex: none;
+}
+
+.af-ps-filterbar-open .af-ps-filter-toggle {
+	border-color: var(--af-accent);
+}
+
+.af-ps-filterpanel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	flex: none;
+	max-height: 40vh;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 12px 14px;
+	border: 1px solid var(--af-line);
+	border-radius: 12px;
+	background: var(--af-surface-sunken);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-ps-filterfoot {
+	position: sticky;
+	bottom: -12px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 0 0;
+	background: var(--af-surface-sunken);
+}
+
+.af-ps-filter-scope {
+	font-size: 11px;
+	color: var(--af-ink-soft);
+}
+
+// -- Per-result: what the filter could not check, and Scholar's links
+
+.af-ps-badge-rank {
+	background: var(--af-butter-soft, var(--af-surface-sunken));
+	color: var(--af-butter-ink, var(--af-ink));
+}
+
+.af-ps-badge-unchecked {
+	background: var(--af-tangerine-soft, var(--af-surface-sunken));
+	color: var(--af-tangerine-ink, var(--af-ink));
+}
+
+.af-ps-badge-version {
+	background: var(--af-lavender-soft, var(--af-surface-sunken));
+	color: var(--af-lavender-ink, var(--af-ink));
+}
+
+.af-ps-badge-method {
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+
+	&.af-ps-method-yes {
+		background: var(--af-matcha-soft, var(--af-surface-sunken));
+		color: var(--af-matcha-ink, var(--af-ink));
+	}
+
+	&.af-ps-method-no {
+		background: var(--af-pink-soft, var(--af-surface-sunken));
+		color: var(--af-pink-ink, var(--af-ink));
+	}
+}
+
+.af-ps-badge-preprint {
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+}
+
+.af-ps-badge-title {
+	background: var(--af-accent-soft, var(--af-surface-sunken));
+	color: var(--af-accent, var(--af-ink));
+	font-weight: 600;
+}
+
+.af-ps-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 14px;
+}
+
+.af-ps-action {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--af-link, var(--af-accent-text, var(--af-accent)));
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.af-ps-drill-back {
+	flex: none;
+	margin-inline-end: 8px;
+
+	&[hidden] {
+		display: none;
+	}
+}

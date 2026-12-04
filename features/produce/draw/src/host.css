@@ -1,0 +1,515 @@
+/* Draw host: our drawer of templates and assets beside SVG-Edit, and
+   SVG-Edit's own chrome re-pointed at the app's tokens so it reads as part of
+   the product, in both themes. */
+:root {
+	--main-bg-color: var(--af-surface-raised);
+	--text-color: var(--af-ink);
+	--border-color: var(--af-line);
+	--canvas-bg-color: var(--af-surface-sunken);
+	--link-color: var(--af-link);
+	--ruler-color: var(--af-surface);
+	--icon-bg-color: var(--af-surface-raised);
+	--icon-bg-color-hover: var(--af-accent-soft);
+	--input-color: var(--af-surface);
+	--orange-color: var(--af-accent);
+}
+
+html, body {
+	margin: 0;
+	height: 100%;
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+}
+
+#shell {
+	display: flex;
+	height: 100vh;
+}
+
+#container {
+	flex: 1;
+	min-width: 0;
+	height: 100vh;
+}
+
+#drawer {
+	width: 264px;
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	background: var(--af-surface-raised);
+	border-inline-end: var(--af-rule);
+	min-height: 0;
+}
+
+#drawer[hidden] { display: none; }
+
+.drawer-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 10px;
+	border-bottom: var(--af-rule);
+}
+
+.drawer-tabs button {
+	flex: 1;
+	border: 0;
+	padding: 6px 0;
+	border-radius: var(--af-radius-sm);
+	background: transparent;
+	color: var(--af-ink-soft);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.drawer-tabs button[aria-selected="true"] {
+	background: var(--af-accent-soft);
+	color: var(--af-accent-text);
+}
+
+#drawer-toggle { flex: 0 0 28px; }
+
+#drawer-open {
+	position: absolute;
+	z-index: 10;
+	top: 50%;
+	left: 0;
+	width: 18px;
+	height: 48px;
+	border: var(--af-rule);
+	border-left: 0;
+	border-radius: 0 8px 8px 0;
+	background: var(--af-surface-raised);
+	color: var(--af-ink-soft);
+	cursor: pointer;
+}
+
+.panel {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 10px;
+}
+
+.panel[hidden] { display: none; }
+
+.tpl-group {
+	margin: 4px 2px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	color: var(--af-ink-faint);
+}
+
+.tpl-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.tpl {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 6px;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+	text-align: start;
+}
+
+.tpl:hover { border-color: var(--af-accent); box-shadow: var(--af-shadow-hard); }
+
+.tpl img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: contain;
+	background: #fff;
+	border-radius: 6px;
+}
+
+.asset-controls {
+	position: sticky;
+	top: -10px;
+	padding: 0 0 8px;
+	background: var(--af-surface-raised);
+	z-index: 1;
+}
+
+#asset-search {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 7px 10px;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+}
+
+#asset-search:focus {
+	outline: none;
+	border-color: var(--af-accent);
+	box-shadow: 0 0 0 3px var(--af-accent-soft);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 8px;
+}
+
+.chips button {
+	border: var(--af-rule);
+	border-radius: 999px;
+	padding: 3px 9px;
+	background: var(--af-surface);
+	color: var(--af-ink-soft);
+	font: inherit;
+	font-size: 11.5px;
+	cursor: pointer;
+}
+
+.chips button[aria-pressed="true"] {
+	background: var(--af-accent);
+	border-color: var(--af-accent);
+	color: var(--af-accent-ink);
+}
+
+.asset-grid {
+	display: grid;
+	/* minmax(0, ...): a grid item's min width is its content's by default, and
+	   an <img> of a 1000px illustration pushed the third column off the panel */
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 4px;
+}
+
+.asset {
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--af-ink);
+	cursor: pointer;
+	padding: 6px;
+}
+
+.asset:hover { background: var(--af-accent-soft); border-color: var(--af-accent); }
+.asset svg { width: 100%; height: 100%; }
+
+.credit {
+	font-size: 11px;
+	color: var(--af-ink-faint);
+	line-height: 1.4;
+}
+
+.asset-empty {
+	grid-column: 1 / -1;
+	font-size: 12px;
+	color: var(--af-ink-faint);
+	padding: 12px 2px;
+}
+
+.chips-sub {
+	max-height: 92px;
+	overflow-y: auto;
+	padding-top: 6px;
+	border-top: var(--af-rule);
+}
+
+.chips-sub[hidden] { display: none; }
+
+.chips-sub button { font-size: 11px; padding: 2px 8px; }
+
+.asset img {
+	min-width: 0;
+	max-width: 100%;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* Science illustrations are detailed; give them bigger cells */
+.asset-grid.is-bio {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.asset-grid.is-bio .asset {
+	background: #ffffff;
+	border-color: var(--af-line);
+}
+
+.attribution {
+	margin-top: 10px;
+	padding: 8px 10px;
+	border-radius: var(--af-radius-md);
+	background: var(--af-butter-soft);
+	color: var(--af-butter-ink);
+	font-size: 11.5px;
+}
+
+.attribution[hidden] { display: none; }
+
+.attribution-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.attribution-head button {
+	border: 0;
+	border-radius: 999px;
+	padding: 2px 8px;
+	background: var(--af-butter);
+	color: var(--af-on-pastel);
+	font: inherit;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+.attribution ul {
+	margin: 0;
+	padding-inline-start: 16px;
+}
+
+/* The editor's own file-name strip ("untitled.svg"): the tab and our bar
+   already name the file */
+#title_panel {
+	display: none !important;
+}
+
+/* The ground around the page: upstream's fixed mid-grey, in our surfaces */
+#workarea {
+	background-color: var(--af-surface-sunken) !important;
+}
+
+/* Rulers draw their numbers in black on a canvas, which cannot follow a
+   theme. They are pure neutrals, so on dark the whole strip is inverted:
+   a light ruler with black numbers becomes a dark one with light numbers. */
+#ruler_corner,
+#ruler_x,
+#ruler_y {
+	--ruler-color: #eef2f7;
+}
+
+@media (prefers-color-scheme: dark) {
+	#ruler_corner,
+	#ruler_x,
+	#ruler_y {
+		filter: invert(0.88);
+	}
+}
+
+/* 像素小灵蛙 walks while SVG-Edit starts: the chrome's walk_right strip
+   (20 frames of 64 x 80 at 30fps, see platform/scss/elements/_afMascot.scss),
+   copied in by scripts/build.js. Fades in late, so a quick start never
+   flashes a frog. */
+#af-loading {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	background: var(--af-surface, #fffdf8);
+	color: var(--af-ink-faint, #7d856e);
+	font-size: 13px;
+	pointer-events: none;
+}
+
+.af-walking-frog {
+	width: 64px;
+	height: 80px;
+	background: url("mascot/walk_right.png") 0 0 / auto 100% no-repeat;
+	image-rendering: pixelated;
+	opacity: 0;
+	animation:
+		af-walking-frog-strip 0.667s steps(20) infinite,
+		af-walking-frog-in 200ms ease-out 300ms forwards;
+}
+
+@keyframes af-walking-frog-strip {
+	to {
+		background-position: -1280px 0;
+	}
+}
+
+@keyframes af-walking-frog-in {
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.af-walking-frog {
+		animation: af-walking-frog-in 200ms ease-out 300ms forwards;
+	}
+}
+
+/* Boolean operations. Only in the way when two shapes are selected, which is
+   the only time they do anything, so the bar is not in the chrome above --
+   it comes up over the canvas where the selection is. */
+#af-pathops {
+	position: fixed;
+	z-index: 11;
+	bottom: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	border: var(--af-rule);
+	border-radius: 999px;
+	background: var(--af-surface-raised);
+	box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+}
+
+#af-pathops[hidden] { display: none; }
+
+#af-pathops button {
+	border: 0;
+	padding: 6px 13px;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+#af-pathops button:hover { background: var(--af-accent-soft); color: var(--af-accent-text); }
+#af-pathops button:active { transform: translateY(1px); }
+
+#af-pathops-note {
+	position: fixed;
+	z-index: 11;
+	bottom: 62px;
+	left: 50%;
+	transform: translateX(-50%);
+	max-width: 420px;
+	padding: 7px 14px;
+	border-radius: var(--af-radius-sm);
+	background: var(--af-ink);
+	color: var(--af-surface);
+	font-size: 13px;
+	text-align: center;
+}
+
+#af-pathops-note[hidden] { display: none; }
+
+/* ---- Keyboard shortcuts ------------------------------------------------ */
+
+#keys-open {
+	position: fixed;
+	z-index: 11;
+	right: 14px;
+	bottom: 14px;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: var(--af-rule);
+	border-radius: 999px;
+	background: var(--af-surface-raised);
+	color: var(--af-ink-soft);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+
+#keys-open:hover {
+	background: var(--af-accent-soft);
+	color: var(--af-accent-text);
+	border-color: var(--af-accent);
+}
+
+#af-keys {
+	position: fixed;
+	z-index: 12;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	/* safe: a list taller than the window scrolls from its top,
+	   instead of centring its overflow out of reach */
+	align-items: safe center;
+	justify-content: safe center;
+	padding: 24px;
+	background: color-mix(in srgb, var(--af-surface) 88%, transparent);
+	backdrop-filter: blur(2px);
+	overflow: auto;
+}
+
+#af-keys[hidden] { display: none; }
+
+#af-keys .keys-head {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+}
+
+#af-keys .keys-head strong {
+	font-size: 17px;
+	color: var(--af-ink);
+}
+
+#af-keys .keys-head span { font-size: 12px; color: var(--af-ink-faint); }
+
+#af-keys .keys-columns {
+	display: grid;
+	width: 100%;
+	max-width: 866px;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 260px));
+	gap: 10px 26px;
+	align-items: start;
+	justify-content: center;
+}
+
+#af-keys h3 {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--af-ink-faint);
+}
+
+#af-keys .keys-row {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	padding: 2px 0;
+	font-size: 13px;
+	color: var(--af-ink);
+}
+
+#af-keys kbd {
+	flex: 0 0 76px;
+	padding: 2px 6px;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-sm);
+	background: var(--af-surface-raised);
+	font-family: var(--af-font-body);
+	font-size: 12px;
+	text-align: center;
+	white-space: nowrap;
+}

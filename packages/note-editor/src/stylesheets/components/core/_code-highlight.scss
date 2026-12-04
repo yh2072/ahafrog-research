@@ -1,0 +1,46 @@
+// highlight.js token classes — Ahafrog 2.0 syntax palette via --af-syntax-*
+pre {
+	.hljs-keyword,
+	.hljs-selector-tag,
+	.hljs-literal,
+	.hljs-doctag {
+		color: var(--af-syntax-keyword);
+	}
+
+	.hljs-string,
+	.hljs-regexp,
+	.hljs-meta .hljs-string {
+		color: var(--af-syntax-string);
+	}
+
+	.hljs-number,
+	.hljs-built_in,
+	.hljs-type {
+		color: var(--af-syntax-number);
+	}
+
+	.hljs-comment,
+	.hljs-quote {
+		color: var(--af-syntax-comment);
+		font-style: italic;
+	}
+
+	.hljs-title,
+	.hljs-section,
+	.hljs-name {
+		color: var(--af-syntax-title);
+	}
+
+	.hljs-attr,
+	.hljs-attribute,
+	.hljs-variable,
+	.hljs-template-variable {
+		color: var(--af-syntax-attr);
+	}
+
+	.hljs-symbol,
+	.hljs-bullet,
+	.hljs-meta {
+		color: var(--af-focus);
+	}
+}

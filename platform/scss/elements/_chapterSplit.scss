@@ -1,0 +1,45 @@
+// Zotero.ChapterSplit (features/library/chapterSplit.js): the chapters a book
+// will be cut into, inside Zotero.AF.Dialog before anything is written.
+
+.af-chapter-preview {
+	margin: 0;
+	padding: 4px 0;
+	list-style: none;
+	max-height: min(360px, 50vh);
+	overflow-y: auto;
+	border: 1px solid var(--af-line);
+	border-radius: 10px;
+	background: var(--af-surface);
+	font-size: 13px;
+}
+
+.af-chapter-preview-row {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 5px 12px;
+
+	& + & {
+		border-top: 1px solid var(--af-line);
+	}
+}
+
+.af-chapter-preview-number {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	color: var(--af-ink-soft);
+}
+
+.af-chapter-preview-title {
+	flex: 1;
+	min-width: 0;
+	color: var(--af-ink);
+	overflow-wrap: anywhere;
+}
+
+.af-chapter-preview-pages {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	color: var(--af-ink-soft);
+	white-space: nowrap;
+}

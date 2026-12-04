@@ -1,0 +1,51 @@
+// LaTeX tab (xpcom/latex/latex.js): the office-style bar with a compile
+// status, and a positioned stage so the frog can walk over the preview pane
+// while a paper compiles for the first time.
+
+.latex-bar {
+	gap: var(--af-space-3);
+}
+
+.latex-status {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 24px;
+	color: var(--af-ink-soft);
+	font-size: 12px;
+	font-weight: 600;
+
+	&[data-mood="crying"],
+	&[data-mood="sad"] {
+		color: var(--af-pink-ink);
+	}
+}
+
+// Half-size frog (scale 0.5): it fits the 36px bar by standing on its edge
+.latex-status-frog {
+	margin: -10px 0 -6px;
+}
+
+.latex-stage {
+	flex: 1;
+	position: relative;
+	display: flex;
+	min-height: 0;
+}
+
+.latex-iframe {
+	flex: 1;
+}
+
+.latex-preview-overlay {
+	position: absolute;
+	pointer-events: none;
+
+	&[hidden] {
+		display: none;
+	}
+
+	.af-frog-loading {
+		background: var(--af-surface-sunken);
+	}
+}

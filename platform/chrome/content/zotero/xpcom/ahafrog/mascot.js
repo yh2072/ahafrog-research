@@ -1,0 +1,1 @@
+../../../../../../ui/mascot/mascot.js

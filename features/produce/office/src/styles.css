@@ -1,0 +1,599 @@
+/* Office host: Univer draws everything inside #app. This only sizes it and
+   paints the frame around it in the app's tokens, so the tab is not a white
+   rectangle in a dark window while Univer starts. */
+html, body {
+	margin: 0;
+	height: 100%;
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+}
+
+#app {
+	position: absolute;
+	inset: 0;
+}
+
+.office-skeleton {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+	background: var(--af-surface);
+	pointer-events: none;
+}
+
+.sk-bar {
+	height: 40px;
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-sunken);
+}
+
+.sk-page {
+	flex: 1;
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	border: var(--af-rule);
+}
+
+/* Empty document: how to call the AI writing box. Sits in the page's upper
+   area, never takes clicks. */
+.office-hint {
+	position: absolute;
+	top: 30%;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 8px 16px;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-raised);
+	border: var(--af-rule-thin);
+	color: var(--af-ink-faint);
+	font-size: 13px;
+	pointer-events: none;
+	z-index: 10;
+	white-space: nowrap;
+}
+
+.office-hint[hidden] {
+	display: none;
+}
+
+/* Speaker notes under the slide (slides.ts). #app leaves room for it */
+:root.af-has-notes #app {
+	bottom: 132px;
+}
+
+:root.af-has-notes.af-notes-collapsed #app {
+	bottom: 30px;
+}
+
+.af-slide-notes {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: 132px;
+	display: flex;
+	flex-direction: column;
+	border-top: var(--af-rule);
+	background: var(--af-surface-sunken);
+}
+
+.af-slide-notes.collapsed {
+	height: 30px;
+}
+
+.af-slide-notes-head {
+	flex-shrink: 0;
+	height: 30px;
+	padding: 0 14px;
+	border: 0;
+	background: none;
+	color: var(--af-ink-soft);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+}
+
+.af-slide-notes-head::before {
+	content: '▾ ';
+}
+
+.af-slide-notes.collapsed .af-slide-notes-head::before {
+	content: '▸ ';
+}
+
+.af-slide-notes-text {
+	flex: 1;
+	margin: 0 14px 12px;
+	padding: 8px 10px;
+	resize: none;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-sm);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.af-slide-notes.collapsed .af-slide-notes-text {
+	display: none;
+}
+
+/* Univer's "Append Slide" link above the thumbnails: its utility classes
+   keep a white fill in dark mode, with text too pale to read on it */
+.univer-flex.univer-justify-center.univer-pt-4 > a.univer-bg-gray-0 {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border-color: var(--af-line, currentColor);
+}
+
+/* Univer's ribbon is one fixed 40px row, and each toolbar group a 24px strip
+   that clips. The Header & Footer tab is the one whose controls are stacked
+   two high (Page number over Date and time, the two checkboxes, the two
+   distance fields), so it was cut in half: let a row that holds a stacked
+   group grow to it, and leave every other tab its single line. */
+header .univer-h-10:has(.univer-flex-col) {
+	height: auto !important;
+	min-height: 40px;
+	padding-block: 6px;
+}
+
+header .univer-h-10:has(.univer-flex-col) .univer-overflow-hidden:has(.univer-flex-col),
+header .univer-h-10:has(.univer-flex-col) .univer-h-6:has(.univer-flex-col) {
+	height: auto !important;
+	overflow: visible !important;
+}
+
+/* Clicking a citation: the passage it stands for, and the way to it in the
+   paper (review.ts installCitationChip) */
+.af-cite-chip {
+	position: fixed;
+	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 300px;
+	padding: 10px 12px;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-hard-lg, 0 6px 24px rgba(0, 0, 0, .18));
+	color: var(--af-ink);
+	font: 13px/1.5 var(--af-font-body);
+}
+
+.af-cite-chip-quote {
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	padding-inline-start: 8px;
+	border-inline-start: 2px solid var(--af-accent);
+	color: var(--af-ink-soft);
+	font-size: 12px;
+}
+
+.af-cite-chip-open {
+	align-self: flex-start;
+	padding: 4px 12px;
+	border: 0;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-accent);
+	color: var(--af-accent-ink);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.af-cite-chip-open:hover {
+	background: var(--af-accent-hover);
+}
+
+/* Documents: the menu bar above Univer's toolbar (docs/menubar.ts). #app
+   starts under it, and beside the outline when that is open */
+:root.af-has-menubar #app {
+	top: 32px;
+}
+
+:root.af-has-outline #app {
+	left: 220px;
+}
+
+.af-menubar {
+	position: absolute;
+	inset-inline: 0;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	height: 32px;
+	padding: 0 8px;
+	border-bottom: var(--af-rule-thin);
+	background: var(--af-surface);
+	font: 13px/1 var(--af-font-body);
+}
+
+.af-menubar-title,
+.af-menubar-mode {
+	height: 24px;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--af-radius-sm);
+	background: none;
+	color: var(--af-ink);
+	font: inherit;
+	cursor: pointer;
+}
+
+.af-menubar-title:hover,
+.af-menubar-title.open,
+.af-menubar-mode:hover {
+	background: var(--af-hover);
+}
+
+.af-menubar-search {
+	width: 180px;
+	height: 24px;
+	margin-inline-start: 8px;
+	padding: 0 10px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-sunken);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12px;
+}
+
+.af-menubar-spacer {
+	flex: 1;
+}
+
+.af-menubar-mode {
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-pill);
+	padding: 0 12px;
+}
+
+.af-menubar-mode[data-mode="suggesting"] {
+	background: var(--af-matcha-soft);
+	color: var(--af-matcha-ink);
+}
+
+.af-menubar-mode[data-mode="viewing"] {
+	background: var(--af-sky-soft);
+	color: var(--af-sky-ink);
+}
+
+.af-menu {
+	position: fixed;
+	z-index: 1100;
+	min-width: 220px;
+	max-width: 420px;
+	max-height: calc(100vh - 16px);
+	overflow-y: auto;
+	padding: 4px 0;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-float, 0 6px 24px rgba(0, 0, 0, .18));
+	color: var(--af-ink);
+	font: 13px/1.4 var(--af-font-body);
+}
+
+.af-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px 5px 6px;
+	cursor: default;
+	outline: none;
+}
+
+.af-menu-item:hover,
+.af-menu-item:focus {
+	background: var(--af-hover);
+}
+
+.af-menu-item[aria-disabled="true"] {
+	color: var(--af-ink-faint);
+}
+
+.af-menu-check {
+	width: 16px;
+	flex-shrink: 0;
+	text-align: center;
+	color: var(--af-accent-text);
+}
+
+.af-menu-label {
+	flex: 1;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.af-menu-key {
+	color: var(--af-ink-faint);
+	font-size: 12px;
+	padding-inline-start: 16px;
+}
+
+.af-menu-sep {
+	height: 1px;
+	margin: 4px 0;
+	background: var(--af-divider, var(--af-line));
+}
+
+/* Viewing: a strip says why typing does nothing; the toolbar stays for
+   reading (zoom, comments) but cannot change the text */
+.af-viewing-banner {
+	display: none;
+	position: absolute;
+	top: 40px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 15;
+	padding: 4px 14px;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-sky-soft);
+	color: var(--af-sky-ink);
+	font: 12px/1.4 var(--af-font-body);
+	pointer-events: none;
+}
+
+:root.af-viewing .af-viewing-banner {
+	display: block;
+}
+
+/* Dialogs of the menu bar: find and replace, word count, tables... */
+.af-dialog {
+	position: fixed;
+	z-index: 1200;
+	/* Under the menu bar and Univer's tabs and ribbon, not over them */
+	top: 112px;
+	right: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 340px;
+	max-height: calc(100vh - 136px);
+	overflow-y: auto;
+	padding: 12px 14px 14px;
+	border: var(--af-rule);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-float, 0 6px 24px rgba(0, 0, 0, .18));
+	color: var(--af-ink);
+	font: 13px/1.4 var(--af-font-body);
+}
+
+.af-dialog-modal {
+	top: 20%;
+	right: auto;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 380px;
+}
+
+.af-dialog-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 600;
+}
+
+.af-dialog-x {
+	border: 0;
+	background: none;
+	color: var(--af-ink-soft);
+	font-size: 18px;
+	cursor: pointer;
+}
+
+.af-dialog-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	color: var(--af-ink-soft);
+	font-size: 12px;
+}
+
+.af-dialog-checks {
+	display: flex;
+	gap: 16px;
+}
+
+.af-dialog-checks .af-dialog-field {
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.af-dialog input:not([type="checkbox"]),
+.af-dialog textarea {
+	padding: 5px 8px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-sm);
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font: inherit;
+}
+
+.af-chart-dialog {
+	width: 320px;
+}
+
+.af-chart-dialog .af-chart-data {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+	white-space: pre;
+	resize: vertical;
+}
+
+.af-dialog-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.af-dialog-row input {
+	flex: 1;
+}
+
+.af-dialog-btn {
+	padding: 4px 12px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.af-dialog-btn.primary {
+	border-color: transparent;
+	background: var(--af-accent);
+	color: var(--af-accent-ink);
+	font-weight: 600;
+}
+
+.af-dialog-hint,
+.af-find-status {
+	color: var(--af-ink-faint);
+	font-size: 12px;
+}
+
+.af-count-table {
+	border-collapse: collapse;
+}
+
+.af-count-table th,
+.af-count-table td {
+	padding: 4px 8px;
+	border-bottom: var(--af-rule-thin);
+	text-align: end;
+}
+
+.af-count-table th:first-child,
+.af-count-table td:first-child {
+	text-align: start;
+	color: var(--af-ink-soft);
+}
+
+.af-table-grid {
+	display: grid;
+	grid-template-columns: repeat(10, 20px);
+	gap: 3px;
+}
+
+.af-table-cell {
+	width: 20px;
+	height: 20px;
+	border: var(--af-rule-thin);
+	border-radius: 3px;
+	background: var(--af-surface);
+}
+
+.af-table-cell.on {
+	border-color: var(--af-accent);
+	background: var(--af-accent-soft);
+}
+
+.af-symbols {
+	display: grid;
+	grid-template-columns: repeat(9, 1fr);
+	gap: 3px;
+}
+
+.af-symbols button {
+	height: 30px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-sm);
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.af-symbols button:hover {
+	background: var(--af-hover);
+}
+
+.af-bookmark-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.af-bookmark-row span {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* View > Show outline: the headings, left of the page */
+.af-outline {
+	position: absolute;
+	left: 0;
+	top: 32px;
+	bottom: 0;
+	width: 220px;
+	overflow-y: auto;
+	padding: 12px 10px;
+	box-sizing: border-box;
+	border-inline-end: var(--af-rule-thin);
+	background: var(--af-surface);
+	font: 13px/1.4 var(--af-font-body);
+}
+
+.af-outline[hidden] {
+	display: none;
+}
+
+.af-outline-title {
+	margin-bottom: 8px;
+	color: var(--af-ink-soft);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.af-outline-empty {
+	color: var(--af-ink-faint);
+	font-size: 12px;
+}
+
+.af-outline-item {
+	display: block;
+	padding: 3px 6px;
+	border-radius: var(--af-radius-sm);
+	color: var(--af-ink);
+	text-decoration: none;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.af-outline-item:hover {
+	background: var(--af-hover);
+}
+
+.af-outline-item[data-level="0"] {
+	font-weight: 600;
+}
+
+.af-outline-item[data-level="2"] { padding-inline-start: 18px; }
+.af-outline-item[data-level="3"] { padding-inline-start: 30px; }
+.af-outline-item[data-level="4"] { padding-inline-start: 42px; }
+.af-outline-item[data-level="5"] { padding-inline-start: 54px; }
+
+.af-pivot-dialog { width: 340px; }

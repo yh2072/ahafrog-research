@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Office</title>
+	<link rel="stylesheet" href="theme/af-tokens.css"/>
+	<link rel="stylesheet" href="app.bundle.css"/>
+	<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+	<div id="app"></div>
+	<div id="skeleton" class="office-skeleton" aria-hidden="true">
+		<div class="sk-bar"></div>
+		<div class="sk-page"></div>
+	</div>
+	<!-- Deferred, never sync: a blocking script white-screens XUL iframes -->
+	<script src="app.bundle.js" defer></script>
+</body>
+</html>

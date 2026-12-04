@@ -1,0 +1,209 @@
+#!/bin/bash
+set -euo pipefail
+
+# Assemble the Studio payload that ships inside the app bundle.
+#
+#   stage_studio <outdir>
+#
+# <outdir> becomes the `studio` directory the daemon is resolved out of:
+#
+#   <outdir>/apps/daemon/dist/cli.js      what findCLI() looks for
+#   <outdir>/apps/daemon/node_modules/    the production closure
+#   <outdir>/apps/web/out/                the workspace UI the daemon serves
+#   <outdir>/node/darwin-<arch>/node      what findNode() looks for
+#   <outdir>/design-systems, skills, ...  content the daemon reads as-is
+#
+# Both paths are what features/produce/studio/bridge/daemon.js already
+# searches for, so nothing in the app needs to know this layout exists.
+#
+# Until this script, Studio only ran from a source checkout: js-build's
+# studio.js builds the workspace in place and deliberately copies nothing,
+# because findCLI() found it in the repository. A packaged app had no
+# repository to find, so Studio was simply absent from every build handed to
+# anyone.
+#
+# The daemon's own prod closure comes from `pnpm deploy`, which resolves the
+# workspace: links and leaves a self-contained node_modules whose symlinks are
+# all relative, so the result can be moved into the bundle as it is.
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+CALLDIR="$(dirname "$SCRIPT_DIR")"
+# dist/app -> dist -> the repository root. (dir_build's own ROOT_DIR stops at
+# dist/, since all it wants from it is dist/build.)
+REPO_DIR="$(dirname "$(dirname "$CALLDIR")")"
+. "$CALLDIR/config.sh"
+
+WORKSPACE="$REPO_DIR/features/produce/studio/workspace"
+
+if [ -z "${1:-}" ]; then
+	echo "Usage: $0 <outdir>" >&2
+	exit 1
+fi
+OUT="$1"
+
+if command -v shasum > /dev/null; then
+	sha256="shasum -a 256"
+else
+	sha256=sha256sum
+fi
+
+# Content directories read straight off disk by the daemon. Measured against a
+# running daemon rather than guessed: with these present /api/design-systems
+# answers 151, /api/design-templates 127 and /api/skills 162; without them the
+# same endpoints answer 200 with nothing in them.
+#
+# `plugins/` is deliberately not here. It is 54 MB and buys nothing measurable:
+# /api/plugins answers 0 either way, because the registry the daemon seeds at
+# startup is metadata it writes into its own data directory.
+CONTENT_DIRS="design-systems design-templates skills templates craft data assets prompt-templates"
+
+if [ ! -f "$WORKSPACE/package.json" ]; then
+	echo "stage_studio: no workspace at $WORKSPACE" >&2
+	exit 1
+fi
+if [ ! -f "$WORKSPACE/apps/daemon/dist/cli.js" ] || [ ! -f "$WORKSPACE/apps/web/out/index.html" ]; then
+	echo "stage_studio: the workspace is not built -- run npm run build" >&2
+	exit 1
+fi
+if ! command -v pnpm > /dev/null; then
+	echo "stage_studio: pnpm not found, and the daemon's closure needs it" >&2
+	exit 1
+fi
+
+rm -rf "$OUT"
+mkdir -p "$OUT/apps"
+
+# --- the daemon and its production dependencies ---------------------------
+# --legacy: from pnpm 10 `deploy` refuses a workspace that has not opted into
+# injected dependencies. The non-injected result is what we want anyway.
+echo "stage_studio: resolving the daemon's production closure"
+deploy_tmp=$(mktemp -d)
+trap 'rm -rf "$deploy_tmp"' EXIT
+rm -rf "$deploy_tmp/daemon"
+( cd "$WORKSPACE" && pnpm deploy --legacy --filter @open-design/daemon --prod "$deploy_tmp/daemon" >/dev/null )
+cp -R "$deploy_tmp/daemon" "$OUT/apps/daemon"
+rm -rf "$deploy_tmp"
+trap - EXIT
+
+# --- the UI the daemon serves ---------------------------------------------
+mkdir -p "$OUT/apps/web"
+cp -R "$WORKSPACE/apps/web/out" "$OUT/apps/web/out"
+
+# --- content ---------------------------------------------------------------
+for d in $CONTENT_DIRS; do
+	if [ -e "$WORKSPACE/$d" ]; then
+		cp -R "$WORKSPACE/$d" "$OUT/$d"
+	fi
+done
+
+# --- drop what a Mac bundle cannot use ------------------------------------
+# node-pty ships prebuilt binaries for every platform it supports; the two
+# Windows sets are 58 MB of a 62 MB package. better-sqlite3 ships the SQLite
+# amalgamation it was built from, which nothing reads at runtime -- the
+# compiled .node is already in build/Release. @types/node is a devDependency
+# that rides along in the closure and is compile-time only.
+rm -rf "$OUT"/apps/daemon/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/win32-*
+rm -rf "$OUT"/apps/daemon/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3/deps
+rm -rf "$OUT"/apps/daemon/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3/src
+rm -rf "$OUT"/apps/daemon/node_modules/.pnpm/@types+node@*
+find "$OUT" -name .DS_Store -exec rm -f {} \; 2>/dev/null || true
+
+# --- dangling symlinks ----------------------------------------------------
+# Three of them, and they stop the packaging build dead: build.sh runs
+# `xattr -cr` over the bundle before signing, and xattr exits non-zero on a
+# symlink with no target, so the build fails there instead of anywhere that
+# explains itself.
+#
+# Two are orphaned by removing @types/node just above. The third is worse and
+# was already there: pnpm deploy leaves
+# node_modules/.pnpm/node_modules/@open-design/daemon pointing back out of the
+# tree at the workspace on the machine that ran the build -- so a shipped
+# bundle would carry the build machine's absolute path, username included, in
+# a symlink target.
+dangling=$(find "$OUT" -type l ! -exec test -e {} \; -print 2>/dev/null | wc -l | tr -d ' ')
+if [ "$dangling" != "0" ]; then
+	find "$OUT" -type l ! -exec test -e {} \; -exec rm -f {} + 2>/dev/null || true
+	echo "stage_studio: removed $dangling dangling symlink(s)"
+fi
+
+# --- restore the executable bit on node-pty's spawn-helper ----------------
+# pnpm unpacks the prebuilds with mode 0644, and node-pty's own post-install
+# does not reach these files. Shipped as unpacked, requiring node-pty throws
+# and every Studio terminal is dead -- verified both ways: 0644 fails to load,
+# 0755 spawns a pty and reads its output back.
+for helper in "$OUT"/apps/daemon/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/*/spawn-helper; do
+	[ -e "$helper" ] && chmod 755 "$helper"
+done
+
+# --- a better-sqlite3 that matches the runtime we ship --------------------
+# Two problems with the copy pnpm leaves behind, and one fix for both.
+#
+#  1. It is compiled on the build machine against whatever node is installed
+#     there, which is not necessarily Node $NODE_VERSION. A native module
+#     loaded by the wrong ABI does not fail at startup; it starts and crashes
+#     partway through.
+#  2. It is one architecture. node-pty keeps prebuilds/<platform>-<arch>/ and
+#     picks at load time, but better-sqlite3 loads exactly
+#     build/Release/better_sqlite3.node -- so on a universal app the other
+#     architecture has nowhere to put its copy.
+#
+# Upstream publishes a prebuild per (ABI, arch); lipo welds them into one
+# universal Mach-O bundle and dyld picks the slice, the same mechanism the app
+# binary itself uses.
+sqlite_dir=$(ls -d "$OUT"/apps/daemon/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3 2>/dev/null | head -1)
+if [ -z "$sqlite_dir" ]; then
+	echo "stage_studio: better-sqlite3 is not in the closure any more -- check this script" >&2
+	exit 1
+fi
+installed=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['version'])" \
+	"$sqlite_dir/package.json")
+if [ "$installed" != "$BETTER_SQLITE3_VERSION" ]; then
+	echo "stage_studio: the workspace installs better-sqlite3 $installed but" >&2
+	echo "  config.sh pins prebuilds for $BETTER_SQLITE3_VERSION. Update" >&2
+	echo "  BETTER_SQLITE3_VERSION and its checksums." >&2
+	exit 1
+fi
+
+sqlite_tmp=$(mktemp -d)
+trap 'rm -rf "$sqlite_tmp"' EXIT
+slices=()
+for arch in $STUDIO_NODE_ARCHS; do
+	hash_var="BETTER_SQLITE3_SHA256_darwin_$arch"
+	hash="${!hash_var:-}"
+	if [ -z "$hash" ]; then
+		echo "stage_studio: no better-sqlite3 checksum for darwin-$arch in config.sh" >&2
+		exit 1
+	fi
+	tarball="better-sqlite3-v$BETTER_SQLITE3_VERSION-node-v$BETTER_SQLITE3_NODE_ABI-darwin-$arch.tar.gz"
+	url="https://github.com/WiseLibs/better-sqlite3/releases/download/v$BETTER_SQLITE3_VERSION/$tarball"
+	echo "stage_studio: fetching $tarball"
+	curl -fL --retry 3 -sS -o "$sqlite_tmp/$tarball" "$url"
+	echo "$hash  $sqlite_tmp/$tarball" | $sha256 -c - > /dev/null
+	mkdir -p "$sqlite_tmp/$arch"
+	tar -xzf "$sqlite_tmp/$tarball" -C "$sqlite_tmp/$arch"
+	slices+=("$sqlite_tmp/$arch/build/Release/better_sqlite3.node")
+done
+mkdir -p "$sqlite_dir/build/Release"
+if [ ${#slices[@]} -gt 1 ]; then
+	lipo -create "${slices[@]}" -output "$sqlite_dir/build/Release/better_sqlite3.node"
+else
+	cp "${slices[0]}" "$sqlite_dir/build/Release/better_sqlite3.node"
+fi
+chmod 755 "$sqlite_dir/build/Release/better_sqlite3.node"
+echo "stage_studio: better_sqlite3.node -> $(lipo -archs "$sqlite_dir/build/Release/better_sqlite3.node")"
+rm -rf "$sqlite_tmp"
+trap - EXIT
+
+# --- the Node runtimes ----------------------------------------------------
+for arch in $STUDIO_NODE_ARCHS; do
+	src="$CALLDIR/node/darwin-$arch/node"
+	if [ ! -x "$src" ]; then
+		echo "stage_studio: no vendored node for darwin-$arch -- run scripts/fetch_node" >&2
+		exit 1
+	fi
+	mkdir -p "$OUT/node/darwin-$arch"
+	cp "$src" "$OUT/node/darwin-$arch/node"
+	chmod 755 "$OUT/node/darwin-$arch/node"
+done
+
+echo "stage_studio: $(du -sh "$OUT" | cut -f1) at $OUT"

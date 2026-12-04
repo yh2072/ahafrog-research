@@ -1,0 +1,107 @@
+%% NeurIPS. neurips_<year>.sty is the conference's own file and is published
+%% with no licence of any kind, so it is not shipped with this app: the
+%% gallery downloads the newest one from neurips.cc into this folder, or
+%% copies in the one you already have, and points the \usepackage below at it.
+%% Author instructions: https://neurips.cc/Conferences/2025/CallForPapers
+\documentclass{article}
+
+%% Submission is anonymous and line-numbered by default. Add the track and
+%% [final] for the camera-ready copy -- \usepackage[main, final]{neurips_2025}
+%% -- or [preprint] for arXiv. To pass options to natbib, do it before this
+%% line with \PassOptionsToPackage{numbers, compress}{natbib}.
+\usepackage{neurips_2025}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\title{A Title That Says What You Found}
+
+%% Authors are hidden while the paper is under review: the style file drops
+%% this block unless [final] is set. \And breaks the line where it fits,
+%% \AND forces a break.
+\author{%
+	First Author\thanks{Where to reach the author -- not for funding, which
+		goes in the acknowledgements.} \\
+	Department of Computer Science \\
+	Example University \\
+	\texttt{first.author@example.org} \\
+	\And
+	Second Author \\
+	Institute of Example Studies \\
+	\texttt{second.author@example.org} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. Keep it under 250 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+Use \citet{lamport1994latex} when the authors are the subject of the sentence.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Experiments}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next.
+
+\begin{ack}
+	Who helped, and who paid for it. This section is dropped while the paper
+	is under review.
+\end{ack}
+
+\bibliographystyle{plainnat}
+\bibliography{refs,sample}
+
+%% NeurIPS requires the paper checklist, in the camera-ready copy as well.
+%% It is in the conference's own neurips_<year>.tex, beside the style file:
+%% https://neurips.cc/public/guides/PaperChecklist
+
+\end{document}

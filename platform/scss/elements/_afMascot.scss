@@ -1,0 +1,147 @@
+// 像素小灵蛙 (ui/mascot/mascot.js): a sprite strip stepped one frame at a
+// time. Sizes are whole multiples of the 64 × 80 frame and sampling is
+// nearest-neighbour, so the pixel art stays pixel art.
+
+.af-frog {
+	flex: none;
+	width: var(--af-frog-w, 64px);
+	height: var(--af-frog-h, 80px);
+	background-image: var(--af-frog-sheet);
+	background-repeat: no-repeat;
+	background-size: auto 100%;
+	background-position: 0 0;
+	image-rendering: pixelated;
+	pointer-events: none;
+
+	&.af-frog-play {
+		animation: af-frog-strip var(--af-frog-duration, 4s) steps(var(--af-frog-frames, 1)) var(--af-frog-iterations, infinite);
+		animation-fill-mode: forwards;
+	}
+}
+
+@keyframes af-frog-strip {
+	from {
+		background-position: 0 0;
+	}
+	to {
+		background-position: var(--af-frog-strip) 0;
+	}
+}
+
+// Still frog for anyone who asked the system for less motion
+@media (prefers-reduced-motion: reduce) {
+	.af-frog.af-frog-play {
+		animation: none;
+	}
+}
+
+// The corner note: frog + one line, above everything, gone in a few seconds
+.af-frog-toast {
+	position: fixed;
+	inset: auto 20px 20px auto;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 18px 6px 8px;
+	border-radius: 999px;
+	border: 1px solid var(--af-line);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	box-shadow: 0 12px 32px rgba(19, 32, 46, 0.18);
+	font-family: var(--af-font-body);
+	font-size: 13px;
+	font-weight: 600;
+	overflow: visible;
+	animation: af-frog-toast-in 260ms cubic-bezier(.2, .8, .2, 1.2);
+	transition: opacity 240ms, transform 240ms;
+
+	&.af-frog-toast-leaving {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	// The frog stands on the toast's edge rather than inside a box
+	.af-frog {
+		margin: -24px 0 -6px;
+	}
+}
+
+@keyframes af-frog-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(.96);
+	}
+}
+
+// Empty places: the frog above a short, kind line
+.af-frog-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 0 8px;
+	color: var(--af-ink-soft);
+	text-align: center;
+}
+
+// -- Where the frog lives ---------------------------------------------------
+
+// Item pane project panel: standing on the card's top edge, at its right
+.af-project-panel:has(> .af-project-panel-frog) {
+	position: relative;
+	margin-top: 84px;
+}
+
+.af-project-panel-frog {
+	position: absolute;
+	top: -73px;
+	right: 18px;
+}
+
+// Home, no projects yet
+.af-home-projects-frog {
+	align-self: center;
+	margin: 18px auto 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// Coding could not start
+.coding-workbench-fallback .af-frog {
+	margin: 0 auto 8px;
+}
+
+// AI thinking (elements/utils/aiPending.mjs): the frog takes the spinner's
+// place and none of its ring, size or spin
+.ai-pending-spinner.ai-pending-frog {
+	width: var(--af-frog-w);
+	height: var(--af-frog-h);
+	border: 0;
+	border-radius: 0;
+	margin: -14px 0 -10px -8px;
+}
+
+// A surface getting ready (Mascot.loading): the frog walks in place over it
+.af-frog-loading {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	background: var(--af-surface);
+	color: var(--af-ink-soft);
+	font-family: var(--af-font-body);
+	font-size: 13px;
+	transition: opacity 220ms;
+
+	&.af-frog-loading-leaving {
+		opacity: 0;
+		pointer-events: none;
+	}
+}

@@ -1,0 +1,89 @@
+// Track 1 · T1-15 -- 浮层外观。
+//
+// 链接浮层是重点，但底座 .popup 是链接／高亮／引文／图片／表格共用的，
+// 所以改在底座上：只调链接那一个，其余四个会显得像别的软件掉进来的。
+
+.popup-container .popup {
+	padding: var(--af-space-1);
+	border: 1.5px solid var(--af-border);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-float);
+	font-family: var(--af-font-display);
+	font-size: 12px;
+	animation: af-menu-in var(--af-duration-quick) var(--af-ease-bounce);
+
+	button {
+		padding: 5px var(--af-space-2);
+		border-radius: var(--af-radius-sm);
+		color: var(--af-ink-soft);
+		cursor: pointer;
+		transition: background-color var(--af-duration-quick) var(--af-ease-soft),
+		            color var(--af-duration-quick) var(--af-ease-soft);
+
+		&:not(:first-child) {
+			margin-inline-start: var(--af-space-1);
+		}
+
+		&:hover {
+			background: var(--af-surface-accent);
+			color: var(--af-ink);
+		}
+
+		&:active {
+			box-shadow: var(--af-shadow-press);
+		}
+
+		&:focus-visible {
+			outline: none;
+			box-shadow: var(--af-focus-ring);
+		}
+
+		.title {
+			color: var(--af-ink);
+		}
+	}
+}
+
+.link-popup {
+	.link {
+		// AFFiNE edit popover ≈ 320；链接大多较长，放宽少一次滚动
+		width: 300px;
+		max-width: 70vw;
+		padding-inline: var(--af-space-2);
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+
+		a {
+			color: var(--af-link);
+			text-underline-offset: 2px;
+			word-break: break-all;
+		}
+
+		input {
+			padding: 6px 8px;
+			border-radius: var(--af-radius-sm);
+			border: 1px solid var(--af-border);
+			background: var(--af-surface-sunken);
+			color: var(--af-ink);
+			font: inherit;
+			box-sizing: border-box;
+			width: 100%;
+
+			&::placeholder {
+				color: var(--af-ink-faint);
+			}
+
+			&:focus {
+				outline: none;
+				border-color: var(--af-focus);
+				box-shadow: var(--af-focus-ring);
+			}
+		}
+	}
+
+	&:focus-within .link input {
+		outline: none;
+	}
+}

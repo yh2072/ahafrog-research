@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="1280" height="720" fill="#f7f9fc"/>
+  <circle cx="1120" cy="120" r="260" fill="#e5f0fa"/><circle cx="1180" cy="560" r="180" fill="#fee5ec"/><circle cx="960" cy="640" r="90" fill="#fcf4d9"/>
+  <rect x="96" y="250" width="72" height="8" rx="4" fill="#7fb9e6"/>
+  <text x="96" y="340" font-size="58" font-weight="700" fill="#1e2430">汇报题目</text>
+  <text x="96" y="396" font-size="26" fill="#4a5363">副标题：研究的一句话概括</text>
+  <text x="96" y="560" font-size="20" fill="#1e2430">汇报人 · 课题组</text>
+  <text x="96" y="592" font-size="18" fill="#636c7c">2026 年 10 月 · 组会</text>
+</svg>

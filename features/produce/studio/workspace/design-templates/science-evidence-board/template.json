@@ -1,0 +1,29 @@
+{
+  "slug": "science-evidence-board",
+  "name": "Science Evidence Board",
+  "tagline": "Ahafrog claim–evidence board with confidence bars and open-question chips.",
+  "mood": ["organized", "soft", "rigorous", "teachable"],
+  "occasion": ["evidence board", "lit map visual", "lab discussion", "seminar prep"],
+  "tone": ["neutral", "precise", "humble"],
+  "formality": "medium-high",
+  "density": "medium",
+  "palette": {
+    "paper": "#FFFDF8",
+    "ink": "#414B36",
+    "leaf": "#AFCF69",
+    "peach": "#FCC190",
+    "aqua": "#36C9D1",
+    "description": "ahafrog surfaces with green-to-peach confidence semantics"
+  },
+  "typography": {
+    "display": "Quicksand",
+    "body": "Nunito",
+    "style": "rounded teaching UI type"
+  },
+  "scheme": "light",
+  "best_for": "Synthesizing claims and evidence visually for teaching or lab debate.",
+  "avoid_for": "Automated literature search UIs or citation managers.",
+  "slide_count": 1,
+  "navigation": "single-page prototype",
+  "source": "open-design design-systems/ahafrog"
+}

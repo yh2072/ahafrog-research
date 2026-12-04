@@ -1,0 +1,152 @@
+// Zotero.AF.Dialog (ui/dialog/dialog.js): the app's own question box, in
+// place of the system prompt. A raised card on a soft scrim, one accent edge,
+// the message wrapping freely (the system box scrolled two lines of it).
+
+dialog.af-dialog {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--af-ink);
+	max-width: min(440px, calc(100vw - 48px));
+	width: 100%;
+	overflow: visible;
+	// The card is rounded; the dialog box around it must be too, or its own
+	// default ground shows as square corners on the light theme
+	border-radius: 18px;
+	box-shadow: none;
+
+	&::backdrop {
+		background: rgba(19, 32, 46, 0.28);
+	}
+}
+
+.af-dialog-card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 22px 24px 20px;
+	border-radius: 18px;
+	background: var(--af-surface-raised);
+	border: 1px solid var(--af-line);
+	border-top: 4px solid var(--af-accent);
+	box-shadow: 0 18px 48px rgba(19, 32, 46, 0.22), 0 2px 8px rgba(19, 32, 46, 0.08);
+	font-family: var(--af-font-body);
+}
+
+.af-dialog-title {
+	margin: 0;
+	font-family: var(--af-font-display);
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--af-ink);
+}
+
+.af-dialog-message {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--af-ink-soft);
+	overflow-wrap: anywhere;
+}
+
+.af-dialog-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.af-dialog-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--af-ink-soft);
+}
+
+.af-dialog-input {
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1px solid var(--af-line);
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 14px;
+	outline: none;
+
+	&:focus {
+		border-color: var(--af-accent);
+		box-shadow: 0 0 0 3px var(--af-accent-soft);
+	}
+}
+
+.af-dialog-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.af-dialog-btn {
+	min-width: 76px;
+	height: 34px;
+	padding: 0 16px;
+	border-radius: 999px;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.af-dialog-cancel {
+	border: 1px solid var(--af-line);
+	background: transparent;
+	color: var(--af-ink);
+
+	&:hover {
+		background: var(--af-surface-sunken);
+	}
+}
+
+.af-dialog-accept {
+	border: 0;
+	background: var(--af-accent);
+	color: var(--af-accent-ink);
+
+	&:hover {
+		background: var(--af-accent-hover);
+	}
+
+	&.af-dialog-danger {
+		background: var(--af-danger);
+		color: #ffffff;
+	}
+}
+
+// Choices under a field as the user types (field.suggest in dialog.js)
+.af-dialog-suggest {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-top: -6px;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.af-dialog-suggest-item {
+	padding: 6px 12px;
+	border: none;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+	text-align: start;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		background: var(--af-accent-soft);
+	}
+}

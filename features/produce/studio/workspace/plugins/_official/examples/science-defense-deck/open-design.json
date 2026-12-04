@@ -1,0 +1,136 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "example-science-defense-deck",
+  "title": "Science Defense Deck",
+  "title_i18n": {
+    "zh-CN": "科研答辩 Deck",
+    "zh-TW": "科研答辯 Deck",
+    "ja": "研究ディフェンスデッキ",
+    "ko": "연구 디펜스 덱",
+    "de": "Science Defense Deck",
+    "fr": "Science Defense Deck",
+    "ru": "Science Defense Deck",
+    "es": "Science Defense Deck",
+    "pt-BR": "Science Defense Deck",
+    "it": "Science Defense Deck",
+    "vi": "Science Defense Deck",
+    "pl": "Science Defense Deck",
+    "id": "Science Defense Deck",
+    "nl": "Science Defense Deck",
+    "ar": "Science Defense Deck",
+    "tr": "Science Defense Deck",
+    "uk": "Science Defense Deck",
+    "en": "Science Defense Deck"
+  },
+  "version": "0.1.0",
+  "description": "Lab talk / thesis defense deck — hypothesis, methods, results placeholders, limitations, and Q&A. Legacy \"defense deck\" triggers still match.",
+  "description_i18n": {
+    "zh-CN": "ahafrog 风格的答辩/组会 deck：奶油纸面、橄榄墨字、叶绿强调。结构：问题 → 背景 → 方法 → 结果图注 → 局限 → 下一步。",
+    "zh-TW": "ahafrog 風格的答辯/組會 deck：奶油紙面、橄欖墨字、葉綠強調。結構：問題 → 背景 → 方法 → 結果圖注 → 局限 → 下一步。",
+    "ja": "ahafrog スタイルの研究発表デッキ。質問・先行研究・方法・結果・限界・次のステップ。",
+    "ko": "ahafrog 스타일 디펜스/랩 토크 덱. 질문·선행연구·방법·결과·한계·다음 단계.",
+    "de": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "fr": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "ru": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "es": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "pt-BR": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "it": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "vi": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "pl": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "id": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "nl": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "ar": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "tr": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "uk": "Lab talk / thesis defense deck in the ahafrog visual system.",
+    "en": "Lab talk / thesis defense deck — hypothesis, methods, results placeholders, limitations, and Q&A. Legacy \"defense deck\" triggers still match."
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Open Design",
+    "url": "https://github.com/nexu-io"
+  },
+  "homepage": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/science-defense-deck",
+  "tags": [
+    "example",
+    "first-party",
+    "deck",
+    "science",
+    "science-defense",
+    "science-defense-deck",
+    "thesis-defense",
+    "lab-talk",
+    "scientific-presentation",
+    "group-meeting",
+    "research-talk",
+    "defense",
+    "education",
+    "ahafrog"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "deck",
+    "platform": "desktop",
+    "scenario": "science",
+    "surface": "web",
+    "preview": {
+      "type": "html",
+      "entry": "./example.html"
+    },
+    "useCase": {
+      "query": {
+        "en": "Lab talk / thesis defense deck — hypothesis, methods, results placeholders, limitations, and Q&A. Legacy \"defense deck\" triggers still match.",
+        "zh-CN": "使用这个插件完成以下任务：用 ahafrog 风格做一份关于昼夜节律干扰与工作记忆的 12 页答辩 deck，包含问题、方法、带单位的结果图、局限和下一步。"
+      },
+      "exampleOutputs": [
+        {
+          "path": "./example.html",
+          "title": "Science Defense Deck"
+        }
+      ]
+    },
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ],
+      "designSystem": {
+        "primary": true
+      },
+      "craft": [
+        "typography",
+        "color",
+        "anti-ai-slop",
+        "figure-integrity",
+        "scientific-visual"
+      ],
+      "assets": [
+        "./example.html"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}

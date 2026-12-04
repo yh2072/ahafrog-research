@@ -1,0 +1,66 @@
+%% APS / AIP journal article (REVTeX 4.2, from TeX Live).
+%% Author resources: https://journals.aps.org/authors
+\documentclass[aps,prl,reprint,superscriptaddress]{revtex4-2}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{A Title That Says What You Found}
+
+\author{First Author}
+\email{first.author@example.org}
+\affiliation{Department of Physics, Example University, City, Country}
+
+\author{Second Author}
+\affiliation{Institute of Example Studies, City, Country}
+
+\date{\today}
+
+\begin{abstract}
+One paragraph: the problem, the approach, the result, and why it matters.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Start from what is known and what is missing \cite{knuth1984texbook}. Your
+project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{ruledtabular}
+	\begin{tabular}{lcc}
+		Condition & $M$ & $SD$ \\
+		\colrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+	\end{tabular}
+	\end{ruledtabular}
+\end{table}
+
+\section{Conclusion}
+What the result means and what comes next \cite{lamport1994latex}.
+
+\bibliography{refs,sample}
+
+\end{document}

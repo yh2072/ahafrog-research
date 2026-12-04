@@ -1,0 +1,170 @@
+// The AI Ask pane: a docked column that outlives the tab.
+//
+// The box is a sibling of tabs-deck, so it is on screen in every tab. Only the
+// message list scrolls -- the header names what the conversation is pinned to
+// and the composer stays reachable, both of which stop being true if the whole
+// column scrolls as one.
+
+#zotero-ai-pane {
+	// Without a min-width the flex parent lets the column collapse to nothing
+	// when a long unbroken citation URL is rendered inside it
+	min-width: 0;
+	overflow: hidden;
+}
+
+ai-ask-pane {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+
+	.ai-ask-root {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.ai-ask-sessions {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.ai-ask-scope {
+		padding: 4px 8px;
+		border-bottom: var(--material-panedivider);
+	}
+
+	.ai-ask-scope-label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: 600;
+	}
+
+	.ai-ask-input {
+		resize: vertical;
+		min-height: 3em;
+	}
+
+	.ai-ask-header {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 8px;
+		border-bottom: var(--material-panedivider);
+	}
+
+	.ai-ask-scope-notice {
+		padding: 4px 8px;
+		color: var(--af-ink-soft);
+		font-size: 0.9em;
+	}
+
+	.ai-ask-messages {
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+		padding: 8px;
+
+		// An answer is there to be quoted. XUL chrome builds no selection
+		// unless a panel opts in, and opting in on the bubble alone is not
+		// enough: a drag that crosses a sub-ask, a citation or the paper
+		// list passes through this container, and the selection collapses
+		// wherever it is not allowed. Granted here, once, for everything a
+		// turn can put on screen.
+		user-select: text;
+		-moz-user-select: text;
+
+		// Except the buttons under an answer -- dragging across them should
+		// not pick up "Save" and "Ask about this" as if they were prose
+		.ai-ask-answer-actions {
+			user-select: none;
+			-moz-user-select: none;
+		}
+	}
+
+	.ai-ask-suggestions {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 0 8px 8px;
+
+		&:empty {
+			padding: 0;
+		}
+	}
+
+	.ai-ask-suggestion {
+		text-align: start;
+		white-space: normal;
+	}
+
+	.ai-ask-papers {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin: 6px 0;
+		padding: 6px 8px;
+		border-inline-start: 2px solid var(--af-hover);
+	}
+
+	.ai-ask-paper {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px;
+	}
+
+	.ai-ask-paper-meta {
+		color: var(--af-ink-soft);
+		font-size: 0.9em;
+	}
+
+	.ai-ask-answer-actions {
+		display: flex;
+		gap: 6px;
+		margin-top: 6px;
+	}
+
+	.ai-ask-subasks {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 4px 0 8px 12px;
+	}
+
+	.ai-ask-subask-item summary {
+		cursor: pointer;
+		color: var(--af-ink-soft);
+	}
+
+	.ai-ask-composer-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.ai-ask-web-label {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.ai-ask-composer {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 8px;
+		border-top: var(--material-panedivider);
+	}
+
+	.ai-ask-empty {
+		padding: 16px 8px;
+		color: var(--af-ink-soft);
+		text-align: center;
+	}
+}

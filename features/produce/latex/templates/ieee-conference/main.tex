@@ -1,0 +1,77 @@
+%% IEEE conference paper (IEEEtran class, from TeX Live).
+%% Official templates: https://www.ieee.org/conferences/publishing/templates.html
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{A Title That Says What You Found}
+
+\author{
+	\IEEEauthorblockN{First Author}
+	\IEEEauthorblockA{\textit{Department of Example Engineering} \\
+		\textit{Example University}\\
+		City, Country \\
+		first.author@example.org}
+	\and
+	\IEEEauthorblockN{Second Author}
+	\IEEEauthorblockA{\textit{Institute of Example Studies} \\
+		City, Country \\
+		second.author@example.org}
+}
+
+\maketitle
+
+\begin{abstract}
+One paragraph: the problem, the approach, the result, and why it matters.
+\end{abstract}
+
+\begin{IEEEkeywords}
+first keyword, second keyword, third keyword
+\end{IEEEkeywords}
+
+\section{Introduction}
+Start from what is known and what is missing \cite{knuth1984texbook}. Your
+project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+Fig.~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\caption{Descriptive statistics}
+	\label{tab:example}
+	\centering
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Conclusion}
+What the result means and what comes next \cite{lamport1994latex}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs,sample}
+
+\end{document}

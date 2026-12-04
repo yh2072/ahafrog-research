@@ -1,0 +1,100 @@
+#!/bin/bash
+# Replace channel in ChannelPrefs, with appropriate null-byte padding
+# 
+# ChannelPrefs.framework needs to be signed, which we can't do during normal source builds, so we
+# use this to replace 'default' in our custom framework with 'source\0' and store that, and then
+# when making real builds we replace 'source\0' with 'release'/'beta'/'dev'/'test' (padded to 7 chars)
+#
+# The occurrence counting here does not use strings(1), which is what upstream
+# used. Apple's strings only scans part of a Mach-O and collapses what it
+# reports: it finds `source` exactly once in mac/ChannelPrefs.framework, while
+# the file's bytes contain `source\0` twice. So the upstream check
+# (`strings -n 3 | grep -c` must equal 2) passes only on a machine with GNU
+# binutils ahead of /usr/bin on PATH, and fails on a stock Mac with
+# "source not found twice in ChannelPrefs" -- which made every packaged build
+# (anything but `dir_build`, which uses channel `source` and skips this step)
+# impossible. Counting the padded bytes directly is both portable and closer to
+# what actually has to hold: every occurrence of the old channel is replaced by
+# the new one, and the file does not change size.
+
+set -euo pipefail
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+APP_ROOT_DIR="$(dirname "$SCRIPT_DIR")"
+. "$APP_ROOT_DIR/config.sh"
+
+if [ -z "${1:-}" ] || [ -z "${2:-}" ] || [ -z "${3:-}" ]; then
+	echo "Usage: $0 /path/to/ChannelPrefs.framework/ChannelPrefs from_channel to_channel" >&2
+	exit 1
+fi
+binary=$1
+from_channel=$2
+to_channel=$3
+
+if [ ${#to_channel} -gt 7 ]; then
+	echo "Channel length cannot exceed 7 characters -- aborting" >&2
+	exit 1
+fi
+
+# How many times the channel appears in the file, padded to 7 bytes with NULs
+# exactly as it is stored
+function count_channel {
+	perl -e '
+		use bytes;
+		my ($file, $channel) = @ARGV;
+		$channel .= "\0" x (7 - length($channel));
+		open(my $fh, "<:raw", $file) or die "$file: $!\n";
+		local $/;
+		my $data = <$fh>;
+		my $n = () = $data =~ /\Q$channel\E/g;
+		print $n;
+	' "$1" "$2"
+}
+
+if [ "$from_channel" = "$to_channel" ]; then
+	echo "Channel is already $to_channel -- nothing to do"
+	exit 0
+fi
+
+before=$(count_channel "$binary" "$from_channel")
+if [ "$before" -lt 1 ]; then
+	echo "$from_channel not found in ChannelPrefs -- aborting" >&2
+	echo "(looked for the 7-byte NUL-padded form in the file's bytes)" >&2
+	exit 1
+fi
+
+original_size=$(wc -c "$binary" | awk '{print $1}')
+
+perl -pi -e '
+	binmode(STDIN);
+	binmode(STDOUT);
+	use bytes;
+	my @channels = qw(release beta dev test source);  # List of valid channels
+	# Channels from Bash
+	my $from_channel = "'"$from_channel"'";
+	my $to_channel = "'"$to_channel"'";
+	if (grep { $_ eq $to_channel } @channels) {
+		# Pad channels with null bytes
+		$from_channel .= "\0" x (7 - length($from_channel));
+		$to_channel .= "\0" x (7 - length($to_channel));
+	} else {
+		die "Unknown update channel: $to_channel\n";
+	}
+	s/$from_channel/$to_channel/g;
+' "$binary"
+
+new_size=$(wc -c "$binary" | awk '{print $1}')
+if [ "$original_size" -ne "$new_size" ]; then
+	echo "File size of ChannelPrefs has changed -- aborting" >&2
+	exit 1
+fi
+
+after=$(count_channel "$binary" "$to_channel")
+left=$(count_channel "$binary" "$from_channel")
+if [ "$after" -ne "$before" ] || [ "$left" -ne 0 ]; then
+	echo "Channel replacement did not take: expected $before occurrences of" >&2
+	echo "$to_channel and none of $from_channel, got $after and $left -- aborting" >&2
+	exit 1
+fi
+
+echo "ChannelPrefs channel: $from_channel -> $to_channel ($before occurrence(s))"

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="1000" height="760" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a5363"/></marker></defs>
+  <text x="500" y="56" font-size="26" font-weight="700" fill="#1e2430" text-anchor="middle">研究流程</text>
+  <rect x="380" y="90" width="240" height="64" rx="32" fill="#7fb9e6"/><text x="500" y="129" font-size="17" fill="#13202e" text-anchor="middle">招募被试 (n = 200)</text>
+  <path d="M500 154v46" stroke="#4a5363" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="380" y="206" width="240" height="64" rx="12" fill="#ffffff" stroke="#c3ccd9" stroke-width="2"/><text x="500" y="245" font-size="17" fill="#1e2430" text-anchor="middle">筛选与知情同意</text>
+  <path d="M500 270v46" stroke="#4a5363" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M500 322l120 60-120 60-120-60z" fill="#fcf4d9" stroke="#f4d77a" stroke-width="2"/><text x="500" y="388" font-size="16" fill="#7f5f00" text-anchor="middle">符合纳入标准？</text>
+  <path d="M620 382h120" stroke="#4a5363" stroke-width="2" marker-end="url(#a)"/><text x="680" y="372" font-size="13" fill="#636c7c" text-anchor="middle">否</text>
+  <rect x="746" y="352" width="180" height="60" rx="12" fill="#fee5ec"/><text x="836" y="388" font-size="16" fill="#b8325c" text-anchor="middle">排除 (n = 12)</text>
+  <path d="M500 442v46" stroke="#4a5363" stroke-width="2" marker-end="url(#a)"/><text x="516" y="470" font-size="13" fill="#636c7c">是</text>
+  <path d="M500 494v20M300 514h400M300 514v30M700 514v30" fill="none" stroke="#4a5363" stroke-width="2"/>
+  <rect x="190" y="550" width="220" height="64" rx="12" fill="#eef3da"/><text x="300" y="589" font-size="17" fill="#556a12" text-anchor="middle">实验组 (n = 94)</text>
+  <rect x="590" y="550" width="220" height="64" rx="12" fill="#f3ecfa"/><text x="700" y="589" font-size="17" fill="#6e4a9e" text-anchor="middle">对照组 (n = 94)</text>
+  <path d="M300 614v40M700 614v40M300 654h400M500 654v24" fill="none" stroke="#4a5363" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="380" y="684" width="240" height="56" rx="28" fill="#ff8f45"/><text x="500" y="719" font-size="17" fill="#13202e" text-anchor="middle">数据分析</text>
+</svg>

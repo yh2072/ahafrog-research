@@ -1,0 +1,707 @@
+ai-notebook {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+.ai-notebook {
+	flex: 1;
+	min-height: 0;
+	background: var(--af-surface);
+}
+
+.ai-notebook-sources {
+	width: 264px;
+	min-width: 200px;
+	flex-shrink: 0;
+	// Was `var(--af-border)` -- a colour, so the shorthand had no style and the
+	// divider never drew. --af-rule is the shorthand.
+	border-inline-end: var(--af-rule);
+	background: var(--af-surface-sunken);
+	overflow-y: auto;
+	// One gutter, and everything in the rail starts on it: cards, section
+	// labels, buttons and empty-state text used to sit at three different
+	// distances from an 8px edge, which read as cramped
+	padding: var(--af-space-3) 14px var(--af-space-4);
+	gap: var(--af-space-1);
+
+	.ai-notebook-pane-title,
+	.ai-notebook-side-head .ai-notebook-pane-title {
+		margin-inline-start: 0;
+	}
+
+	.ai-threads-new {
+		margin-inline-start: 0;
+	}
+
+	.ai-notebook-sources-empty,
+	.ai-notebook-figures-empty {
+		padding-inline: 0;
+	}
+}
+
+// A printed tag naming the region, not a heading in the reading order
+.ai-notebook-pane-title {
+	@extend .af-kicker;
+	align-self: flex-start;
+	margin: var(--af-space-2) 0 var(--af-space-2) var(--af-space-1);
+}
+
+.ai-notebook-side-head {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+	min-width: 0;
+	margin-top: var(--af-space-2);
+
+	.ai-notebook-pane-title {
+		margin: var(--af-space-1) 0 var(--af-space-1) var(--af-space-1);
+	}
+}
+
+.ai-notebook-source-count {
+	color: var(--af-ink-faint);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+}
+
+.ai-notebook-source-all {
+	@extend .af-btn;
+	@extend .af-btn-bare;
+	margin-inline-start: auto;
+	min-height: 20px;
+	padding: 0 8px;
+	font-size: 11px;
+}
+
+.ai-notebook-source-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	// Long projects scroll inside the list, so the conversations below it
+	// stay in reach
+	max-height: 45%;
+	overflow-y: auto;
+	flex-shrink: 0;
+}
+
+.ai-notebook-sources-empty {
+	padding: var(--af-space-2) var(--af-space-1);
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+	line-height: 1.4;
+}
+
+.ai-notebook-source-include {
+	flex-shrink: 0;
+	margin: 0;
+}
+
+.ai-notebook-source {
+	// Sources are an inventory of what's in scope, not a reading list -- one
+	// line each keeps a long collection scannable, which is also why these get
+	// the flat card and not the full hard shadow
+	@extend .af-card-flat;
+	flex-shrink: 0;
+	padding: 5px 7px;
+	cursor: default;
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+	overflow: hidden;
+
+	// Switched off for answering: still listed, visibly out of play
+	&.excluded {
+		opacity: 0.55;
+
+		.ai-notebook-source-title {
+			text-decoration: line-through;
+			text-decoration-color: var(--af-ink-faint);
+		}
+	}
+
+	&:hover {
+		background-color: var(--af-acc-yellow);
+		color: var(--af-acc-yellow-ink);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.ai-notebook-main {
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+// Project name, what is in use, and the actions that leave the notebook
+.ai-notebook-header {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-3);
+	min-width: 0;
+	padding: 10px 16px;
+	border-bottom: var(--af-rule);
+}
+
+.ai-notebook-heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.ai-notebook-name {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: var(--af-fs);
+	color: var(--af-ink);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.ai-notebook-scope-line {
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+}
+
+.ai-notebook-menu-wrap {
+	position: relative;
+	flex-shrink: 0;
+}
+
+.ai-notebook-menu-button {
+	@extend .af-btn;
+	@extend .af-btn-bare;
+}
+
+.ai-notebook-menu {
+	position: absolute;
+	inset-inline-end: 0;
+	inset-block-start: calc(100% + 4px);
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	min-width: 220px;
+	padding: 4px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-float);
+
+	&[hidden] {
+		display: none;
+	}
+
+	button {
+		appearance: none;
+		margin: 0;
+		padding: 6px 10px;
+		border: 0;
+		border-radius: var(--af-radius-sm);
+		background: transparent;
+		color: var(--af-ink);
+		font: inherit;
+		font-size: var(--af-fs-sm);
+		text-align: start;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			outline: none;
+			background: var(--af-hover);
+		}
+	}
+}
+
+.ai-notebook-capabilities {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: var(--af-space-2);
+	width: 100%;
+	max-width: 720px;
+	margin-top: var(--af-space-3);
+	text-align: start;
+}
+
+.ai-notebook-capability {
+	@extend .af-card-flat;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 12px;
+}
+
+.ai-notebook-capability-name {
+	font-weight: var(--af-weight-strong);
+	color: var(--af-ink);
+	font-size: var(--af-fs-sm);
+}
+
+.ai-notebook-capability-text {
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+	line-height: 1.4;
+}
+
+.ai-notebook-messages {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ai-notebook-status {
+	padding: 6px 16px;
+	color: var(--af-ink-soft);
+	border-top: var(--af-rule);
+	white-space: pre-wrap;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-notebook-composer-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-2);
+	min-width: 0;
+	margin-top: auto;
+	padding: 10px 16px 12px;
+	border-top: var(--af-rule);
+	background: var(--af-surface-sunken);
+}
+
+.ai-notebook-composer {
+	display: flex;
+	gap: var(--af-space-2);
+	align-items: flex-end;
+	min-width: 0;
+}
+
+.ai-notebook-input {
+	@extend .af-textarea;
+	flex: 1;
+	min-width: 0;
+}
+
+.ai-notebook-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--af-space-2);
+	min-width: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-notebook-synthesis-label {
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+	white-space: nowrap;
+}
+
+.ai-notebook-send {
+	@extend .af-btn;
+}
+
+.ai-notebook-cancel {
+	@extend .af-btn;
+	@extend .af-btn-ghost;
+}
+
+.ai-notebook-open-coding,
+.ai-notebook-open-studio {
+	@extend .af-btn;
+	@extend .af-btn-ghost;
+	margin: var(--af-space-2) var(--af-space-1);
+}
+
+.ai-notebook-synthesis-run {
+	@extend .af-btn;
+	@extend .af-btn-bare;
+}
+
+.ai-notebook-composer-buttons {
+	display: flex;
+	gap: 6px;
+}
+
+// Read vs Search. Two genuinely different strategies, not a setting: Read sends
+// the documents and is bounded by how many fit, Search sends retrieved passages
+// and is bounded by nothing
+.ai-notebook-mode {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px var(--af-space-3);
+	min-width: 0;
+}
+
+.ai-notebook-segmented {
+	display: inline-flex;
+	flex-shrink: 0;
+	padding: 2px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+}
+
+.ai-notebook-seg {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 12px;
+	border-radius: var(--af-radius-sm);
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+	font-weight: var(--af-weight-strong);
+	white-space: nowrap;
+	cursor: pointer;
+
+	// The radio stays in the tree for keyboard and screen readers; the
+	// segment is what is seen
+	input {
+		position: absolute;
+		opacity: 0;
+		width: 0;
+		height: 0;
+		margin: 0;
+	}
+
+	&:hover {
+		color: var(--af-ink);
+	}
+
+	&.on {
+		background: var(--af-accent);
+		color: var(--af-accent-ink);
+	}
+
+	&:focus-within {
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.ai-notebook-mode-hint {
+	flex: 1 1 260px;
+	min-width: 0;
+	color: var(--af-ink-soft);
+	font-size: 11px;
+	line-height: 1.35;
+}
+
+// A paper's main figure, beside its title. The slot is reserved even while
+// empty so rows keep their height as extraction fills them in one by one.
+.ai-notebook-source-thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	// The item-type icon stands in until a figure thumbnail replaces it
+	&:has(img) .icon-item-type {
+		display: none;
+	}
+
+	flex: 0 0 auto;
+	width: 28px;
+	height: 20px;
+	border-radius: var(--af-radius-sm);
+	background: var(--af-surface-sunken);
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+}
+
+.ai-notebook-source-title {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.ai-notebook-figures-title[hidden] {
+	display: none;
+}
+
+// Every paper's main figure at a glance. Fixed-height cells so a tall figure
+// can't push the rest of the grid off screen.
+.ai-notebook-figure-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+	gap: 6px;
+	padding: 4px 6px 8px;
+	overflow-y: auto;
+	max-height: 40%;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-notebook-figure {
+	height: 56px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-sm);
+	overflow: hidden;
+	background: var(--af-surface-raised);
+	cursor: default;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	// The offset, not a colour change: a figure is an image, and tinting it
+	// would misreport the picture. Shifting it off its shadow says "this one"
+	// without touching what you are looking at.
+	&:hover {
+		box-shadow: var(--af-shadow-hard-press);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+// Synthesis: an action over the whole collection, sitting with the mode
+// radios but visually separate from them since it is not a mode
+.ai-notebook-synthesis {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-notebook-synthesis-pick {
+	min-width: 0;
+	max-width: 240px;
+}
+
+// Says why the grid is empty, so "no figures yet" and "none in these papers"
+// aren't the same blank space
+.ai-notebook-figures-empty {
+	padding: 4px 8px 8px;
+	font-size: 11px;
+	color: var(--af-ink-soft);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// Translation reading view -- its own tab beside the reader
+.ai-translation-view {
+	height: 100%;
+	overflow: hidden;
+}
+
+.ai-translation-bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 12px;
+	border-bottom: 1px solid var(--af-surface-sunken);
+	font-size: 12px;
+}
+
+.ai-translation-title {
+	font-weight: 600;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.ai-translation-status {
+	color: var(--af-ink-soft);
+}
+
+.ai-translation-toggle {
+	margin-inline-start: auto;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	white-space: nowrap;
+}
+
+.ai-translation-pages {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 16px clamp(16px, 8vw, 96px) 48px;
+	// Reading measure: full-width prose on a wide screen is hard to track
+	max-width: 900px;
+	margin: 0 auto;
+	user-select: text;
+}
+
+.ai-translation-segment {
+	margin-bottom: 20px;
+
+	&.is-heading .ai-translation-segment-text {
+		font-size: 18px;
+		font-weight: 600;
+	}
+}
+
+.ai-translation-page-number {
+	font-size: 11px;
+	color: var(--af-ink-soft);
+	margin: 28px 0 8px;
+	border-top: 1px solid var(--af-surface-sunken);
+	padding-top: 8px;
+}
+
+.ai-translation-segment-text {
+	font-size: 15px;
+	line-height: 1.75;
+	white-space: pre-wrap;
+
+	&.is-error {
+		font-size: 13px;
+		color: var(--af-danger);
+	}
+}
+
+// Hidden until asked for: the translation is what you came to read, the
+// source is what you check it against. Interleaved rather than stacked a page
+// at a time -- finding the matching sentence should not be a task of its own.
+.ai-translation-segment-source {
+	display: none;
+	margin-bottom: 6px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--af-ink-soft);
+	white-space: pre-wrap;
+}
+
+.ai-translation-pages.bilingual .ai-translation-segment-source {
+	display: block;
+}
+
+// The figure's second action: take it to the canvas. Hidden until the cell is
+// hovered or focused -- the grid is for scanning figures, and a button on every
+// cell would compete with the images it sits on.
+.ai-notebook-figure {
+	position: relative;
+
+	.ai-notebook-figure-send {
+		@extend .af-btn;
+		position: absolute;
+		inset-block-start: 4px;
+		inset-inline-end: 4px;
+		opacity: 0;
+		transition: opacity var(--af-duration-normal) var(--af-ease-soft);
+		// Overrides the component's comfortable sizing: this rides on top of a
+		// 56px thumbnail, so it has to be the smallest thing the style allows
+		min-height: 20px;
+		padding: 0 8px;
+		font-size: 10px;
+		box-shadow: var(--af-shadow-hard-press);
+	}
+
+	&:hover .ai-notebook-figure-send,
+	&:focus-within .ai-notebook-figure-send,
+	.ai-notebook-figure-send:focus-visible {
+		opacity: 1;
+	}
+}
+
+// -- Review page pass (Apple sidebar conventions) -----------------------------
+//
+// Section headers are a sidebar's quiet labels -- small, semibold, secondary
+// ink -- not the accent pills the kicker draws elsewhere: four pink pills
+// stacked down one column read as four buttons.
+.ai-notebook-sources .ai-notebook-pane-title {
+	display: block;
+	align-self: stretch;
+	margin: 16px 8px 6px;
+	padding: 0;
+	background: none;
+	color: var(--af-ink-faint);
+	font-family: var(--af-font-body);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: none;
+}
+
+// The figures were squeezed into whatever height the sources list left --
+// a strip of cut-off thumbnails. Two rows of real thumbnails, scrolling past.
+.ai-notebook-figure-grid {
+	flex-shrink: 0;
+	max-height: 152px;
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+	gap: 8px;
+	padding: 0 8px 8px;
+}
+
+.ai-notebook-figure {
+	height: 68px;
+	border-radius: 8px;
+	background: #fff;
+}
+
+// Designs: rows like the conversations above them, one line each
+.ai-notebook-design-list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 0 4px 8px;
+}
+
+.ai-notebook-design {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	border-radius: 6px;
+	font-size: 12.5px;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--af-hover);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.ai-notebook-design-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ai-notebook-design-keep {
+	flex-shrink: 0;
+	max-height: none;
+	min-height: 0;
+	padding: 2px 8px;
+	font-size: 11px;
+}

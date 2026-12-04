@@ -1,0 +1,80 @@
+// Track 1 · T1-11 / T1-12 -- callout 与任务列表的装饰外观。
+//
+// 选择器一律带 .primary-editor 前缀：_ahafrog-blocks.scss 里的 blockquote / li
+// 基础样式权重是 (0,1,1)，裸 .callout (0,1,0) 会被压掉，跟导入顺序无关。
+
+.primary-editor {
+	.task-marker {
+		// inline-block 不只是为了排版：祖先的 text-decoration 会传播给行内子元素，
+		// 子元素声明 text-decoration: none 也取消不掉。inline-block 会另起一个
+		// 装饰上下文 —— 这是让删除线不划过复选框的唯一干净办法。
+		display: inline-block;
+		cursor: pointer;
+		font-size: 1.15em;
+		line-height: 1;
+		user-select: none;
+		color: var(--af-accent-hover);
+		// 字符本身就是复选框，点击热区却只有一个字宽。补一点内边距，
+		// 手不用那么准 -- AFFiNE 的 todo 前缀是 24×24 的方块。
+		padding: 2px 4px 2px 0;
+		transition: color var(--af-duration-quick) var(--af-ease-soft);
+
+		&:hover {
+			color: var(--af-accent);
+		}
+	}
+
+	.task-item {
+		list-style: none;
+
+		&.task-item-done {
+			text-decoration: line-through;
+			text-decoration-color: var(--af-ink-faint);
+			color: var(--af-ink-faint);
+			opacity: 1;
+		}
+	}
+
+	.callout {
+		// 覆盖 blockquote 的基础引用条：callout 是填色卡片，不是引用
+		border-left: 4px solid;
+		border-radius: var(--af-radius-sm);
+		padding: 10px 14px;
+		margin: 10px 0;
+		color: var(--af-ink);
+
+		// 首尾段贴边，卡片才不会显得虚胖
+		> :first-child { margin-top: 0; }
+		> :last-child { margin-bottom: 0; }
+
+		&.callout-warning {
+			border-left-color: var(--af-callout-warning-border);
+			background-color: var(--af-callout-warning-bg);
+		}
+
+		&.callout-tip {
+			border-left-color: var(--af-callout-tip-border);
+			background-color: var(--af-callout-tip-bg);
+		}
+
+		&.callout-pin {
+			border-left-color: var(--af-callout-pin-border);
+			background-color: var(--af-callout-pin-bg);
+		}
+
+		&.callout-important {
+			border-left-color: var(--af-callout-important-border);
+			background-color: var(--af-callout-important-bg);
+		}
+	}
+
+	.callout-emoji {
+		display: inline-block;
+		// AFFiNE 给 emoji 一个 24px 的固定列。这里用 min-width 而不是固定宽度：
+		// 后面跟的空格是真实文本，宽度写死会把它挤出来。
+		min-width: 20px;
+		font-size: 1.15em;
+		line-height: 1;
+		user-select: none;
+	}
+}

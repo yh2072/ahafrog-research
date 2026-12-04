@@ -1,0 +1,88 @@
+// 找论文's filter form (Zotero.PaperSearch.FilterForm in
+// features/library/ui/paperSearchDialog.js). The same form sits in the
+// dialog and in Settings > AI, so it is styled on its own and falls back to
+// system colors where the main window's --af-* tokens are not defined.
+
+.af-psf {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	font-size: 13px;
+}
+
+.af-psf-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.af-psf-heading {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--af-ink-soft, GrayText);
+}
+
+.af-psf-note {
+	font-size: 11px;
+	line-height: 1.4;
+	color: var(--af-ink-soft, GrayText);
+}
+
+.af-psf-grid {
+	display: grid;
+	grid-template-columns: minmax(110px, max-content) minmax(0, 1fr);
+	align-items: center;
+	gap: 6px 12px;
+}
+
+.af-psf-label {
+	color: var(--af-ink, CanvasText);
+}
+
+.af-psf-input {
+	min-width: 0;
+	max-width: 360px;
+	box-sizing: border-box;
+	font: inherit;
+}
+
+input[type="number"].af-psf-input {
+	max-width: 110px;
+}
+
+.af-psf-inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	min-width: 0;
+}
+
+.af-psf-range {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-psf-checks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+
+.af-psf-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+
+	input {
+		margin: 0;
+		accent-color: var(--af-accent, AccentColor);
+	}
+}

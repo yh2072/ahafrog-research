@@ -1,0 +1,52 @@
+coding-box {
+	display: flex;
+	flex-direction: column;
+}
+
+coding-box .body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 4px 0 8px;
+}
+
+.ai-coding-project,
+.ai-coding-binding,
+.ai-coding-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.ai-coding-actions {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.ai-coding-label {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.ai-coding-project-value,
+.ai-coding-binding-value {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ai-coding-pick {
+	width: 100%;
+}
+
+.ai-coding-status {
+	font-size: 0.9em;
+	opacity: 0.85;
+
+	&.is-error {
+		color: var(--accent-red, #c00);
+		opacity: 1;
+	}
+}

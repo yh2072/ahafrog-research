@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wójcik et al. 2026 — PFC Neural Geometry Figures</title>
+  <style>
+    :root {
+      --paper: #f3eee2;
+      --ink: #1f1c17;
+      --muted: #6e6a5d;
+      --rule: #d3cdbe;
+      --accent: #b85a3a;
+      --tint: #ece5d3;
+      --serif-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+      --serif-body: 'Iowan Old Style', 'Charter', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink);
+      background:
+        radial-gradient(circle, rgba(31,28,23,0.05) 1px, transparent 1.4px) 0 0 / 16px 16px,
+        var(--paper);
+      font: 14px/1.55 var(--serif-body);
+    }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 56px 48px;
+    }
+
+    .top-rule {
+      display: flex; justify-content: space-between; align-items: center;
+      font: 10.5px/1.4 var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .eyebrow-row {
+      padding: 14px 0 28px;
+      font: 10.5px/1.4 var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1.headline {
+      font-family: var(--serif-display);
+      font-weight: 800;
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.012em;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+    h1.headline .strike { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--ink); color: var(--ink); }
+    h1.headline .accent { font-style: italic; color: var(--accent); font-weight: 700; }
+
+    .deck {
+      max-width: 78ch;
+      font: italic 18px/1.45 var(--serif-body);
+      color: var(--ink);
+      margin: 0 0 22px;
+    }
+    .deck b { font-style: normal; color: var(--accent); font-weight: 600; padding: 0 4px; background: var(--tint); border-radius: 2px; }
+
+    .accent-rule { width: 80px; height: 3px; background: var(--accent); margin: 6px 0 32px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 56px;
+      padding-top: 4px;
+      border-top: 1px solid var(--rule);
+    }
+    .cell { padding: 28px 0 4px; border-bottom: 1px solid var(--rule); }
+    .cell:nth-last-child(-n+2) { border-bottom: none; }
+    .cell .num {
+      font: 10.5px/1.4 var(--mono);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cell .num span.bar { display: inline-block; width: 20px; height: 1px; background: var(--accent); opacity: 0.6; }
+    .cell h3 {
+      font: 700 22px/1.2 var(--serif-display);
+      letter-spacing: -0.005em;
+      margin: 0 0 10px;
+    }
+    .cell p { margin: 0 0 14px; font-size: 15px; line-height: 1.55; max-width: 46ch; color: var(--ink); }
+    .cell .quote {
+      background: var(--tint);
+      border-left: 2px solid var(--accent);
+      padding: 10px 12px;
+      font: 12px/1.55 var(--mono);
+      color: var(--ink);
+      max-width: 50ch;
+    }
+    .cell .quote::before { content: '"'; }
+    .cell .quote::after { content: '"'; }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+      font: 10.5px/1.4 var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .pro-tip {
+      display: flex; gap: 12px; align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      max-width: 78%;
+    }
+    .pro-tip .badge { font: 9.5px/1 var(--mono); letter-spacing: 0.2em; padding: 6px 8px; border: 1px solid var(--ink); color: var(--ink); }
+    .pro-tip .text { font: italic 13px/1.4 var(--serif-body); color: var(--ink); text-transform: none; letter-spacing: 0; }
+    .pro-tip .text b { color: var(--accent); font-style: normal; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .cell { border-bottom: 1px solid var(--rule); }
+      .cell:last-child { border-bottom: none; }
+      .page { padding: 24px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-rule" data-od-id="top-rule">
+      <span>01 · NATURE NEUROSCIENCE</span>
+      <span>07 · MAY · 2026</span>
+    </div>
+    <div class="eyebrow-row" data-od-id="eyebrow">— FIGURE PANEL</div>
+
+    <h1 class="headline" data-od-id="headline">
+      Learning shapes <span class="strike">random</span><br />
+      neural <span class="accent">geometry</span><br />
+      in macaque PFC.
+    </h1>
+
+    <p class="deck" data-od-id="deck">
+      Four figure panels from Wójcik et al. (2026) — how prefrontal representations evolve from high-dimensional exploration to low-dimensional, rule-selective geometry during XOR-rule learning.
+    </p>
+    <div class="accent-rule"></div>
+
+    <div class="grid" data-od-id="grid">
+      <section class="cell" data-od-id="cell-1">
+        <div class="num"><span class="bar"></span>01 · FIG 1</div>
+        <h3>Dimensionality across learning stages</h3>
+        <p>PFC population activity shifts from high-dimensional, nonlinearly mixed representations early in training to low-dimensional, rule-selective geometry after the XOR rule is learned.</p>
+        <div class="quote">High-dim exploration → low-dim exploitation: neural geometry tracks distinct stages of rule acquisition.</div>
+      </section>
+      <section class="cell" data-od-id="cell-2">
+        <div class="num"><span class="bar"></span>02 · FIG 2</div>
+        <h3>Rule-selective manifolds emerge</h3>
+        <p>After learning, PFC cells display structured selectivity patterns aligned with task-relevant features — color, shape, and XOR contingency — in a compact subspace.</p>
+        <div class="quote">Representations progress from randomly mixed to rule-selective as the animal discriminates which contingencies are relevant.</div>
+      </section>
+      <section class="cell" data-od-id="cell-3">
+        <div class="num"><span class="bar"></span>03 · FIG 3</div>
+        <h3>Generalization to new stimuli</h3>
+        <p>Upon generalizing the learned rule to novel stimuli, representations further evolve into an abstract, stimulus-invariant geometry that supports transfer.</p>
+        <div class="quote">Low-dimensional representations enable generalization — aligning new with old contexts requires fewer dimensions.</div>
+      </section>
+      <section class="cell" data-od-id="cell-4">
+        <div class="num"><span class="bar"></span>04 · FIG 4</div>
+        <h3>Population trajectory analysis</h3>
+        <p>Neural state-space trajectories reveal progressive compression along task-relevant axes while task-irrelevant variance is minimized across training sessions.</p>
+        <div class="quote">Learning shapes neural dimensionality — PFC adapts its representational format to the demands of each learning stage.</div>
+      </section>
+      <section class="cell" data-od-id="cell-5">
+        <div class="num"><span class="bar"></span>05 · METHODS</div>
+        <h3>Recording &amp; analysis pipeline</h3>
+        <p>Multi-electrode recordings from macaque PFC during XOR-rule learning from scratch. Dimensionality estimated via PCA, dPCA, and cross-validated decoding.</p>
+        <div class="quote">Michał J. Wójcik et al. · University of Oxford · Nature Neuroscience 2026</div>
+      </section>
+      <section class="cell" data-od-id="cell-6">
+        <div class="num"><span class="bar"></span>06 · KEY FINDING</div>
+        <h3>Reconciling conflicting accounts</h3>
+        <p>PFC can transition between high- and low-dimensional representations depending on learning stage — resolving prior discrepancies about PFC coding format.</p>
+        <div class="quote">Neural representations adapt across exploration, consolidation, and generalization — not a fixed geometry.</div>
+      </section>
+    </div>
+
+    <div class="footer" data-od-id="footer">
+      <div class="pro-tip">
+        <span class="badge">PRO TIP</span>
+        <span class="text">Read the full paper: <b>"Learning shapes neural geometry in the primate prefrontal cortex"</b> — Wójcik et al., Nature Neuroscience 2026.</span>
+      </div>
+      <div></div>
+      <div>CITE · SHARE · REPLICATE</div>
+    </div>
+  </div>
+</body>
+</html>

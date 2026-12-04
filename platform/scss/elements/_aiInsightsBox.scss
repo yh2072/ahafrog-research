@@ -1,0 +1,136 @@
+ai-insights-box {
+	display: flex;
+	flex-direction: column;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+ai-insights-box .body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ai-insights-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.ai-insights-row {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 4px 6px;
+	border-radius: var(--af-radius-sm);
+	cursor: pointer;
+
+	&:hover {
+		background-color: var(--af-hover);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.ai-insights-row-type {
+	flex-shrink: 0;
+	font-weight: 600;
+	color: var(--af-ink-soft);
+}
+
+// The preview is one line of the insight's body, clipped rather than wrapped:
+// these rows are an index, and letting one grow to three lines would bury the
+// others
+.ai-insights-row-preview {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--af-ink-faint);
+}
+
+.ai-insights-follow-up {
+	flex-shrink: 0;
+	appearance: none;
+	border: 0;
+	margin: 0;
+	padding: 1px 6px;
+	border-radius: var(--af-radius-sm);
+	font: inherit;
+	font-size: 0.9em;
+	line-height: 1.3;
+	color: var(--af-ink-soft);
+	background: transparent;
+	cursor: default;
+
+	&:hover {
+		color: var(--af-ink);
+		background: var(--af-hover);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.ai-insights-run {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 6px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-sm);
+	background-color: var(--fill-senary);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-insights-run-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	color: var(--af-ink-soft);
+}
+
+// Capped and scrolled: a streaming answer would otherwise push the sections
+// below it down the pane on every token, and the whole item pane would jitter
+// for the length of the generation
+.ai-insights-run-output {
+	max-height: 180px;
+	overflow-y: auto;
+	white-space: pre-wrap;
+	// Generated text has to be quotable; XUL needs the opt-in spelled out
+	user-select: text;
+	-moz-user-select: text;
+	font-size: 0.95em;
+	line-height: 1.45;
+	color: var(--af-ink);
+
+	.ai-message.pending {
+		max-width: 100%;
+		padding: 0;
+		background: transparent;
+	}
+}
+
+.ai-insights-message {
+	padding: 6px;
+	border-radius: var(--af-radius-sm);
+	background-color: var(--af-callout-important-bg);
+	color: var(--af-ink);
+	white-space: pre-wrap;
+
+	&[hidden] {
+		display: none;
+	}
+}

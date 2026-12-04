@@ -1,0 +1,9 @@
+{
+  "name": "aha",
+  "frames": 138,
+  "fps": 30,
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "seconds": 4.6,
+  "lottie": "reference/lottie/aha.json"
+}

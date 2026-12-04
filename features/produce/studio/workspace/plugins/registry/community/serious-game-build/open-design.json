@@ -1,0 +1,63 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "serious-game-build",
+  "title": "Open Serious Game",
+  "version": "0.2.0",
+  "description": "Turn research knowledge into a REAL playable arcade game (not a quiz, not a slider widget) where the concept IS the core mechanic — built from OpenGame's Phaser engine templates; zero-key, the local agent is the builder.",
+  "license": "MIT",
+  "tags": [
+    "create",
+    "new-generation",
+    "education",
+    "game"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "skill",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "scenario": "education",
+    "useCase": {
+      "query": "Build a REAL playable arcade-style web game (Phaser, multi-file — NOT a quiz, slider widget, or explainer) whose core mechanic teaches {{topic}} to {{level}} learners."
+    },
+    "context": {
+      "skills": [
+        {
+          "ref": "serious-game-build"
+        }
+      ],
+      "atoms": [
+        "discovery-question-form",
+        "todo-write",
+        "file-write"
+      ]
+    },
+    "inputs": [
+      {
+        "name": "topic",
+        "type": "string",
+        "required": true,
+        "label": "Topic / knowledge to teach"
+      },
+      {
+        "name": "level",
+        "type": "string",
+        "required": false,
+        "label": "Learner level"
+      }
+    ],
+    "capabilities": [
+      "prompt:inject",
+      "fs:read",
+      "fs:write",
+      "bash"
+    ]
+  }
+}

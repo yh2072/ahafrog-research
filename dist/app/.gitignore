@@ -1,0 +1,17 @@
+*~
+cache
+config-custom.sh
+dist
+dist-win
+lastrev
+# Node runtime vendored for Studio by scripts/fetch_node
+node
+staging
+staging-win
+tmp
+xulrunner
+win/resource_hacker
+win/firefox-*.win32.zip
+win/firefox-*.win64.zip
+win/firefox-*.win64-aarch64.zip
+win/nsis-plugins

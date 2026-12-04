@@ -1,0 +1,6 @@
+:root{
+--space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;
+--radius-sm:10px; --radius-md:16px; --radius-lg:22px; --radius-xl:30px; --radius-pill:999px;
+--radius-blob:58% 42% 55% 45% / 52% 55% 45% 48%; /* organic sticker shape from the palette boards */
+--control-h-sm:32px; --control-h-md:40px; --control-h-lg:48px;
+}

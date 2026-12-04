@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spec — Closed-loop EEG/TMS for Attention Shifting</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --paper: #ffffff;
+    --ink: #0e1322;
+    --muted: #5a647a;
+    --line: #e2e6ee;
+    --line-strong: #c8cfdb;
+    --accent: #4a36e3;
+    --accent-soft: #ece8ff;
+    --warn: #b8741a;
+    --positive: #1f8a5a;
+    --display: 'Charter', Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14.5px; line-height: 1.6; }
+  .page { max-width: 1080px; margin: 28px auto; padding: 0 32px 64px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .top-left { display: flex; align-items: center; gap: 14px; }
+  .crumb { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pill.draft { background: var(--accent-soft); color: var(--accent); }
+  .pill.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .top-actions { display: flex; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .top-actions span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; }
+
+  h1 { font-family: var(--display); font-size: 42px; line-height: 1.06; letter-spacing: -0.015em; margin: 8px 0 8px; max-width: 22ch; font-weight: 700; }
+  .summary { font-size: 17px; color: var(--muted); max-width: 64ch; margin: 0 0 28px; }
+  .meta-row { display: flex; gap: 32px; margin: 14px 0 36px; padding: 16px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+  .meta-row span strong { display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+
+  section { margin-top: 40px; }
+  h2 { font-family: var(--display); font-size: 24px; margin: 0 0 4px; letter-spacing: -0.005em; }
+  h2 small { display: block; font-family: var(--body); font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 4px; line-height: 1.5; letter-spacing: 0; }
+
+  /* Problem */
+  .problem { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-top: 14px; }
+  .panel { padding: 22px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  .quote { padding: 22px 24px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px; }
+  .quote .body { font-family: var(--display); font-size: 17px; line-height: 1.5; }
+  .quote .author { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Goals */
+  .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .goal-list { padding: 22px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  .goal-list h3 { font-family: var(--display); font-size: 16px; margin: 0 0 10px; }
+  .goal-list h3 .tick { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; align-items: center; justify-content: center; margin-right: 8px; font-size: 11px; }
+  .goal-list h3 .tick.yes { background: var(--positive); color: white; }
+  .goal-list h3 .tick.no { background: var(--line-strong); color: var(--muted); }
+  .goal-list ul { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+
+  /* Metrics table */
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px 18px; text-align: left; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f8fafd; }
+  tr:last-child td { border-bottom: none; }
+  td.target { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+
+  /* Stories */
+  .stories { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .story { padding: 18px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  .story-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 600; font-size: 13px; }
+  .story-text { font-size: 14.5px; }
+  .story-text strong { color: var(--accent); }
+
+  /* Milestones */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .step { padding: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; position: relative; }
+  .step .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; background: var(--accent-soft); color: var(--accent); }
+  .step h4 { font-family: var(--display); font-size: 15px; margin: 0 0 6px; }
+  .step .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .step ul { padding-left: 16px; margin: 0; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+
+  /* Open questions */
+  .questions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .question { padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+  .question p { margin: 0; font-size: 14px; }
+  .assignee { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .avatar { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #8473ff); color: white; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+  footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  @media (max-width: 880px) {
+    .problem, .goals { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="top-left">
+      <span class="crumb">Warsi Lab / Protocols / Closed-loop</span>
+      <span class="pill draft"><span class="pill dot"></span>Draft v0.3</span>
+    </div>
+    <div class="top-actions">
+      <span>Owner · N. M. Warsi</span>
+      <span>Updated · 22 Feb 2026</span>
+      <span>Reviewers · 3</span>
+    </div>
+  </header>
+
+  <h1>Closed-loop EEG/TMS protocol for attention shifting.</h1>
+  <p class="summary">Deploy real-time scalp EEG monitoring with TMS delivery when elevated theta/beta power predicts delayed attention shifts — based on Warsi et al. (Nat. Neurosci. 2026). Target: prevent lapses in attentional flexibility during set-shifting tasks in children and adults.</p>
+
+  <div class="meta-row">
+    <span><strong>Lab</strong>Attention &amp; Neuromodulation</span>
+    <span><strong>PI</strong>N. M. Warsi</span>
+    <span><strong>Methods lead</strong>Clinical Neurophysiology</span>
+    <span><strong>Target start</strong>Q2 2026 (Apr 15)</span>
+    <span><strong>Effort</strong>~8 person-months</span>
+  </div>
+
+  <section>
+    <h2>Problem<small>What hurts today, and for whom.</small></h2>
+    <div class="problem">
+      <div class="panel">
+        <p>Moment-to-moment lapses in attention shifting impair behavior and learning, especially in children with epilepsy, ADHD, and other neurodevelopmental conditions. Existing neuromodulation attempts have been limited by incomplete understanding of the neural basis of attentional flexibility fluctuations.</p>
+        <p>Warsi et al. identified a reproducible neural signature — elevated theta (4–8 Hz) and reduced beta (12–30 Hz) in fronto-cingulate networks — that precedes delayed set-shifting. This protocol operationalizes closed-loop TMS delivery when that signature is detected.</p>
+      </div>
+      <div class="quote">
+        <div class="body">"The signal can be detected using invasive and non-invasive recording modalities and could be used to guide neuromodulation that prevents lapses in attention shifting in real time."</div>
+        <div class="author">— Warsi et al. · Nat. Neurosci. 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Goals &amp; non-goals<small>What this spec ships, and what we're explicitly leaving for later.</small></h2>
+    <div class="goals">
+      <div class="goal-list">
+        <h3><span class="tick yes">✓</span>Goals</h3>
+        <ul>
+          <li>Real-time scalp EEG acquisition (64-channel) during attentional set-shifting task.</li>
+          <li>Participant-specific CNN classifier trained on pre-stimulus EEG to predict delayed reaction times.</li>
+          <li>Closed-loop TMS delivery when theta/beta power ratio exceeds classifier threshold.</li>
+          <li>Concurrent eye-tracking and pupillometry for behavioral validation.</li>
+          <li>Sham-controlled TMS condition for causal inference.</li>
+        </ul>
+      </div>
+      <div class="goal-list">
+        <h3><span class="tick no">×</span>Non-goals</h3>
+        <ul>
+          <li>Long-term therapeutic benefit claims (requires separate trial).</li>
+          <li>Intracranial sEEG in healthy adults (separate epilepsy monitoring protocol).</li>
+          <li>Naturalistic / classroom settings (future extension).</li>
+          <li>Commercial neuromodulation device licensing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Success metrics<small>We'll judge this launch on the three numbers below at the 30 / 60 / 90 day marks.</small></h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Baseline</th><th>Target (90d)</th><th>How we measure</th></tr></thead>
+      <tbody>
+        <tr><td>Classifier AUC for delayed RT prediction</td><td>0.72 (pilot)</td><td class="target">≥ 0.80</td><td>Leave-one-session-out cross-validation</td></tr>
+        <tr><td>Attention shift RT improvement (TMS vs sham)</td><td>n/a</td><td class="target">≥ 15% reduction</td><td>Within-subject repeated measures</td></tr>
+        <tr><td>False-positive TMS trigger rate</td><td>n/a</td><td class="target">&lt; 5%</td><td>Classifier output log + manual review</td></tr>
+        <tr><td>Adverse event rate (TMS)</td><td>0 in pilot</td><td class="target">≤ 1 per 100 sessions</td><td>Clinical monitoring + IRB report</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>User stories<small>Three personas, three motions.</small></h2>
+    <div class="stories">
+      <div class="story">
+        <div class="story-num">1</div>
+        <div class="story-text">As a <strong>study participant</strong>, I want the TMS pulse delivered only when my EEG signature indicates an impending attention lapse, so that neuromodulation is targeted and not continuous.</div>
+      </div>
+      <div class="story">
+        <div class="story-num">2</div>
+        <div class="story-text">As a <strong>research assistant</strong>, I want real-time classifier output displayed during the session, so that I can monitor trigger accuracy and abort if needed.</div>
+      </div>
+      <div class="story">
+        <div class="story-num">3</div>
+        <div class="story-text">As a <strong>clinical monitor</strong>, I want sham and active TMS blocks randomized and logged, so that blinding integrity can be verified during data analysis.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rollout milestones<small>Four phases. Each phase ships behind a flag.</small></h2>
+    <div class="timeline">
+      <div class="step">
+        <span class="badge">M1 · Mar 15</span>
+        <h4>Classifier training</h4>
+        <div class="meta">3 person-months</div>
+        <ul><li>EEG feature extraction</li><li>CNN architecture</li><li>Cross-validation</li></ul>
+      </div>
+      <div class="step">
+        <span class="badge">M2 · Apr 1</span>
+        <h4>Real-time pipeline</h4>
+        <div class="meta">2 person-months</div>
+        <ul><li>LSL streaming</li><li>Trigger logic</li><li>Latency benchmarks</li></ul>
+      </div>
+      <div class="step">
+        <span class="badge">M3 · Apr 15</span>
+        <h4>TMS integration + sham</h4>
+        <div class="meta">2 person-months</div>
+        <ul><li>Coil positioning SOP</li><li>Sham coil protocol</li><li>Safety monitoring</li></ul>
+      </div>
+      <div class="step">
+        <span class="badge">M4 · May 1</span>
+        <h4>Pilot + IRB amendment</h4>
+        <div class="meta">1 person-month</div>
+        <ul><li>10-participant pilot</li><li>Adverse event log</li><li>Protocol revision</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open questions<small>Assigned. We need answers by Friday Oct 31 to keep the date.</small></h2>
+    <div class="questions">
+      <div class="question">
+        <p>What theta/beta threshold minimizes false-positive TMS triggers while preserving ≥ 80% sensitivity for delayed RT?</p>
+        <span class="assignee"><span class="avatar">NW</span>N. M. Warsi · Mar 1</span>
+      </div>
+      <div class="question">
+        <p>TMS coil placement: F3/F4 based on 10–20, or individualized based on classifier saliency maps?</p>
+        <span class="assignee"><span class="avatar">CN</span>Clinical Neuro · Mar 3</span>
+      </div>
+      <div class="question">
+        <p>Include MEG validation arm in the same protocol, or defer to a follow-up study?</p>
+        <span class="assignee"><span class="avatar">PI</span>Study PI · Mar 5</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Strange Lab · attention-set-shifting EEG/TMS · spec v0.4</span>
+    <span>v0.4 · 22 October 2025</span>
+  </footer>
+</div>
+</body>
+</html>

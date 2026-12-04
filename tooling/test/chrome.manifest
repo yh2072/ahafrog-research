@@ -1,0 +1,3 @@
+content	zotero-unit			tooling/test/content/
+resource zotero-unit		tooling/test/resource/
+resource zotero-unit-tests  tooling/test/tests/

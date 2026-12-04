@@ -1,0 +1,50 @@
+/* Target stylesheet for Track 1 decorations — Ahafrog DS palette.
+ * Port into note-editor/src/stylesheets/components/core/_block-decorations.scss
+ * (replace hardcoded hex with these vars after palette is loaded via _ahafrog.scss).
+ */
+
+.task-marker {
+	cursor: pointer;
+	font-size: 1.15em;
+	line-height: 1;
+	user-select: none;
+	color: var(--af-accent);
+}
+
+.task-item {
+	list-style: none;
+
+	&.task-item-done {
+		text-decoration: line-through;
+		color: var(--af-ink-faint);
+		opacity: 1;
+	}
+}
+
+.callout {
+	border-left-width: 4px;
+	border-left-style: solid;
+	border-radius: var(--af-radius-sm, 10px);
+	padding: 6px 10px;
+	margin: 8px 0;
+
+	&.callout-warning {
+		border-left-color: var(--af-callout-warning-border);
+		background-color: var(--af-callout-warning-bg);
+	}
+
+	&.callout-tip {
+		border-left-color: var(--af-callout-tip-border);
+		background-color: var(--af-callout-tip-bg);
+	}
+
+	&.callout-pin {
+		border-left-color: var(--af-callout-pin-border);
+		background-color: var(--af-callout-pin-bg);
+	}
+
+	&.callout-important {
+		border-left-color: var(--af-callout-important-border);
+		background-color: var(--af-callout-important-bg);
+	}
+}

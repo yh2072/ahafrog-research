@@ -1,0 +1,18 @@
+{
+  "id": "science-compare-methods",
+  "surface": "image",
+  "title": "Science Infographic - Methods Comparison",
+  "summary": "Side-by-side methods comparison cards on cream paper with olive ink, pastel status chips, ahafrog soft UI feel for teaching tradeoffs.",
+  "category": "Science Infographic",
+  "tags": ["science", "education", "figure", "methods", "comparison", "ahafrog"],
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "prompt": "A SINGLE methods-comparison infographic on cream paper (#FFFDF8) with olive ink (#414B36). Two or three rounded white cards with soft olive-tinted shadows comparing {argument name=\"methods\" default=\"spaced practice vs massed practice\"}. Each card: title, 3 bullet tradeoffs, and a small pastel chip (leaf green for strength, peach for cost/limitation, aqua for open question). Clear readable text, no tiny illegible paragraphs. Header in rounded geometric display. Subtle watercolor corner only. Aspect 4:3.\n\n# Negative prompt\nno dense spreadsheet, no neon UI chrome, no purple gradients, no fake citations, no watermark",
+  "previewImageUrl": "",
+  "source": {
+    "repo": "nexu-io/open-design",
+    "license": "Apache-2.0",
+    "author": "open-design contributors",
+    "url": "https://github.com/nexu-io/open-design"
+  }
+}

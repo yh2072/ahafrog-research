@@ -1,0 +1,18 @@
+{
+  "id": "science-timeline-discovery",
+  "surface": "image",
+  "title": "Science Infographic - Discovery Timeline",
+  "summary": "Horizontal discovery timeline on cream paper, olive ink milestones, leaf and aqua markers, ahafrog soft teaching aesthetic.",
+  "category": "Science Infographic",
+  "tags": ["science", "education", "figure", "timeline", "discovery", "ahafrog"],
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A SINGLE horizontal scientific discovery timeline poster on cream paper (#FFFDF8). Olive ink (#414B36) for dates and short milestone titles. Leaf-green (#AFCF69) and aqua (#36C9D1) circular markers along a soft sand-colored baseline. Topic: {argument name=\"topic\" default=\"From question to shared finding\"}. Four to six milestones with one-line captions. Rounded friendly type, generous margins, optional light gingham band only at the very top header. No photographs. Aspect 16:9.\n\n# Negative prompt\nno crowded overlapping labels, no neon, no dark cyber timeline, no fake logos, no watermark",
+  "previewImageUrl": "",
+  "source": {
+    "repo": "nexu-io/open-design",
+    "license": "Apache-2.0",
+    "author": "open-design contributors",
+    "url": "https://github.com/nexu-io/open-design"
+  }
+}

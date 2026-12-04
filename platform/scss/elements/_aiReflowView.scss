@@ -1,0 +1,354 @@
+// The reflow tab (features/understand/ui/aiTranslationView.js): one column of
+// the paper in reading order, its outline on the left. Colours, faces and
+// light/dark all come from the app's --af-* tokens, so the view follows the
+// appearance settings without listening for them.
+
+.ai-reflow-view {
+	height: 100%;
+	overflow: hidden;
+	background: var(--af-surface);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+}
+
+.ai-reflow-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border-bottom: 1px solid var(--af-rule);
+	font-size: var(--af-fs-sm);
+
+	// Quiet bordered buttons, spaced, like the reader's own controls -- not
+	// the app's pill buttons, which crowded and overlapped at this size
+	button {
+		appearance: none;
+		margin: 0;
+		padding: 3px 9px;
+		border: 1px solid var(--af-rule);
+		border-radius: var(--af-radius-sm);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		white-space: nowrap;
+
+		&:hover:not(:disabled) {
+			background: var(--af-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--af-focus-ring);
+		}
+
+		&:disabled {
+			opacity: .5;
+		}
+	}
+}
+
+.ai-reflow-title {
+	font-weight: var(--af-weight-strong);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
+
+.ai-reflow-status {
+	color: var(--af-ink-soft);
+	white-space: nowrap;
+}
+
+.ai-reflow-modes {
+	margin-inline-start: auto;
+	display: flex;
+
+	gap: 0;
+
+	.ai-reflow-mode {
+		border-radius: 0;
+		margin-inline-start: -1px;
+
+		&:first-child {
+			border-start-start-radius: var(--af-radius-sm);
+			border-end-start-radius: var(--af-radius-sm);
+			margin-inline-start: 0;
+		}
+
+		&:last-child {
+			border-start-end-radius: var(--af-radius-sm);
+			border-end-end-radius: var(--af-radius-sm);
+		}
+
+		&[aria-checked="true"] {
+			background: var(--af-surface-sunken);
+			font-weight: var(--af-weight-strong);
+		}
+	}
+}
+
+.ai-reflow-body {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+}
+
+.ai-reflow-outline {
+	flex: 0 0 240px;
+	overflow-y: auto;
+	padding: 16px 8px 32px 12px;
+	border-inline-end: 1px solid var(--af-rule-thin);
+	font-size: var(--af-fs-sm);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-reflow-outline-title {
+	margin: 0 8px 8px;
+	color: var(--af-ink-soft);
+	font-weight: var(--af-weight-strong);
+}
+
+.ai-reflow-outline-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ai-reflow-outline-entry {
+	padding-inline-start: calc((var(--level, 1) - 1) * 12px);
+
+	button {
+		all: unset;
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+		padding: 4px 8px;
+		border-radius: var(--af-radius-sm);
+		line-height: 1.4;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--af-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--af-focus-ring);
+		}
+
+		&:disabled {
+			color: var(--af-ink-faint);
+			cursor: default;
+		}
+	}
+
+	&.is-current button {
+		background: var(--af-surface-sunken);
+		color: var(--af-accent-ink);
+		font-weight: var(--af-weight-strong);
+	}
+}
+
+.ai-reflow-scroll {
+	flex: 1;
+	min-width: 0;
+	overflow-y: auto;
+}
+
+.ai-reflow-article {
+	// Reading measure: full-width prose on a wide screen is hard to track
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 24px clamp(16px, 6vw, 72px) 64px;
+	font-size: 15px;
+	line-height: 1.75;
+	user-select: text;
+}
+
+.ai-reflow-block {
+	position: relative;
+	margin-bottom: 14px;
+
+	p, ul, ol, pre, table {
+		margin: 0;
+	}
+
+	h2, h3, h4, h5, h6 {
+		margin: 28px 0 8px;
+		font-family: var(--af-font-display);
+		line-height: 1.35;
+	}
+
+	pre {
+		white-space: pre-wrap;
+		font-size: 13px;
+	}
+
+	&.is-math pre {
+		text-align: center;
+		font-family: "STIX Two Math", "Cambria Math", serif;
+		font-size: 15px;
+	}
+
+	&.is-code pre {
+		padding: 8px 12px;
+		border-radius: var(--af-radius-sm);
+		background: var(--af-surface-sunken);
+		font-family: var(--af-font-mono);
+	}
+
+	&.is-table > div {
+		overflow-x: auto;
+	}
+
+	table {
+		border-collapse: collapse;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	th, td {
+		padding: 3px 8px;
+		border-bottom: 1px solid var(--af-rule-thin);
+		text-align: start;
+		vertical-align: top;
+	}
+
+	&.is-caption,
+	&.is-footnote,
+	&.is-reference {
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--af-ink-soft);
+	}
+
+	&.is-figure > div {
+		font-size: 12px;
+		color: var(--af-ink-soft);
+	}
+}
+
+// Back to the PDF: in the margin, quiet until the paragraph is pointed at
+.ai-reflow-page,
+.ai-reflow-translate-one {
+	all: unset;
+	position: absolute;
+	inset-inline-end: calc(100% + 8px);
+	top: 4px;
+	padding: 0 4px;
+	border-radius: var(--af-radius-sm);
+	font-size: 11px;
+	line-height: 18px;
+	color: var(--af-ink-faint);
+	cursor: pointer;
+	white-space: nowrap;
+
+	&:hover {
+		background: var(--af-hover);
+		color: var(--af-ink);
+	}
+
+	&:focus-visible {
+		outline: var(--af-focus-ring);
+	}
+}
+
+.ai-reflow-translate-one {
+	inset-inline-end: auto;
+	inset-inline-start: calc(100% + 8px);
+	opacity: 0;
+}
+
+.ai-reflow-block:hover .ai-reflow-translate-one,
+.ai-reflow-translate-one:focus-visible {
+	opacity: 1;
+}
+
+.ai-reflow-block.has-translation .ai-reflow-translate-one {
+	display: none;
+}
+
+.ai-reflow-block.is-translating {
+	opacity: .6;
+}
+
+// Modes. The translation element exists for every translatable block; what
+// shows is decided here, so switching never rebuilds the page.
+.ai-reflow-translation {
+	display: none;
+	white-space: pre-wrap;
+
+	&.is-error {
+		font-size: 13px;
+		color: var(--af-danger);
+	}
+}
+
+.ai-reflow-article[data-mode="translation"] {
+	.ai-reflow-block.has-translation .ai-reflow-source {
+		display: none;
+	}
+
+	.ai-reflow-translation {
+		display: block;
+	}
+}
+
+.ai-reflow-article[data-mode="bilingual"] {
+	.ai-reflow-translation {
+		display: block;
+		margin-top: 4px;
+	}
+
+	.ai-reflow-block.has-translation .ai-reflow-source {
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--af-ink-soft);
+	}
+}
+
+.ai-reflow-figure {
+	margin: 20px 0;
+	text-align: center;
+
+	img {
+		max-width: 100%;
+		max-height: 420px;
+		border-radius: var(--af-radius-sm);
+		cursor: zoom-in;
+		background: #fff;
+	}
+
+	figcaption {
+		margin-top: 6px;
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--af-ink-soft);
+		text-align: start;
+	}
+}
+
+.ai-reflow-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 32px;
+	background: rgba(0, 0, 0, .72);
+	cursor: zoom-out;
+
+	&[hidden] {
+		display: none;
+	}
+
+	img {
+		max-width: 100%;
+		max-height: 100%;
+		background: #fff;
+		box-shadow: var(--af-shadow-float);
+	}
+}

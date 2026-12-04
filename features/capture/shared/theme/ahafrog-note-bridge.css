@@ -1,0 +1,93 @@
+/* Map the ahafrog-note engine's internal --affine-* CSS vars → Ahafrog --af-*
+ * (Track 1 UX port + Track 2 host). Load after colors.css + af-tokens.css.
+ * The --affine-* names are the engine's runtime contract (read by the vendored
+ * source); this bridge re-skins them with the Ahafrog palette.
+ */
+:root {
+	/* surfaces */
+	--affine-background-primary-color: var(--af-surface);
+	--affine-background-secondary-color: var(--af-surface-sunken);
+	--affine-background-overlay-panel-color: var(--af-surface-raised);
+	--affine-background-tertiary-color: var(--af-surface-accent);
+	--affine-background-code-block: var(--af-code-bg);
+	--affine-quote-color: var(--af-quote);
+	--affine-hover-color: var(--af-hover);
+	--affine-hover-color-filled: var(--af-selection);
+
+	/* text / icons */
+	--affine-text-primary-color: var(--af-ink);
+	--affine-text-secondary-color: var(--af-ink-soft);
+	--affine-text-secondary: var(--af-ink-soft);
+	--affine-text-disable-color: var(--af-ink-faint);
+	--affine-placeholder-color: var(--af-ink-faint);
+	--affine-icon-color: var(--af-ink-soft);
+	--affine-icon-secondary: var(--af-ink-faint);
+
+	/* brand / links */
+	--affine-primary-color: var(--af-accent);
+	--affine-brand-color: var(--af-accent);
+	--affine-link-color: var(--af-link);
+	--affine-blue-700: var(--af-focus);
+	--affine-blue-50: var(--af-sky-soft);
+
+	/* borders / dividers */
+	--affine-border-color: var(--af-border);
+	--affine-divider-color: var(--af-divider);
+
+	/* blacks used as translucent overlays in BS */
+	--affine-black: var(--af-ink);
+	--affine-black-10: color-mix(in srgb, var(--af-ink) 10%, transparent);
+	--affine-black-30: color-mix(in srgb, var(--af-ink) 30%, transparent);
+	--affine-white-10: color-mix(in srgb, var(--af-surface-raised) 10%, transparent);
+
+	/* type */
+	--affine-font-family: var(--af-font-body);
+	--affine-font-code-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--affine-font-base: 15px;
+	--affine-font-sm: 13px;
+	--affine-font-xs: 12px;
+	--affine-font-h-1: 28px;
+	--affine-font-h-2: 24px;
+	--affine-font-h-3: 20px;
+	--affine-font-h-4: 18px;
+	--affine-font-h-5: 16px;
+	--affine-font-h-6: 15px;
+	--affine-line-height: 1.55;
+	--affine-paragraph-space: 8px;
+
+	/* elevation */
+	--affine-menu-shadow: var(--af-shadow-float);
+	--affine-active-shadow: var(--af-focus-ring);
+	--affine-z-index-popover: 1000;
+
+	/* newer v2 token namespace + base blue -- undefined upstream in our bundle,
+	   so map them onto the Ahafrog palette to avoid unstyled surfaces/borders */
+	--affine-blue: var(--af-accent);
+	--affine-v2-text-primary: var(--af-ink);
+	--affine-v2-text-secondary: var(--af-ink-soft);
+	--affine-v2-icon-primary: var(--af-ink);
+	--affine-v2-layer-background-primary: var(--af-surface);
+	--affine-v2-layer-background-secondary: var(--af-surface);
+	--affine-v2-layer-background-hover: var(--af-hover);
+	--affine-v2-edgeless-note-background-white: var(--af-surface);
+
+	/* Edgeless canvas: the dot grid and the note shadows. The engine reads
+	   these by name and they were never defined, so the grid was invisible
+	   and every note was a borderless white box on near-white paper. Each
+	   shadow carries a hairline ring so a white note has an edge. */
+	--affine-edgeless-grid-color: var(--af-line-strong);
+	--affine-note-shadow-box: 0 0 0 1px var(--af-line), 0 1px 2px rgba(22, 34, 56, 0.06), 0 6px 18px rgba(22, 34, 56, 0.07);
+	--affine-note-shadow-sticker: 0 0 0 1px var(--af-line), 0 2px 0 rgba(22, 34, 56, 0.06), 4px 6px 0 rgba(22, 34, 56, 0.06);
+	--affine-note-shadow-paper: 0 0 0 1px var(--af-line), 0 1px 3px rgba(22, 34, 56, 0.1);
+	--affine-note-shadow-float: 0 0 0 1px var(--af-line), 0 12px 32px rgba(22, 34, 56, 0.14);
+	--affine-note-shadow-film: 0 0 0 1px var(--af-line-strong), 6px 6px 0 var(--af-line);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--affine-note-shadow-box: 0 0 0 1px var(--af-line), 0 6px 18px rgba(0, 0, 0, 0.35);
+		--affine-note-shadow-sticker: 0 0 0 1px var(--af-line), 4px 6px 0 rgba(0, 0, 0, 0.3);
+		--affine-note-shadow-paper: 0 0 0 1px var(--af-line), 0 1px 3px rgba(0, 0, 0, 0.4);
+		--affine-note-shadow-float: 0 0 0 1px var(--af-line), 0 12px 32px rgba(0, 0, 0, 0.5);
+	}
+}

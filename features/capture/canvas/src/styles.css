@@ -1,0 +1,411 @@
+/* Canvas host chrome -- DOM: #app / .canvas-* / page|edgeless surfaces */
+
+#app {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	height: 100%;
+}
+
+.canvas-chrome {
+	flex-shrink: 0;
+	border-bottom: 1px solid var(--af-border, #f0e3d4);
+	background: var(--af-surface-raised, #fff);
+}
+
+.canvas-toolbar {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-4, 16px);
+	height: 44px;
+	padding: 0 var(--af-space-4, 16px);
+}
+
+.canvas-brand {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2, 8px);
+	font-family: var(--af-font-display, inherit);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+.canvas-title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--af-ink-soft, #4a5363);
+	font-weight: 600;
+	/* sits with the brand, not a toolbar gap away */
+	margin-inline-start: calc(-1 * var(--af-space-2, 8px));
+}
+
+.canvas-title:not(:empty)::before {
+	content: '·';
+	margin-inline-end: var(--af-space-2, 8px);
+	color: var(--af-ink-faint, #636c7c);
+}
+
+.brand-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--af-accent, #afcf69);
+}
+
+.canvas-modes {
+	display: inline-flex;
+	padding: 2px;
+	border-radius: var(--af-radius-pill, 999px);
+	background: var(--af-surface-sunken, #fff1df);
+}
+
+.mode-btn {
+	appearance: none;
+	border: 0;
+	padding: 4px 14px;
+	border-radius: var(--af-radius-pill, 999px);
+	background: transparent;
+	color: var(--af-ink-soft, #5c6650);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+	transition: background var(--af-duration-quick, 150ms) var(--af-ease-soft, ease),
+		color var(--af-duration-quick, 150ms) var(--af-ease-soft, ease);
+}
+
+.mode-btn[aria-pressed="true"] {
+	background: var(--af-surface-raised, #fff);
+	color: var(--af-ink, #414b36);
+	box-shadow: var(--af-shadow-press, 0 1px 2px rgba(65, 75, 54, 0.15));
+}
+
+.mode-btn:focus-visible {
+	outline: 2px solid var(--af-focus, #36c9d1);
+	outline-offset: 1px;
+}
+
+.canvas-meta {
+	margin-left: auto;
+	font-size: 11px;
+	color: var(--af-ink-faint, #7d856e);
+}
+
+.canvas-viewport {
+	flex: 1;
+	min-height: 0;
+	position: relative;
+}
+
+.page-surface,
+.edgeless-surface {
+	position: absolute;
+	inset: 0;
+	overflow: auto;
+}
+
+.edgeless-surface {
+	overflow: hidden;
+	background: var(--af-surface-sunken, #fff1df);
+}
+
+.page-surface page-editor,
+.edgeless-surface edgeless-editor {
+	display: block;
+	height: 100%;
+}
+
+/* Loading skeleton -- hidden by boot.ts on first mount */
+.canvas-skeleton {
+	position: absolute;
+	inset: 0;
+	padding: 48px clamp(24px, 12vw, 120px);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.canvas-skeleton[hidden] { display: none; }
+
+.canvas-banner {
+	position: absolute;
+	left: 50%;
+	/* Top, not bottom: the edgeless toolbar floats at the bottom and a
+	   bottom-anchored toast sat squarely on top of its middle tools */
+	top: 12px;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2, 8px);
+	max-width: min(90%, 560px);
+	padding: 8px 36px 8px 12px;
+	border-radius: var(--af-radius-md, 16px);
+	font-size: 12px;
+	line-height: 1.4;
+	background: var(--af-surface-raised, #fff);
+	border: 1px solid var(--af-border, #f0e3d4);
+	box-shadow: var(--af-shadow-float, 0 4px 16px rgba(65, 75, 54, 0.12));
+	z-index: 5;
+}
+
+.canvas-banner[hidden] { display: none !important; }
+
+.canvas-banner.is-error {
+	border-color: var(--af-danger, #ff9977);
+	background: var(--af-surface-sunken, #fee3d7);
+}
+
+/* ------------------------------------------------------------------ *
+ * Legacy artifact-ref/embed markup (from the shell page host).
+ * Kept for chrome-side artifact flows that may re-target the
+ * engine host with the same classes; drop once that migration lands.
+ * ------------------------------------------------------------------ */
+
+.ahafrog-artifact-ref {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 12px 0;
+	padding: 10px 12px;
+	border: 1px solid var(--af-border, #f0e3d4);
+	border-left: 3px solid var(--af-accent, #afcf69);
+	border-radius: 4px;
+	background: var(--af-surface-sunken, #fff8f0);
+	user-select: none;
+}
+
+.ahafrog-artifact-ref-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+/* Legacy flat markup (no head wrapper): keep the old row layout */
+.ahafrog-artifact-ref > strong {
+	margin-inline-end: auto;
+}
+
+.ahafrog-artifact-embed {
+	position: relative;
+	min-height: 40px;
+	resize: vertical;
+	overflow: hidden;
+	height: 420px;
+	border: 1px solid var(--af-border, #f0e3d4);
+	border-radius: 4px;
+	background: var(--af-surface-raised, #fff);
+}
+
+.ahafrog-artifact-embed:empty {
+	display: none;
+}
+
+.ahafrog-artifact-frame {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.ahafrog-artifact-embed-missing {
+	margin: 0;
+	padding: 12px;
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+.ahafrog-artifact-ref-kind {
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+.ahafrog-artifact-ref-open {
+	margin-inline-start: auto;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+
+/* AI proposals: opens chrome's panel beside the board (ai.ts, canvasAI.js) */
+.canvas-ai-button {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border: 1px solid var(--af-border, #e3e7ee);
+	border-radius: var(--af-radius-pill, 999px);
+	background: var(--af-butter-soft, #fdf3d2);
+	color: var(--af-ink, #1e2430);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.canvas-ai-button::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--af-butter, #f4d77a);
+}
+
+.canvas-ai-button:hover {
+	border-color: var(--af-accent, #7fb9e6);
+}
+
+.canvas-ai-button:focus-visible {
+	outline: 2px solid var(--af-focus, #36c9d1);
+	outline-offset: 1px;
+}
+
+/* Keyboard shortcuts -- the toolbar button and the sheet it opens. The board
+   had the keys all along (the engine binds them); nothing said so anywhere,
+   which is the whole point of this. */
+
+.canvas-keys-button {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border: 1px solid var(--af-border, #e3e7ee);
+	border-radius: var(--af-radius-pill, 999px);
+	background: transparent;
+	color: var(--af-ink-soft, #4a5363);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.canvas-keys-button::before {
+	content: '⌨';
+	margin-inline-end: 5px;
+	font-size: 13px;
+	line-height: 1;
+}
+
+.canvas-keys-button:hover {
+	border-color: var(--af-accent, #7fb9e6);
+	color: var(--af-ink, #1e2430);
+}
+
+.canvas-keys-button:focus-visible {
+	outline: 2px solid var(--af-focus, #36c9d1);
+	outline-offset: 1px;
+}
+
+.canvas-shortcuts {
+	position: absolute;
+	inset: 0;
+	/* Over the floating edgeless toolbar, which sits well above the banner */
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--af-space-4, 16px);
+	background: rgba(30, 36, 48, 0.3);
+}
+
+.canvas-shortcuts[hidden] {
+	display: none !important;
+}
+
+.shortcuts-sheet {
+	width: min(840px, 100%);
+	max-height: 100%;
+	overflow: auto;
+	padding: var(--af-space-4, 16px) var(--af-space-5, 20px) var(--af-space-5, 20px);
+	border-radius: var(--af-radius-lg, 20px);
+	border: 1px solid var(--af-border, #f0e3d4);
+	background: var(--af-surface-raised, #fff);
+	box-shadow: var(--af-shadow-float, 0 8px 32px rgba(65, 75, 54, 0.18));
+	color: var(--af-ink, #1e2430);
+}
+
+.shortcuts-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--af-space-3, 12px);
+	margin-bottom: var(--af-space-3, 12px);
+}
+
+.shortcuts-head h2 {
+	margin: 0;
+	font-family: var(--af-font-display, inherit);
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.shortcuts-close {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	flex: none;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--af-ink-faint, #636c7c);
+	font: inherit;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.shortcuts-close:hover {
+	background: var(--af-surface-sunken, #f3f1ea);
+	color: var(--af-ink, #1e2430);
+}
+
+.shortcuts-body {
+	display: grid;
+	/* Three columns on a wide board, one in a narrow side pane. align-items
+	   keeps a short group at the top of its cell instead of stretching it to
+	   the height of the tools list beside it. */
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	align-items: start;
+	gap: var(--af-space-4, 16px);
+}
+
+.shortcuts-group h3 {
+	margin: 0 0 6px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--af-ink-faint, #7d856e);
+}
+
+.shortcuts-row {
+	display: flex;
+	align-items: baseline;
+	gap: var(--af-space-2, 8px);
+	padding: 3px 0;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.shortcuts-row kbd {
+	flex: none;
+	min-width: 2.4em;
+	padding: 1px 6px;
+	border: 1px solid var(--af-border, #e3e7ee);
+	/* Keycap, so the key reads as a key and not as more prose */
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	background: var(--af-surface-sunken, #faf7f1);
+	color: var(--af-ink, #1e2430);
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.shortcuts-row span {
+	color: var(--af-ink-soft, #4a5363);
+}

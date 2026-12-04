@@ -1,0 +1,153 @@
+// Settings -> AI
+
+#zotero-prefpane-ai {
+	.ai-form-grid {
+		column-gap: 8px;
+		align-items: center;
+		margin-block: 6px;
+
+		& > input {
+			min-width: 320px;
+		}
+
+		& > hbox > input {
+			min-width: 220px;
+		}
+	}
+
+	.ai-frog-slot {
+		display: flex;
+		align-items: flex-end;
+		margin-inline-start: 6px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.ai-test-result,
+	.ai-agents-status {
+		margin-inline-start: 8px;
+		margin-inline-end: 8px;
+		color: var(--fill-secondary);
+		flex: none;
+	}
+
+	.ai-test-result[data-state="ok"] {
+		color: var(--accent-green, var(--fill-primary));
+	}
+
+	.ai-test-result[data-state="error"] {
+		color: var(--accent-red, var(--fill-primary));
+		white-space: pre-wrap;
+	}
+
+	.ai-mcp-servers {
+		display: grid;
+		grid-template-columns: max-content minmax(200px, 1fr) max-content;
+		column-gap: 12px;
+		row-gap: 8px;
+		align-items: start;
+		margin-block: 8px;
+
+		.ai-mcp-name {
+			font-weight: 600;
+		}
+
+		.ai-mcp-url,
+		.ai-mcp-status {
+			color: var(--fill-secondary);
+			font-size: .9em;
+			// A tool list from a server can be long; it wraps rather than
+			// stretching the grid
+			overflow-wrap: anywhere;
+		}
+
+		.ai-mcp-status[data-state="error"] {
+			color: var(--accent-red, var(--fill-secondary));
+		}
+
+		.ai-mcp-buttons {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+		}
+
+		.ai-mcp-token {
+			min-width: 140px;
+		}
+	}
+
+	.ai-mcp-empty {
+		color: var(--fill-secondary);
+		margin-block: 8px;
+	}
+
+	.ai-models-filter,
+	.ai-models-add {
+		min-width: 220px;
+		margin-inline-end: 8px;
+	}
+
+	.ai-models-list {
+		margin-inline-end: 12px;
+
+		.ai-models-row {
+			align-items: center;
+			gap: 6px;
+		}
+
+		.ai-models-row-name {
+			flex: 1;
+		}
+
+		// What a model is assigned to, beside its name. Dimmer than the name:
+		// the name is what you scan for, the roles are what you check
+		.ai-models-row-roles {
+			color: var(--fill-secondary);
+			font-size: .9em;
+			flex: none;
+		}
+
+		// A model the endpoint no longer lists, or one added by hand
+		richlistitem[data-unlisted="true"] .ai-models-row-name {
+			font-style: italic;
+		}
+	}
+
+	.ai-models-detail {
+		.ai-models-detail-id {
+			font-family: var(--af-font-mono);
+			overflow-wrap: anywhere;
+			margin-block-end: 4px;
+		}
+
+		checkbox {
+			margin-block: 2px;
+		}
+	}
+
+	.ai-routes-grid {
+		display: grid;
+		grid-template-columns: max-content max-content minmax(200px, max-content);
+		column-gap: 12px;
+		row-gap: 4px;
+		align-items: center;
+		margin-block: 8px;
+
+		.ai-routes-head {
+			font-weight: 600;
+			color: var(--fill-secondary);
+		}
+
+		.ai-route-default {
+			color: var(--fill-secondary);
+			font-size: .9em;
+			margin-inline-start: 4px;
+		}
+
+		menulist[disabled] {
+			opacity: .55;
+		}
+	}
+}

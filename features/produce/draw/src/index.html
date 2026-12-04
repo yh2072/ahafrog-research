@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Draw</title>
+	<link rel="stylesheet" href="theme/af-tokens.css"/>
+	<link rel="stylesheet" href="editor/svgedit.css"/>
+	<link rel="stylesheet" href="host.css"/>
+</head>
+<body>
+	<div id="shell">
+		<aside id="drawer" aria-label="模版与素材" data-t-aria-label="drawer">
+			<div class="drawer-tabs" role="tablist">
+				<button type="button" role="tab" id="tab-templates" aria-selected="true" data-t="templates">模版</button>
+				<button type="button" role="tab" id="tab-assets" aria-selected="false" data-t="assets">素材</button>
+				<button type="button" id="drawer-toggle" title="收起" aria-label="收起侧栏" data-t-title="collapse" data-t-aria-label="collapseDrawer">‹</button>
+			</div>
+			<section id="panel-templates" class="panel" role="tabpanel"></section>
+			<section id="panel-assets" class="panel" role="tabpanel" hidden>
+				<div class="asset-controls">
+					<input type="search" id="asset-search" placeholder="搜索图标，例如 细胞、箭头、brain" data-t-placeholder="search"/>
+					<div id="asset-sets" class="chips"></div>
+					<div id="bio-cats" class="chips chips-sub" hidden></div>
+				</div>
+				<div id="asset-grid" class="asset-grid"></div>
+				<p id="asset-credit" class="credit"></p>
+				<div id="attribution" class="attribution" hidden>
+					<div class="attribution-head">
+						<span data-t="needsCredit">本图需要署名</span>
+						<button type="button" id="copy-attribution" data-t="copyCredit">复制署名</button>
+					</div>
+					<ul id="attribution-list"></ul>
+				</div>
+			</section>
+		</aside>
+		<button type="button" id="drawer-open" hidden aria-label="展开侧栏" data-t-aria-label="expandDrawer">›</button>
+		<main id="container"></main>
+		<div id="af-pathops" role="toolbar" aria-label="路径运算" data-t-aria-label="pathops" hidden></div>
+	</div>
+	<div id="af-loading" aria-hidden="true"><div class="af-walking-frog"></div><span data-t="loading">正在打开绘图…</span></div>
+	<script type="module" src="host.js"></script>
+</body>
+</html>

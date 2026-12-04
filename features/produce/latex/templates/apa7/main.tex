@@ -1,0 +1,69 @@
+%% APA 7th edition manuscript (apa7 class + biblatex-apa, from TeX Live).
+%% Paper format: https://apastyle.apa.org/style-grammar-guidelines/paper-format
+\documentclass[man,12pt]{apa7}
+
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage{booktabs}
+\usepackage[style=apa,sortcites=true,sorting=nyt,backend=biber]{biblatex}
+\addbibresource{refs.bib}
+\addbibresource{sample.bib}
+
+\title{A Title That Says What You Found}
+\shorttitle{Short Title}
+
+\authorsnames{First Author, Second Author}
+\authorsaffiliations{{Department of Psychology, Example University}}
+
+\leftheader{Author}
+
+\abstract{One paragraph: the question, what you did, what you found, and why it
+matters. Keep it under 250 words.}
+
+\keywords{first keyword, second keyword, third keyword}
+
+\authornote{Correspondence concerning this article should be addressed to
+First Author, Example University. Email: first.author@example.org}
+
+\begin{document}
+
+\maketitle
+
+Start from what is known and what is missing \parencite{knuth1984texbook}.
+Your project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\subsection{Participants}
+Describe who took part and how they were recruited.
+
+\subsection{Procedure}
+Describe what participants did, in order.
+
+\section{Results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}
+	\caption{A Caption in Title Case}
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}
+	\caption{Descriptive Statistics}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+What the result means and what comes next \parencite{lamport1994latex}.
+
+\printbibliography
+
+\end{document}

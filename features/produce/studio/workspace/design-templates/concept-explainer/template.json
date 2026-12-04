@@ -1,0 +1,28 @@
+{
+  "slug": "concept-explainer",
+  "name": "Concept Explainer",
+  "tagline": "Ahafrog interactive teaching page — nudge parameters, watch the model, keep fact vs hypothesis distinct.",
+  "mood": ["playful", "educational", "spring", "clear"],
+  "occasion": ["concept teaching", "interactive explainer", "classroom demo", "ELI5 science"],
+  "tone": ["curious", "plain-language", "honest"],
+  "formality": "medium",
+  "density": "low",
+  "palette": {
+    "paper": "#FFFDF8",
+    "ink": "#414B36",
+    "leaf": "#AFCF69",
+    "aqua": "#36C9D1",
+    "description": "ahafrog cream and olive with leaf/aqua interactive accents"
+  },
+  "typography": {
+    "display": "Quicksand",
+    "body": "Nunito",
+    "style": "friendly rounded type for teaching UIs"
+  },
+  "scheme": "light",
+  "best_for": "Interactive concept pages where learners change variables and see a model respond.",
+  "avoid_for": "Long multi-slide defenses or marketing landing pages.",
+  "slide_count": 1,
+  "navigation": "single-page prototype",
+  "source": "open-design design-systems/ahafrog"
+}

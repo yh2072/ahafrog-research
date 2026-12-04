@@ -1,0 +1,67 @@
+%% Springer Lecture Notes in Computer Science (llncs class, from TeX Live).
+%% Guidelines: https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines
+\documentclass[runningheads]{llncs}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{A Title That Says What You Found}
+
+\author{First Author\inst{1} \and Second Author\inst{2}}
+\authorrunning{F. Author and S. Author}
+\institute{Example University, City, Country\\
+	\email{first.author@example.org} \and
+	Institute of Example Studies, City, Country}
+
+\maketitle
+
+\begin{abstract}
+One paragraph: the problem, the approach, the result, and why it matters.
+
+\keywords{First keyword \and Second keyword \and Third keyword.}
+\end{abstract}
+
+\section{Introduction}
+Start from what is known and what is missing \cite{knuth1984texbook}. Your
+project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+Fig.~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\centering
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Conclusion}
+What the result means and what comes next \cite{lamport1994latex}.
+
+\bibliographystyle{splncs04}
+\bibliography{refs,sample}
+
+\end{document}

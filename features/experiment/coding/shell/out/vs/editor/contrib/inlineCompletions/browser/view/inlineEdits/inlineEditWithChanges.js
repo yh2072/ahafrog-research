@@ -1,0 +1,24 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+import { SingleLineEdit } from '../../../../../common/core/lineEdit.js';
+export class InlineEditWithChanges {
+    constructor(originalText, edit, cursorPosition, commands, inlineCompletion) {
+        this.originalText = originalText;
+        this.edit = edit;
+        this.cursorPosition = cursorPosition;
+        this.commands = commands;
+        this.inlineCompletion = inlineCompletion;
+        this.lineEdit = SingleLineEdit.fromSingleTextEdit(this.edit.toSingle(this.originalText), this.originalText);
+        this.originalLineRange = this.lineEdit.lineRange;
+        this.modifiedLineRange = this.lineEdit.toLineEdit().getNewLineRanges()[0];
+    }
+    equals(other) {
+        return this.originalText.getValue() === other.originalText.getValue() &&
+            this.edit.equals(other.edit) &&
+            this.cursorPosition.equals(other.cursorPosition) &&
+            this.commands === other.commands &&
+            this.inlineCompletion === other.inlineCompletion;
+    }
+}

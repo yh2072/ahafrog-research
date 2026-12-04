@@ -1,0 +1,671 @@
+// Shared by the notebook tab and the reader's single-source chat. Layout lives
+// with each surface; this is only how a turn and a citation look, so the two
+// can't drift into looking like different features.
+
+.ai-message {
+	max-width: 46em;
+	padding: 10px 14px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	line-height: 1.55;
+
+	// An answer is meant to be quoted elsewhere, so it has to be selectable.
+	// XUL chrome refuses to build a selection unless a panel opts in
+	// explicitly -- `auto` computes to auto and still cannot be selected,
+	// which is why the whole panel read as copy-proof
+	user-select: text;
+	-moz-user-select: text;
+
+	// The question is short and reads as an interjection; the answer is the
+	// document. Aligning them differently is what makes a long thread skimmable
+	// The question is the interjection, the answer is the document. The old
+	// theme separated them with two near-identical washes; here the question
+	// takes a solid accent and the offset shadow, so a long thread is skimmable
+	// by shape alone rather than by reading the first words of each turn.
+	&.user {
+		align-self: flex-end;
+		background: var(--af-acc-yellow);
+		color: var(--af-acc-yellow-ink);
+		box-shadow: var(--af-shadow-hard-press);
+		white-space: pre-wrap;
+	}
+
+	&.assistant {
+		align-self: flex-start;
+		background: var(--af-surface-raised);
+	}
+
+	// Mid-stream, before the Markdown has been rendered. Dashed, because the
+	// turn is genuinely not finished -- a solid border would claim it is.
+	&.pending {
+		white-space: pre-wrap;
+		color: var(--af-ink-soft);
+		border-style: dashed;
+		box-shadow: none;
+	}
+
+	.ai-math-display {
+		display: block;
+		margin: 0.6em 0;
+		overflow-x: auto;
+	}
+
+	.ai-math-inline {
+		display: inline;
+	}
+
+	.katex {
+		font-size: 1.05em;
+	}
+
+	h2, h3, h4 {
+		margin: 0.8em 0 0.3em;
+	}
+
+	p {
+		margin: 0.5em 0;
+	}
+
+	ul, ol {
+		margin: 0.5em 0;
+		padding-inline-start: 1.4em;
+	}
+
+	pre {
+		overflow-x: auto;
+		padding: 8px;
+		border-radius: var(--af-radius-sm);
+		background-color: var(--af-hover);
+	}
+}
+
+.ai-pending-chrome {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 1.4em;
+}
+
+.ai-pending-spinner {
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--af-hover);
+	border-top-color: var(--af-ink-soft);
+	border-radius: 50%;
+	animation: ai-pending-spin 0.7s linear infinite;
+	flex-shrink: 0;
+}
+
+.ai-pending-dots {
+	display: inline-flex;
+	gap: 3px;
+	align-items: center;
+}
+
+.ai-pending-dot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--af-ink-soft);
+	animation: ai-pending-bounce 1.2s ease-in-out infinite;
+
+	&:nth-child(2) { animation-delay: 0.15s; }
+	&:nth-child(3) { animation-delay: 0.3s; }
+}
+
+.ai-pending-stage {
+	color: var(--af-ink-soft);
+	font-size: 0.92em;
+}
+
+.ai-pending-stream {
+	white-space: pre-wrap;
+}
+
+@keyframes ai-pending-spin {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes ai-pending-bounce {
+	0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+	40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.ai-composer {
+	display: flex;
+	gap: 6px;
+	align-items: flex-end;
+}
+
+// Both composers use the one button, rather than each inventing a pill. The
+// send button used to be #4072e7 with white text -- a stock web blue sitting in
+// a cream-and-ink system, and the single loudest reason these panes read as
+// different products.
+.ai-composer-cancel {
+	@extend .af-btn;
+	@extend .af-btn-ghost;
+	flex-shrink: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-composer-send {
+	@extend .af-btn;
+	flex-shrink: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// A citation reads as the source it points at, not as a key
+.ai-citation {
+	color: var(--af-link);
+	text-decoration: none;
+	border-bottom: 1px dotted currentColor;
+	cursor: pointer;
+
+	&:hover {
+		border-bottom-style: solid;
+	}
+}
+
+.ai-citation-figure {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0.25em 0.35em;
+	padding: 0;
+	border: 1px solid var(--af-hover);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	cursor: pointer;
+	overflow: hidden;
+	max-width: 160px;
+
+	&:hover {
+		border-color: var(--af-link);
+	}
+}
+
+.ai-citation-figure-img {
+	display: block;
+	max-width: 160px;
+	max-height: 120px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+
+.ai-figure-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.55);
+}
+
+.ai-figure-lightbox-panel {
+	max-width: min(92vw, 960px);
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.ai-figure-lightbox-img {
+	max-width: 100%;
+	max-height: calc(90vh - 64px);
+	object-fit: contain;
+}
+
+.ai-figure-lightbox-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+// Single-source chat, in the item pane. Narrow and vertical, unlike the
+// notebook's full-width workspace
+ai-chat-box {
+	display: flex;
+	flex-direction: column;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+ai-chat-box .body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ai-chat-messages {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	// Capped so a long exchange doesn't push every section below it off the
+	// pane; the thread scrolls inside itself instead
+	max-height: 340px;
+	overflow-y: auto;
+
+	// Same as the Ask pane: the bubble opting in is not enough, because a
+	// drag that crosses the gap between two turns passes through here
+	user-select: text;
+	-moz-user-select: text;
+
+	.ai-message {
+		max-width: 100%;
+	}
+}
+
+.ai-chat-context-chip {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 6px 4px 8px;
+	border-radius: var(--af-radius-md);
+	background: var(--af-hover);
+	color: var(--af-ink-soft);
+	font-size: 0.92em;
+	line-height: 1.3;
+	min-width: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-chat-context-chip-label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.ai-chat-context-chip-dismiss {
+	flex-shrink: 0;
+	appearance: none;
+	border: 0;
+	margin: 0;
+	padding: 0 4px;
+	min-width: 22px;
+	min-height: 22px;
+	border-radius: var(--af-radius-sm);
+	font: inherit;
+	line-height: 1;
+	color: var(--af-ink-faint);
+	background: transparent;
+	cursor: default;
+
+	&:hover {
+		color: var(--af-ink);
+		background: var(--af-hover);
+	}
+}
+
+.ai-chat-composer {
+	display: flex;
+	gap: 6px;
+	align-items: flex-end;
+}
+
+.ai-chat-input {
+	flex: 1;
+	resize: none;
+	font: inherit;
+	padding: 6px;
+	border-radius: var(--af-radius-sm);
+}
+
+.ai-chat-status {
+	padding: 6px;
+	border-radius: var(--af-radius-sm);
+	background-color: var(--af-callout-important-bg);
+	white-space: pre-wrap;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// A paper-agent call the model proposed: nothing runs until Run is clicked
+// —— What the answer looked up ——
+// Above the answer and closed by default: it is evidence about the answer, so
+// it should be reachable without competing with it.
+.ai-lookups {
+	margin-bottom: 8px;
+	font-size: 11.5px;
+	color: var(--af-ink-soft);
+}
+
+.ai-lookups-summary {
+	cursor: pointer;
+	list-style: none;
+	color: var(--af-ink-soft);
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&::before {
+		content: "\25B8";
+		display: inline-block;
+		margin-inline-end: 5px;
+		transition: transform 120ms ease;
+	}
+
+	&:hover {
+		color: var(--af-ink);
+	}
+}
+
+.ai-lookups[open] .ai-lookups-summary::before {
+	transform: rotate(90deg);
+}
+
+.ai-lookups-list {
+	margin: 4px 0 0;
+	padding-inline-start: 18px;
+	list-style: none;
+}
+
+.ai-lookup {
+	margin-top: 2px;
+}
+
+.ai-lookup-label {
+	font-family: var(--af-font-mono);
+	color: var(--af-ink);
+}
+
+.ai-lookup-why {
+	margin-inline-start: 6px;
+}
+
+.ai-tool-proposal {
+	margin-top: 10px;
+	padding: 8px 10px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	font-size: 12px;
+
+	&[data-status="declined"] {
+		opacity: .65;
+	}
+}
+
+.ai-tool-proposal-title {
+	font-weight: 600;
+	color: var(--af-ink);
+}
+
+.ai-tool-proposal-why {
+	margin-top: 4px;
+	color: var(--af-ink-soft);
+}
+
+.ai-tool-proposal-args {
+	margin: 6px 0;
+	padding: 6px 8px;
+	max-height: 120px;
+	overflow: auto;
+	border-radius: var(--af-radius-sm);
+	background: var(--af-hover);
+	font-size: 11px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.ai-tool-proposal-actions {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+
+	button {
+		padding: 3px 12px;
+		border-radius: var(--af-radius-sm);
+	}
+}
+
+.ai-tool-proposal-run {
+	background: var(--af-acc-yellow);
+	color: var(--af-acc-yellow-ink);
+	font-weight: 600;
+}
+
+.ai-tool-proposal-state {
+	color: var(--af-ink-faint);
+}
+
+// A citation to a database record: an external page, marked apart from papers
+.ai-citation-record {
+	border-bottom-style: dashed;
+}
+
+// Provenance under an answer (elements/utils/aiProvenance.mjs). Who did each
+// step is the point, so the three kinds of actor each keep one colour
+// everywhere: a person yellow, a model sky, a data source green.
+.ai-provenance {
+	margin-top: 8px;
+	font-size: 0.9em;
+}
+
+.ai-provenance-toggle {
+	padding: 1px 8px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: transparent;
+	color: var(--af-ink-soft);
+	cursor: pointer;
+
+	&[aria-expanded="true"] {
+		color: var(--af-ink);
+	}
+}
+
+.ai-provenance-body {
+	margin-top: 6px;
+	color: var(--af-ink-soft);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-provenance-watermark {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.ai-provenance-chip,
+.ai-provenance-actor {
+	padding: 0 6px;
+	border-radius: var(--af-radius-md);
+	font-weight: 600;
+
+	&.human {
+		background: var(--af-acc-yellow);
+		color: var(--af-acc-yellow-ink);
+	}
+
+	&.ai {
+		background: var(--af-acc-sky);
+		color: var(--af-acc-sky-ink);
+	}
+
+	&.source {
+		background: var(--af-acc-green);
+		color: var(--af-acc-green-ink);
+	}
+}
+
+.ai-provenance-events {
+	margin: 0;
+	padding: 0 0 0 12px;
+	list-style: none;
+	border-left: var(--af-rule-thin);
+}
+
+.ai-provenance-event {
+	margin: 0 0 6px;
+}
+
+.ai-provenance-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.ai-provenance-action {
+	color: var(--af-ink);
+}
+
+.ai-provenance-time {
+	font-size: 0.9em;
+}
+
+.ai-provenance-detail {
+	margin-top: 2px;
+	color: var(--af-ink);
+	user-select: text;
+	-moz-user-select: text;
+}
+
+.ai-provenance-refs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	margin-top: 2px;
+}
+
+.ai-provenance-ref {
+	color: var(--af-link);
+	text-decoration: none;
+
+	&[href]:hover {
+		text-decoration: underline;
+	}
+
+	&.record,
+	&.gone {
+		color: var(--af-ink-soft);
+	}
+
+	&.step {
+		color: var(--af-ink-soft);
+		font-style: italic;
+	}
+}
+
+.ai-provenance-refs-more {
+	appearance: none;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--af-link);
+	font: inherit;
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.ai-provenance-event {
+	transition: background-color 0.4s;
+
+	&.flash {
+		background: var(--af-accent-soft);
+	}
+}
+
+// Decision queue (elements/utils/aiDecisions.mjs): what needs a person is
+// open, what the model is sure of folds away
+.ai-decisions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ai-decision {
+	padding: 8px 10px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+
+	&.flagged {
+		border-color: var(--af-acc-orange-dark);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--af-link);
+	}
+
+	&[data-decision] {
+		opacity: 0.7;
+	}
+}
+
+.ai-decision-title {
+	font-weight: 600;
+}
+
+.ai-decision-proposal {
+	margin-top: 2px;
+}
+
+.ai-decision-evidence {
+	margin: 6px 0 0;
+	padding-left: 16px;
+	color: var(--af-ink-soft);
+	user-select: text;
+	-moz-user-select: text;
+}
+
+.ai-decision-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.ai-decision-reason {
+	flex: 1;
+	min-width: 12em;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.ai-decision-state {
+	color: var(--af-ink-soft);
+}
+
+.ai-decisions-handled > summary {
+	cursor: pointer;
+	color: var(--af-ink-soft);
+}
+
+.ai-provenance-heading {
+	margin: 6px 0 4px;
+	font-weight: 600;
+	color: var(--af-ink-soft);
+}

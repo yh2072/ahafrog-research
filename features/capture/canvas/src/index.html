@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Canvas</title>
+	<link rel="stylesheet" href="theme/colors.css"/>
+	<link rel="stylesheet" href="theme/af-tokens.css"/>
+	<!-- Engine V2 token defaults first; the bridge below re-brands a subset -->
+	<link rel="stylesheet" href="theme/affine-theme.css"/>
+	<link rel="stylesheet" href="theme/affine-v2-defaults.css"/>
+	<!-- No ahafrog-note-bridge.css here: the board keeps AFFiNE's own colours
+	     and tool art (the note editor keeps the bridge, to match the app) -->
+	<!-- Highlight swatches: Zotero annotation colours -->
+	<link rel="stylesheet" href="theme/text-highlight.css"/>
+	<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+	<div id="app">
+		<header class="canvas-chrome">
+			<div class="canvas-toolbar" role="toolbar" aria-label="Canvas" data-l-aria-label="toolbar">
+				<div class="canvas-brand"><span class="brand-dot" aria-hidden="true"></span><span data-l="brand">Canvas</span></div>
+				<div class="canvas-title" id="canvas-title"></div>
+				<!-- The canvas is the edgeless surface and nothing else. Frames are
+				     drawn with the engine's own Frame tool; presenting them is
+				     Slides, a separate feature that drives this host by message. -->
+				<div class="canvas-meta" id="canvas-meta"></div>
+			</div>
+		</header>
+		<main id="viewport" class="canvas-viewport" data-mode="page">
+			<div id="skeleton" class="canvas-skeleton" aria-hidden="true">
+				<div class="sk-line sk-title"></div>
+				<div class="sk-line"></div>
+				<div class="sk-line"></div>
+				<div class="sk-line sk-short"></div>
+			</div>
+			<!-- The affine-*-viewport class names are the engine's runtime
+			     contract -- its ViewportElementExtension resolves them via
+			     closest(); keep them exactly. -->
+			<section id="edgeless-root" class="edgeless-surface affine-edgeless-viewport" aria-label="Canvas" data-l-aria-label="surface"></section>
+			<div id="banner" class="canvas-banner" hidden>
+				<span id="banner-text"></span>
+				<button type="button" id="banner-dismiss" class="banner-dismiss" aria-label="Dismiss" data-l-aria-label="dismiss">×</button>
+			</div>
+		</main>
+		<!-- The board's keys, written down. Filled from SHORTCUT_GROUPS in
+		     boot.ts so the list and the handler cannot drift apart. -->
+		<div id="shortcuts" class="canvas-shortcuts" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" data-l-aria-label="keysTitle">
+			<div class="shortcuts-sheet">
+				<div class="shortcuts-head">
+					<h2 data-l="keysTitle">Keyboard shortcuts</h2>
+					<button type="button" id="shortcuts-close" class="shortcuts-close" aria-label="Dismiss" data-l-aria-label="dismiss">×</button>
+				</div>
+				<div class="shortcuts-body" id="shortcuts-body"></div>
+			</div>
+		</div>
+	</div>
+	<!-- ahafrog-note engine bundle is injected async by loader.js. NEVER add a sync app.bundle.js tag. -->
+	<script src="loader.js"></script>
+</body>
+</html>

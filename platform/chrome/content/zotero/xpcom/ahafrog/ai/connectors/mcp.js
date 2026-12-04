@@ -1,0 +1,1 @@
+../../../../../../../../packages/ai/connectors/mcp.js

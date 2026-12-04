@@ -1,0 +1,616 @@
+// 论文智能体 (features/library/ui/paperAgentsUI.js): the item pane section,
+// the five-step builder and the project view. Built on .af-dialog /
+// .af-dialog-card (_afDialog.scss); colours only from the --af-* tokens so
+// light and dark both follow the palette.
+
+// -- Badge and chips ------------------------------------------------------
+
+.af-pa-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 10px;
+	border-radius: var(--af-radius-pill, 999px);
+	font-size: 12px;
+	font-weight: var(--af-weight-strong, 600);
+	white-space: nowrap;
+	border: 1px solid var(--af-line);
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+
+	&[data-state="pass"] {
+		background: var(--af-matcha-soft);
+		border-color: var(--af-matcha);
+		color: var(--af-matcha-ink);
+	}
+
+	&[data-state="partial"] {
+		background: var(--af-butter-soft);
+		border-color: var(--af-butter);
+		color: var(--af-butter-ink);
+	}
+
+	&[data-state="none"] {
+		background: var(--af-pink-soft);
+		border-color: var(--af-pink);
+		color: var(--af-pink-ink);
+	}
+}
+
+.af-pa-chip {
+	display: inline-block;
+	padding: 0 7px;
+	border-radius: var(--af-radius-pill, 999px);
+	font-size: 11px;
+	line-height: 18px;
+	white-space: nowrap;
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+}
+
+.af-pa-tool[data-state="pass"] .af-pa-chip:not(.af-pa-chip-exposed),
+.af-pa-test[data-state="pass"] .af-pa-chip {
+	background: var(--af-matcha-soft);
+	color: var(--af-matcha-ink);
+}
+
+.af-pa-tool[data-state="fail"] .af-pa-chip,
+.af-pa-test[data-state="fail"] .af-pa-chip,
+.af-pa-test[data-state="error"] .af-pa-chip {
+	background: var(--af-pink-soft);
+	color: var(--af-pink-ink);
+}
+
+.af-pa-chip-exposed {
+	background: var(--af-sky-soft);
+	color: var(--af-sky-ink);
+}
+
+.af-pa-muted {
+	margin: 0;
+	font-size: var(--af-fs-sm, 12px);
+	color: var(--af-ink-soft);
+}
+
+.af-pa-hint {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--af-ink-soft);
+}
+
+.af-pa-subhead {
+	font-size: 12px;
+	font-weight: var(--af-weight-strong, 600);
+	color: var(--af-ink);
+}
+
+// -- Item pane section ----------------------------------------------------
+
+.af-pa-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 2px 0 6px;
+	font-family: var(--af-font-body);
+	color: var(--af-ink);
+}
+
+.af-pa-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.af-pa-stage {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+}
+
+.af-pa-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	font-size: 11px;
+	color: var(--af-ink-faint, var(--af-ink-soft));
+}
+
+.af-pa-tools {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.af-pa-tool {
+	padding: 6px 8px;
+	border-radius: var(--af-radius-sm, 6px);
+	border: 1px solid var(--af-line);
+	background: var(--af-surface-raised);
+}
+
+.af-pa-tool-top,
+.af-pa-test-top {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.af-pa-tool-name,
+.af-pa-pane code,
+.af-pa code {
+	font-family: var(--af-font-mono);
+	font-size: 12px;
+	color: var(--af-ink);
+}
+
+.af-pa-tool-desc {
+	margin-top: 2px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--af-ink-soft);
+}
+
+.af-pa-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.af-pa-pane .af-dialog-btn {
+	height: 26px;
+	padding: 0 10px;
+	font-size: 12px;
+}
+
+.af-pa-try {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+	border-radius: var(--af-radius-md, 10px);
+	background: var(--af-surface-sunken);
+
+	.af-dialog-btn {
+		align-self: flex-start;
+	}
+}
+
+.af-pa-args {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.af-pa-output {
+	margin: 0;
+	max-height: 220px;
+	overflow: auto;
+	padding: 8px;
+	border-radius: var(--af-radius-sm, 6px);
+	background: var(--af-surface-raised);
+	border: 1px solid var(--af-line);
+	font-family: var(--af-font-mono);
+	font-size: 11px;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--af-ink);
+
+	&[data-ok="false"] {
+		border-color: var(--af-pink);
+	}
+}
+
+// -- Dialogs --------------------------------------------------------------
+
+dialog.af-pa {
+	max-width: min(900px, calc(100vw - 48px));
+	max-height: calc(100vh - 48px);
+}
+
+.af-pa-card {
+	max-height: calc(100vh - 48px);
+	box-sizing: border-box;
+	border-top-color: var(--af-lavender, var(--af-accent));
+	gap: 12px;
+}
+
+.af-pa-project .af-pa-card {
+	border-top-color: var(--af-matcha, var(--af-accent));
+}
+
+.af-pa-dhead {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.af-pa-titles {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.af-pa-sub {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.af-pa-close,
+.af-pa-x {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--af-ink-soft);
+	font: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--af-surface-sunken);
+		color: var(--af-ink);
+	}
+}
+
+.af-pa-body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 0;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.af-pa-status {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 10px;
+	border-radius: var(--af-radius-md, 10px);
+	background: var(--af-surface-sunken);
+	font-size: 13px;
+	color: var(--af-ink);
+
+	&[hidden] {
+		display: none;
+	}
+
+	&[data-mood="crying"],
+	&[data-mood="sad"] {
+		background: var(--af-pink-soft);
+		color: var(--af-pink-ink);
+	}
+
+	&[data-mood="happy"],
+	&[data-mood="excited"] {
+		background: var(--af-matcha-soft);
+		color: var(--af-matcha-ink);
+	}
+
+	.af-frog {
+		flex: none;
+		--af-frog-w: 32px !important;
+		--af-frog-h: 40px !important;
+	}
+}
+
+.af-pa-status-text {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.af-pa-step {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 14px;
+	border-radius: var(--af-radius-md, 10px);
+	border: 1px solid var(--af-line);
+	background: var(--af-surface);
+
+	&[hidden] {
+		display: none;
+	}
+
+	&[data-state="done"] .af-pa-step-num {
+		background: var(--af-matcha);
+		color: var(--af-matcha-ink);
+	}
+
+	&[data-state="running"] .af-pa-step-num {
+		background: var(--af-butter);
+		color: var(--af-butter-ink);
+	}
+}
+
+.af-pa-step-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.af-pa-step-num {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+}
+
+.af-pa-step-title {
+	flex: 1;
+	font-weight: var(--af-weight-strong, 600);
+	font-size: 13px;
+}
+
+.af-pa-step-state {
+	font-size: 11px;
+	color: var(--af-ink-soft);
+}
+
+.af-pa-step-body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	.af-dialog-buttons {
+		margin-top: 0;
+	}
+}
+
+.af-pa-links,
+.af-pa-results,
+.af-pa-tests,
+.af-pa-expose,
+.af-pa-calls,
+.af-pa-runs,
+.af-pa-agents {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.af-pa-link,
+.af-pa-result {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	.af-dialog-input {
+		height: 28px;
+		min-width: 0;
+	}
+}
+
+.af-pa-link-kind {
+	flex: none;
+	width: 84px;
+}
+
+.af-pa-link-url {
+	flex: 1;
+}
+
+.af-pa-result-claim {
+	flex: 3;
+}
+
+.af-pa-result-value {
+	flex: 1;
+}
+
+.af-pa-result-unit,
+.af-pa-result-tol {
+	flex: none;
+	width: 64px;
+}
+
+.af-pa-result-where {
+	flex: 1.2;
+}
+
+.af-pa-log {
+	max-height: 220px;
+	overflow-y: auto;
+	padding: 8px 10px;
+	border-radius: var(--af-radius-sm, 6px);
+	background: var(--af-surface-sunken);
+	font-family: var(--af-font-mono);
+	font-size: 11px;
+	line-height: 1.5;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-pa-log-line {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--af-ink);
+
+	&[data-kind="tool"] {
+		color: var(--af-sky-ink);
+	}
+
+	&[data-kind="stderr"],
+	&[data-kind="raw"] {
+		color: var(--af-ink-soft);
+	}
+
+	&[data-kind="result"] {
+		font-weight: 600;
+	}
+}
+
+.af-pa-notes,
+.af-pa-summary {
+	padding: 8px 10px;
+	border-radius: var(--af-radius-sm, 6px);
+	background: var(--af-surface-sunken);
+	font-size: 12px;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--af-ink);
+}
+
+.af-pa-summary {
+	font-size: 13px;
+	background: var(--af-surface-raised);
+	border: 1px solid var(--af-line);
+}
+
+.af-pa-test,
+.af-pa-call,
+.af-pa-run {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px 10px;
+	border-radius: var(--af-radius-sm, 6px);
+	border: 1px solid var(--af-line);
+	background: var(--af-surface-raised);
+}
+
+.af-pa-test[data-state="pass"] {
+	border-left: 3px solid var(--af-matcha);
+}
+
+.af-pa-test[data-state="fail"],
+.af-pa-test[data-state="error"],
+.af-pa-run[data-ok="false"] {
+	border-left: 3px solid var(--af-pink);
+}
+
+.af-pa-cmp {
+	font-family: var(--af-font-mono);
+	font-size: 11px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--af-ink-soft);
+
+	&[data-pass="true"] {
+		color: var(--af-matcha-ink);
+	}
+
+	&[data-pass="false"] {
+		color: var(--af-pink-ink);
+	}
+}
+
+.af-pa-expose-row,
+.af-pa-call-top,
+.af-pa-agent {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+}
+
+.af-pa-agent {
+	padding: 8px 10px;
+	border-radius: var(--af-radius-sm, 6px);
+	border: 1px solid var(--af-line);
+	background: var(--af-surface-raised);
+}
+
+.af-pa-agent-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.af-pa-link-btn {
+	border: 0;
+	background: transparent;
+	padding: 0;
+	font: inherit;
+	font-size: 12px;
+	color: var(--af-link, var(--af-accent));
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.af-pa-why {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+}
+
+textarea.af-pa-question,
+textarea.af-pa-call-args {
+	height: auto;
+	padding: 8px 10px;
+	resize: vertical;
+	line-height: 1.5;
+}
+
+textarea.af-pa-call-args {
+	font-family: var(--af-font-mono);
+	font-size: 11px;
+}
+
+// What could not be found in the paper's text (Zotero.PaperAgents.checkResults)
+.af-pa-result[data-unchecked="true"] {
+	flex-wrap: wrap;
+}
+
+.af-pa-result-checks {
+	display: flex;
+	flex-basis: 100%;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.af-pa-chip-warn {
+	background: var(--af-tangerine-soft, var(--af-surface-sunken));
+	color: var(--af-tangerine-ink, var(--af-ink));
+	white-space: normal;
+}
+
+.af-pa-summary-check {
+	margin: 4px 0 0;
+}
+
+// "定位原文" in a result row, and the way back once the PDF is open
+.af-pa-locate {
+	flex: none;
+	height: 28px;
+	padding: 0 8px;
+	white-space: nowrap;
+}
+
+.af-pa-return {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 1000;
+	box-shadow: var(--af-shadow-md, 0 4px 16px rgba(0, 0, 0, 0.18));
+}

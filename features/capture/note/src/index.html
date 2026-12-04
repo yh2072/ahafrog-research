@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<link rel="stylesheet" href="theme/af-tokens.css" />
+	<link rel="stylesheet" href="theme/colors.css" />
+	<!-- Engine V2 token defaults first; the bridge below re-brands a subset -->
+	<link rel="stylesheet" href="theme/affine-v2-defaults.css" />
+	<link rel="stylesheet" href="theme/ahafrog-note-bridge.css" />
+	<!-- Highlight swatches: Zotero annotation colours -->
+	<link rel="stylesheet" href="theme/text-highlight.css" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<div id="banner" hidden><span id="banner-text"></span><button id="banner-dismiss">×</button></div>
+	<div id="skeleton"><div class="af-walking-frog" aria-hidden="true"></div><span id="skeleton-text">Loading note…</span></div>
+	<div id="viewport" data-mode="page">
+		<!-- affine-page-viewport is the engine's runtime contract: the page root
+		     registers ViewportElementExtension('.affine-page-viewport') and resolves
+		     the viewport via host.closest('.affine-page-viewport'). Without it the
+		     editor throws "viewport element is not found" on mount (canvas host
+		     carries the same class). -->
+		<div id="page-root" class="affine-page-viewport"></div>
+	</div>
+	<script src="loader.js"></script>
+</body>
+</html>

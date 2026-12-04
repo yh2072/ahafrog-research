@@ -1,0 +1,101 @@
+%% arXiv preprint -- plain article, set for a readable single-column preprint.
+%% Submission guide: https://info.arxiv.org/help/submit_tex.html
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=black,citecolor=blue!60!black,
+	linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+%% The grey rule and footer arXiv preprints usually carry
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\textsc{A Preprint} \quad\textbullet\quad \today}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\bfseries A Title That Says What You Found}
+
+\author{%
+	First Author\thanks{Corresponding author: first.author@example.org} \\
+	Department of Psychology, Example University \\
+	City, Country
+	\and
+	Second Author \\
+	Institute of Example Studies \\
+	City, Country
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+%% \maketitle sets page 1 to the plain style; the preprint rule belongs there too
+\thispagestyle{fancy}
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. An arXiv abstract is plain text in the submission form too, so
+	keep it free of custom macros.
+\end{abstract}
+
+\noindent\textbf{Keywords:} first keyword \textperiodcentered{} second keyword
+\textperiodcentered{} third keyword
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next
+\citep{lamport1994latex}.
+
+\section*{Acknowledgements}
+Who helped, and who paid for it.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs,sample}
+
+\end{document}

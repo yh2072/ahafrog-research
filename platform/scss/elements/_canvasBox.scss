@@ -1,0 +1,21 @@
+canvas-box {
+	display: flex;
+	flex-direction: column;
+}
+
+canvas-box .body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 4px 0 8px;
+}
+
+.canvas-status {
+	font-size: 0.9em;
+	opacity: 0.85;
+
+	&.is-error {
+		color: var(--accent-red, #c00);
+		opacity: 1;
+	}
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect width="1200" height="900" fill="#ffffff"/>
+  <g font-size="34" font-weight="700" fill="#1e2430"><text x="24" y="52">A</text><text x="624" y="52">B</text><text x="24" y="482">C</text><text x="624" y="482">D</text></g>
+  <rect x="60" y="30" width="520" height="390" rx="6" fill="#f7f9fc" stroke="#dde3ec"/>
+  <g stroke="#4a5363" stroke-width="2"><path d="M110 380V70M110 380h440"/></g>
+  <g fill="#7fb9e6"><rect x="150" y="250" width="60" height="130"/><rect x="250" y="190" width="60" height="190"/><rect x="350" y="140" width="60" height="240"/><rect x="450" y="210" width="60" height="170"/></g>
+  <text x="330" y="410" font-size="14" fill="#4a5363" text-anchor="middle">条件</text>
+  <rect x="660" y="30" width="520" height="390" rx="6" fill="#f7f9fc" stroke="#dde3ec"/>
+  <g stroke="#4a5363" stroke-width="2"><path d="M710 380V70M710 380h440"/></g>
+  <path d="M730 350C820 330 880 250 960 200S1100 110 1140 90" fill="none" stroke="#ff8f45" stroke-width="4"/>
+  <g fill="#b7c96a"><circle cx="760" cy="330" r="7"/><circle cx="820" cy="300" r="7"/><circle cx="880" cy="260" r="7"/><circle cx="950" cy="215" r="7"/><circle cx="1010" cy="170" r="7"/><circle cx="1080" cy="120" r="7"/></g>
+  <rect x="60" y="460" width="520" height="390" rx="6" fill="#f3ecfa" stroke="#dde3ec"/><text x="320" y="660" font-size="16" fill="#6e4a9e" text-anchor="middle">显微图像 / 示意图</text>
+  <rect x="660" y="460" width="520" height="390" rx="6" fill="#fcf4d9" stroke="#dde3ec"/><text x="920" y="660" font-size="16" fill="#7f5f00" text-anchor="middle">热图 / 网络图</text>
+  <text x="24" y="884" font-size="14" fill="#636c7c">图 1. (A) …；(B) …；(C) …；(D) …。误差线表示 SEM，* p &lt; .05。</text>
+</svg>

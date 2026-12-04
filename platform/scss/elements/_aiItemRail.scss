@@ -1,0 +1,96 @@
+ai-item-rail {
+	display: flex;
+	flex-direction: column;
+	background: var(--material-sidepane);
+	// The app's face, not message-box: that is the system font, and it put
+	// every answer here in PingFang whatever 中文字体 was set to
+	font-family: var(--af-font-body);
+	min-height: 0;
+
+	&[hidden] {
+		display: none;
+	}
+
+	.ai-item-rail-inner {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-height: 0;
+		min-width: 0;
+		height: 100%;
+	}
+
+	.ai-item-rail-header {
+		flex-shrink: 0;
+		padding: 8px 12px 4px;
+		font-weight: 600;
+		color: var(--af-ink-soft);
+	}
+
+	.ai-item-rail-body {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-height: 0;
+		// Open figures or provenance push the rail into a scroll; they
+		// never squeeze the chat into a strip that spills over them
+		overflow-x: hidden;
+		overflow-y: auto;
+		padding: 0 4px 8px;
+
+		& > ai-figures-box,
+		& > ai-provenance-box {
+			flex-shrink: 0;
+		}
+	}
+
+	ai-insights-box {
+		flex-shrink: 0;
+		max-height: 45%;
+		overflow: auto;
+	}
+
+	ai-chat-box {
+		flex: 1 1 0;
+		// Room for the frog, the starter questions and the composer; the
+		// conversation itself scrolls inside, so nothing paints past the box
+		min-height: 360px;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+
+		& > collapsible-section {
+			flex: 1;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+		}
+
+		& > collapsible-section > .body {
+			flex: 1;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+		}
+
+		// Prefer remaining rail height over the standalone item-pane cap
+		.ai-chat-messages {
+			flex: 1;
+			min-height: 0;
+			max-height: none;
+
+			// An empty conversation is the frog and the starter questions,
+			// read top-down -- not a frog floating mid-pane over a blank
+			// -- and when the box is short, they scroll above the composer
+			// rather than push it out of sight
+			&.empty {
+				flex: 0 1 auto;
+				overflow-y: auto;
+			}
+		}
+
+		.ai-chat-composer {
+			margin-top: auto;
+		}
+	}
+}

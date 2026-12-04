@@ -1,0 +1,1 @@
+../../../../../../../../../features/produce/artifacts/adapters/canvas.js

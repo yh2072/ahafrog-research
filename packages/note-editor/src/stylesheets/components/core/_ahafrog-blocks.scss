@@ -1,0 +1,471 @@
+// Track 1 · T1-01 … T1-08 -- 正文块的 AFFiNE Page 模式外观，落在 Ahafrog 调色上。
+//
+// 这份文件只做样式，不碰 schema、不碰节点定义：笔记存的仍是同一份 HTML，
+// 官方 Zotero 打开时仍然可读可编辑（PORTING-TABLE 的硬约束）。
+//
+// 刻意不改 _core.scss 本身 -- note-editor 是 submodule，要能跟上游合并。
+// 选择器与上游同形、在 main.scss 里后导入，靠顺序覆盖，冲突面为零。
+//
+// 尺寸一律用 em：--font-size 由 Zotero 宿主注入（用户可在偏好里调笔记字号），
+// 写死 px 会让那个设置失效。
+
+.primary-editor {
+	color: var(--af-ink);
+	// AFFiNE 的正文行高，比 Zotero 默认的松，长笔记更好扫读
+	line-height: 1.6;
+
+	//
+	// T1-01 · 段落与标题
+	//
+
+	p {
+		margin: 0 0 8px;      // --affine-paragraph-space
+		line-height: 1.6;
+		color: var(--af-ink);
+	}
+
+	// 块的最后一段不要拖出多余的下边距，否则嵌在 callout / 表格里会显得虚胖
+	li > p:last-child,
+	blockquote > p:last-child,
+	td > p:last-child,
+	th > p:last-child {
+		margin-bottom: 0;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		color: var(--af-ink);
+		font-family: var(--af-font-display);
+		letter-spacing: -.02em;
+		// AFFiNE 的 calc(1em + 8px)：标题越大行距占比越小，视觉上更紧凑
+		line-height: calc(1em + 6px);
+		margin-bottom: 10px;
+	}
+
+	h1 {
+		font-size: 1.75em;
+		font-weight: 700;
+		margin-top: 18px;
+	}
+
+	h2 {
+		font-size: 1.5em;
+		font-weight: 600;
+		margin-top: 14px;
+	}
+
+	h3 {
+		font-size: 1.25em;
+		font-weight: 600;
+		margin-top: 12px;
+	}
+
+	h4 {
+		font-size: 1.125em;
+		font-weight: 600;
+		letter-spacing: -.015em;
+		margin-top: 12px;
+	}
+
+	h5 {
+		font-size: 1em;
+		font-weight: 600;
+		letter-spacing: -.015em;
+		margin-top: 12px;
+	}
+
+	h6 {
+		font-size: .9375em;
+		font-weight: 600;
+		letter-spacing: -.015em;
+		margin-top: 12px;
+		color: var(--af-ink-soft);
+	}
+
+	// 文档首块不该被 margin-top 推离顶边
+	& > :first-child {
+		margin-top: 0;
+	}
+
+	//
+	// T1-02 · 列表
+	//
+
+	ul, ol {
+		padding-left: 1.75rem;
+		margin: 0 0 8px;
+
+		li {
+			line-height: 1.6;
+		}
+
+		// 嵌套列表贴着父项，避免每层都叠一次段落间距
+		ul, ol {
+			margin-bottom: 0;
+		}
+	}
+
+	li::marker {
+		// AFFiNE 用主题色画列表前缀。这里用深一档的叶绿（green-400），
+		// 浅色下 green-300 压在奶油底上对比不足。
+		color: var(--af-accent-hover);
+		font-weight: 600;
+	}
+
+	// 层级用不同符号区分 -- 与 AFFiNE 的 •/◦/▪ 循环一致
+	ul { list-style-type: disc; }
+	ul ul { list-style-type: circle; }
+	ul ul ul { list-style-type: square; }
+
+	ol { list-style-type: decimal; }
+	ol ol { list-style-type: lower-alpha; }
+	ol ol ol { list-style-type: lower-roman; }
+
+	//
+	// T1-03 · 分隔线
+	//
+
+	hr {
+		height: 0;
+		background: none;
+		border: 0;
+		border-top: 1px solid var(--af-divider);
+		margin: 18px 0;
+
+		&.ProseMirror-selectednode {
+			border-top-color: var(--af-focus);
+			background: none;
+		}
+	}
+
+	//
+	// T1-08 · 引用与行内标记
+	//
+
+	// 注意：callout 装饰同样落在 blockquote 上（见 _block-decorations.scss），
+	// 那边会把这里的左边框覆盖掉，两者不会打架。
+	blockquote {
+		margin: 12px 0;
+		padding: 2px 0 2px 17px;
+		border-left: 2px solid var(--af-quote);
+		border-radius: 0;
+		color: var(--af-ink-soft);
+	}
+
+	a {
+		color: var(--af-link);
+		text-decoration-color: color-mix(in srgb, var(--af-link) 40%, transparent);
+		text-underline-offset: 2px;
+		transition: text-decoration-color var(--af-duration-quick) var(--af-ease-soft);
+
+		&:hover {
+			text-decoration-color: var(--af-link);
+		}
+	}
+
+	p code, li code, td code, th code, h1 code, h2 code, h3 code, h4 code, h5 code, h6 code {
+		padding: 1px 4px 2px;
+		border-radius: 4px;
+		border: 1px solid var(--af-border);
+		background: var(--af-code-bg);
+		color: var(--af-ink);
+		font-size: .875em;
+	}
+
+	//
+	// T1-06 · 代码块（配色在 _code-highlight.scss）
+	//
+
+	pre {
+		margin: 12px 0;
+		// AFFiNE code 块约 20px 横向内边距、更大圆角；纵向略收一点（无语言条）
+		padding: 16px 18px;
+		border: 1px solid var(--af-border);
+		border-radius: 10px;
+		background: var(--af-code-bg);
+		color: var(--af-ink);
+		font-size: .875em;
+		line-height: 1.6;
+		overflow-x: auto;
+
+		code {
+			padding: 0;
+			border: 0;
+			background: none;
+			font-size: inherit;
+		}
+	}
+
+	//
+	// T1-07 · 表格
+	//
+
+	.tableWrapper {
+		position: relative;
+		margin: 12px 0;
+		overflow-x: auto;
+
+		> table {
+			border: 1px solid var(--af-border-strong);
+			border-top: 1px solid var(--af-border-strong);
+			border-radius: var(--af-radius-sm);
+			// 圆角要生效就不能用 collapse，改用 separate + 零间距
+			border-collapse: separate;
+			border-spacing: 0;
+			overflow: hidden;
+			width: 100%;
+
+			td, th {
+				border: 0;
+				border-top: 1px solid var(--af-border-strong);
+				border-left: 1px solid var(--af-border-strong);
+				padding: 6px 10px;
+				color: var(--af-ink);
+				transition: background-color var(--af-duration-quick) var(--af-ease-soft);
+
+				&:first-child {
+					border-left: 0;
+				}
+			}
+
+			tr:first-child > td,
+			tr:first-child > th {
+				border-top: 0;
+			}
+
+			th {
+				background: var(--af-surface-sunken);
+				font-weight: 600;
+			}
+
+			.selectedCell {
+				background-color: color-mix(in srgb, var(--af-selection) 55%, transparent);
+			}
+
+			.selectedCell:after {
+				background-color: var(--af-selection);
+			}
+		}
+	}
+
+	//
+	// T1-04 · 图片（只动选中/悬停的外观，data-annotation 等属性一律不碰）
+	//
+
+	.regular-image .resized-wrapper .image,
+	.external-image .resized-wrapper {
+		border-radius: var(--af-radius-sm);
+		transition: outline-color var(--af-duration-quick) var(--af-ease-soft);
+	}
+
+	// 缩放手柄的定位基准是 .resized-wrapper（宽度随图片变的那一层），
+	// 不是外面撑满一行的 .regular-image
+	.regular-image .resized-wrapper {
+		position: relative;
+	}
+
+	// 选中框覆盖整张图；平时完全不存在于命中测试里
+	.image-resizer {
+		position: absolute;
+		// 写成四边而不是 inset 简写 —— package.json 的 browserslist 声明到 ff 60.9，
+		// 而 inset 要 ff 66+，autoprefixer 也不会替它兜底
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		display: none;
+		border: 2px solid var(--af-focus);
+		border-radius: var(--af-radius-sm);
+		box-sizing: border-box;
+		pointer-events: none;
+	}
+
+	// 只有"选中且可编辑"才出现 —— resizable 由 selectNode() 按 view.editable 打
+	.regular-image.selected .image-resizer {
+		display: block;
+	}
+
+	.image-resize-handle {
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--af-surface-raised);
+		border: 2px solid var(--af-focus);
+		box-sizing: border-box;
+		display: none;
+		box-shadow: var(--af-shadow-press);
+
+		&.top-left { left: 0; top: 0; transform: translate(-50%, -50%); cursor: nwse-resize; }
+		&.top-right { right: 0; top: 0; transform: translate(50%, -50%); cursor: nesw-resize; }
+		&.bottom-left { left: 0; bottom: 0; transform: translate(-50%, 50%); cursor: nesw-resize; }
+		&.bottom-right { right: 0; bottom: 0; transform: translate(50%, 50%); cursor: nwse-resize; }
+	}
+
+	.regular-image.selected.resizable .image-resize-handle {
+		display: block;
+		// 手柄要吃事件，但外层覆盖层不吃 —— 否则点图片本身就选不中了
+		pointer-events: auto;
+	}
+
+	.regular-image .resized-wrapper .image {
+		outline: 1px solid var(--af-border);
+
+		&.annotation:hover {
+			outline-color: var(--af-accent-hover);
+		}
+	}
+
+	.external-image .resized-wrapper {
+		border-color: var(--af-border);
+		background: var(--af-surface-sunken);
+	}
+
+	.import-placeholder-image .image {
+		border-radius: var(--af-radius-sm);
+		background-color: var(--af-surface-sunken);
+	}
+
+	//
+	// 选中态 / 检索命中 / 引文
+	//
+
+	.ProseMirror-selectednode {
+		background-color: var(--af-surface-accent);
+		border-radius: var(--af-radius-sm);
+	}
+
+	.citation {
+		border-radius: 4px;
+
+		&.selected, &:hover {
+			background-color: var(--af-surface-accent);
+		}
+
+		&.ProseMirror-selectednode {
+			background-color: var(--af-surface-accent);
+		}
+	}
+
+	.empty-node::before {
+		color: var(--af-ink-faint);
+	}
+
+	// 检索命中的底色用品牌填充色。注意 --af-warning / --af-secondary 在明暗两套
+	// token 里取值相同（它们本来就是恒定浅色的填充），所以文字必须锁死深色 --
+	// 用 --af-ink 会在深色主题下变成近白，白字压浅桃色就读不出来了。
+	// --af-accent-ink 的语义正是"压在品牌色上的墨"，两套主题下都是深色。
+	.find {
+		// 原来是纯 yellow，在奶油底上太扎眼；换成设计系统的蜜桃色
+		background-color: var(--af-warning);
+		color: var(--af-accent-ink);
+		border-radius: 3px;
+	}
+
+	.find-selected {
+		background-color: var(--af-secondary);
+		color: var(--af-accent-ink);
+	}
+}
+
+//
+// T1-05 · 数学（保留 KaTeX 节点，只借 latex 块的编辑手感）
+//
+
+math-display {
+	margin-block: 12px;
+	padding: 10px 18px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	transition: background-color var(--af-duration-quick) var(--af-ease-soft),
+	            border-color var(--af-duration-quick) var(--af-ease-soft);
+
+	&:hover {
+		background: var(--af-hover);
+	}
+
+	&.ProseMirror-selectednode,
+	&:focus-within {
+		background: var(--af-surface-accent);
+		border-color: var(--af-border);
+	}
+}
+
+math-inline {
+	border-radius: 4px;
+	padding: 0 2px;
+	transition: background-color var(--af-duration-quick) var(--af-ease-soft);
+
+	&:hover {
+		background: var(--af-hover);
+	}
+
+	&:focus-within {
+		background: var(--af-surface-accent);
+	}
+}
+
+.math-node .math-src {
+	color: var(--af-ink-soft);
+	font-family: var(--af-font-display);
+}
+
+.math-node.empty-math .math-render::before {
+	color: var(--af-ink-faint);
+}
+
+.math-node .math-render.parse-error::before {
+	color: var(--af-danger);
+}
+
+// prosemirror-dropcursor -- 拖放落点的指示线走强调色，跟拖拽手柄是同一套语言
+.prosemirror-dropcursor-block,
+.prosemirror-dropcursor-inline {
+	background-color: var(--af-accent-hover) !important;
+	border-radius: 1px;
+}
+
+.ProseMirror-gapcursor:after {
+	border-top-color: var(--af-accent-hover);
+}
+
+// Table add controls mount on .relative-container (not inside nodeView DOM)
+// so ProseMirror's MutationObserver does not fight button insertion.
+.relative-container {
+	.table-add-row,
+	.table-add-column {
+		position: absolute;
+		z-index: 3;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 2px;
+		background: var(--af-hover);
+		color: var(--af-ink-soft);
+		font: inherit;
+		font-size: 14px;
+		line-height: 1;
+		cursor: pointer;
+		opacity: .4;
+		transition: opacity .2s ease-in-out,
+		            background-color .2s ease-in-out,
+		            color .2s ease-in-out;
+
+		&:hover,
+		&:focus-visible {
+			opacity: 1;
+			background: var(--af-surface-accent);
+			color: var(--af-ink);
+		}
+	}
+
+	.table-add-row {
+		height: 16px;
+	}
+
+	.table-add-column {
+		width: 16px;
+	}
+}

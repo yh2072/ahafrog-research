@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "ahafrog",
+  "name": "ahafrog 2.0",
+  "category": "Science & Learning",
+  "description": "Soft springtime pastel design system for learning and scientific discovery — cream paper, olive ink, leaf-green actions.",
+  "source": {
+    "type": "bundled",
+    "origin": "ahafrog brand design system (tokens + components + guidelines)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "styles.css",
+    "components": "components/display/display.card.html"
+  },
+  "usage": "USAGE-science.md",
+  "importMode": "normalized",
+  "craft": {
+    "applies": [],
+    "suggested": [
+      "color",
+      "typography",
+      "accessibility-baseline",
+      "figure-integrity",
+      "scientific-visual"
+    ],
+    "exemptions": []
+  },
+  "preview": {
+    "dir": "guidelines",
+    "pages": [
+      {
+        "path": "guidelines/colors-greens.html",
+        "role": "colors",
+        "title": "Greens"
+      },
+      {
+        "path": "guidelines/type-display.html",
+        "role": "typography",
+        "title": "Display"
+      },
+      {
+        "path": "guidelines/spacing.html",
+        "role": "spacing",
+        "title": "Spacing"
+      }
+    ]
+  }
+}

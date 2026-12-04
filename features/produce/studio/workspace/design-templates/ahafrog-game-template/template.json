@@ -1,0 +1,65 @@
+{
+  "slug": "ahafrog-game-template",
+  "name": "AhaFrog Game Template",
+  "kind": "interactive-micro-lesson",
+  "tagline": "Fully interactive game-based micro-lesson on a cream-paper poster art system — every slide operates one topic-system (switches, sliders, live charts) and teaches from cause → effect. Base template for game-genre variants (racing, card, roguelike, rpg, …).",
+  "variants": [
+    "ahafrog-game-template-racing",
+    "ahafrog-game-template-card",
+    "ahafrog-game-template-roguelike",
+    "ahafrog-game-template-rpg"
+  ],
+  "mood": [
+    "interactive",
+    "educational",
+    "playful",
+    "design-led",
+    "confident"
+  ],
+  "occasion": [
+    "interactive lesson",
+    "science simulation",
+    "concept explainer",
+    "classroom micro-lesson",
+    "self-study courseware"
+  ],
+  "tone": [
+    "graphic",
+    "expressive",
+    "hands-on"
+  ],
+  "formality": "medium",
+  "density": "medium-high",
+  "palette": {
+    "cream": "#EFE9D9",
+    "cream_2": "#E4DCC4",
+    "green": "#1F8A4C",
+    "pink": "#F06CA8",
+    "orange": "#E85A1F",
+    "yellow": "#F5C518",
+    "ink": "#0F0F0F",
+    "description": "warm cream paper background with a saturated multi-accent palette (forest green, hot pink, orange, mustard yellow) on ink-black structure"
+  },
+  "typography": {
+    "display": "Archivo Black",
+    "display_cjk": "Noto Sans SC 900",
+    "body": "Space Grotesk",
+    "mono": "JetBrains Mono",
+    "style": "ultra-heavy poster sans + clean grotesk + technical mono; heavy CJK fallback for Chinese headings"
+  },
+  "scheme": "light",
+  "learning": {
+    "mechanism": "operate a system, learn from cause → effect (not answer-keys)",
+    "every_slide_interactive": true,
+    "free_play_simulation_slide": 2,
+    "ctx_contract": ["ctx.success(msg, characterKey)", "ctx.mistake(msg)", "ctx.toast(msg)"],
+    "generalizable_to": "any learning or science topic (physics, chemistry, biology/ecology, statistics, CS, medicine, economics, history methods, earth science)",
+    "demo_topic": "物理 / 电学 — 欧姆定律与电路 (Ohm's Law & circuits), zh-CN learner UI; all data are teaching illustrations"
+  },
+  "best_for": "Any concept with an underlying system — a relationship, dynamic, or trade-off — the learner grasps better by operating it than by reading it. Also a strong, confident pick when the teacher wants to lead with taste.",
+  "avoid_for": "Purely declarative reference material with no operable system, or contexts that demand institutional restraint — the saturated multi-accent palette reads as expressive, not formal.",
+  "slide_count": 8,
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End); in-slide controls use mouse/keyboard and do not disturb deck navigation",
+  "source": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/creative-mode",
+  "renamed_from": "html-ppt-zhangzara-creative-mode"
+}

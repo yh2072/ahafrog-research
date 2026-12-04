@@ -1,0 +1,47 @@
+{
+  "slug": "interactive-learn-block-frame",
+  "name": "Block Frame · Claim–Evidence Match",
+  "tagline": "Neobrutalist block skin for claim-to-evidence pairing games.",
+  "mood": [
+    "bold",
+    "playful",
+    "graphic",
+    "high-contrast"
+  ],
+  "occasion": [
+    "journal club prep",
+    "classroom",
+    "self-study",
+    "interactive learning",
+    "research methods",
+    "knowledge visualization",
+    "methods workshop"
+  ],
+  "tone": [
+    "direct",
+    "confident",
+    "editorial",
+    "youthful"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "palette": {
+    "ink": "#111111",
+    "pink": "#FF8FAB",
+    "lime": "#C6F16D",
+    "sky": "#7DD3FC",
+    "paper": "#FFFDF5",
+    "description": "thick black borders, flat color blocks, neobrutalist shadow offsets"
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "body": "IBM Plex Sans",
+    "style": "geometric grotesk headlines with readable sans body"
+  },
+  "scheme": "light",
+  "best_for": "Interactive learning PPT, knowledge visualization deck, game-based learning slides — claim–evidence match game embedded in full BlockFrame neobrutalist multi-slide deck.",
+  "avoid_for": "Ultra-formal institutional decks that require muted corporate restraint without bold graphic energy.",
+  "slide_count": 10,
+  "navigation": "multi-slide deck (arrow buttons, keyboard) + click-to-match game on chart slide",
+  "source": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/block-frame"
+}

@@ -1,0 +1,630 @@
+// Studio landing — full-width two-pane workspace:
+//   left create rail (pinned footer) + right stage (empty-state hero <-> gallery).
+// The rail owns a fixed column; the stage fills the rest and is always present
+// (its empty state is an invitation, not blank space).
+// Artifact-stage chrome (the iframe view) lives in _studioPane.scss.
+
+// The host element itself. A tab's content box does not stretch a custom
+// element on its own, so without this rule the workspace shrink-wraps its
+// rail and leaves the rest of the tab blank.
+studio-workspace {
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+}
+
+.studio-workspace {
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	width: 100%;
+	background: #f3f1eb;
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+	// Inherited by every scroller inside studio (rail, stage, chat log)
+	scrollbar-color: #cdc5b4 transparent;
+}
+
+.studio-workspace-landing[hidden],
+.studio-workspace-stage[hidden] {
+	display: none !important;
+}
+
+// —— The rail ——
+// The project, what has been made in it, and the box you talk to it in. It is
+// narrow on purpose: the canvas is the work, this is the conversation beside
+// it. It used to be a create form -- output type, skill, design system, a big
+// create button -- which put a questionnaire where the conversation belongs.
+.studio-workspace-landing {
+	flex: 0 0 272px;
+	max-width: 40%;
+	min-height: 0;
+	display: flex;
+	overflow: hidden;
+	border-inline-end: 1px solid #ddd6c8;
+	background: #fffdf8;
+}
+
+.studio-landing-inner {
+	box-sizing: border-box;
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+}
+
+.studio-create {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+}
+
+.studio-create-brand {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 14px 16px 10px;
+}
+
+.studio-create-item {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--af-ink);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// —— The composer ——
+// One card pinned to the bottom of the rail: a design-system chip, the brief,
+// and the row that sends it.
+.studio-composer {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 12px 12px;
+	padding: 10px;
+	border: 1px solid #ddd6c8;
+	border-radius: 14px;
+	background: #fff;
+}
+
+.studio-composer-top {
+	display: flex;
+	min-width: 0;
+}
+
+.studio-chip {
+	appearance: none;
+	-moz-appearance: none;
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: 26px;
+	padding-block: 3px;
+	padding-inline: 9px 22px;
+	border: 1px solid #e4ded1;
+	border-radius: 999px;
+	background-color: #fff;
+	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%238a9380' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	background-size: 8px 5px;
+	color: #6a7360;
+	font: inherit;
+	font-size: 12px;
+	font-weight: 650;
+	text-overflow: ellipsis;
+	cursor: pointer;
+
+	&:hover {
+		border-color: #cdc5b4;
+		color: var(--af-ink);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 3px rgba(54, 201, 209, 0.35);
+	}
+}
+
+.studio-composer-brief {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 66px;
+	max-height: 180px;
+	border: 0;
+	background: transparent;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.5;
+	resize: vertical;
+
+	&::placeholder {
+		color: #a7ad9e;
+	}
+
+	&:focus-visible {
+		outline: none;
+	}
+}
+
+// Chips wrap rather than shrink. A rail this narrow cannot fit four controls
+// on one line, and "Swi⋯" / "sli⋯" tells nobody which skill is selected.
+.studio-composer-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.studio-composer-row .studio-workspace-skill {
+	flex: 1 1 140px;
+	min-width: 120px;
+}
+
+.studio-composer-row .studio-mode-tabs {
+	flex: 0 1 auto;
+	min-width: 86px;
+}
+
+.studio-composer-row .studio-workspace-generate {
+	margin-inline-start: auto;
+}
+
+// "+": what the composer does not need on screen -- framework, craft pack,
+// prompt template. A sheet over the rail, not another column of fields.
+.studio-composer-more {
+	position: relative;
+	flex: 0 0 auto;
+
+	summary {
+		list-style: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 26px;
+		padding: 0;
+		background-image: none;
+		font-size: 15px;
+		line-height: 1;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+	}
+}
+
+.studio-composer-sheet {
+	position: absolute;
+	bottom: calc(100% + 8px);
+	inset-inline-start: 0;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: max(224px, 100%);
+	padding: 12px;
+	border: 1px solid #ddd6c8;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 12px 28px rgba(31, 36, 28, 0.14);
+}
+
+.studio-field-label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #8a9380;
+}
+
+.studio-composer-sheet select {
+	appearance: none;
+	-moz-appearance: none;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 30px;
+	margin-block-end: 6px;
+	padding: 5px 9px;
+	border: 1px solid #ddd6c8;
+	border-radius: var(--af-radius-sm);
+	background: #fff;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12.5px;
+}
+
+.studio-workspace-generate {
+	flex: 0 0 auto;
+	min-height: 28px;
+	padding: 5px 14px;
+	border: none;
+	border-radius: 999px;
+	background: var(--af-accent);
+	color: #2f3628;
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 120ms ease, filter 120ms ease;
+
+	&:hover:not(:disabled) {
+		background: var(--af-accent-hover);
+		filter: brightness(0.97);
+	}
+
+	&:disabled {
+		opacity: 0.55;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 3px rgba(54, 201, 209, 0.35);
+	}
+}
+
+.studio-workspace-cancel {
+	flex: 0 0 auto;
+	min-height: 28px;
+	padding: 5px 12px;
+	border: 1px solid #ddd6c8;
+	border-radius: 999px;
+	background: #fff;
+	color: #6a7360;
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 650;
+	cursor: pointer;
+
+	&[hidden] {
+		display: none !important;
+	}
+
+	&:hover {
+		background: #f3f1eb;
+	}
+}
+
+.studio-workspace-status {
+	padding: 7px 9px;
+	border-radius: var(--af-radius-md);
+	background: #eef7e4;
+	border: 1px solid #d3edc5;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--af-ink);
+
+	&[hidden] {
+		display: none !important;
+	}
+
+	&.is-error {
+		background: #fee3ec;
+		border-color: #f9b2bc;
+	}
+}
+
+.studio-create-foot {
+	font-size: 11px;
+	line-height: 1.4;
+	color: #a7ad9e;
+}
+
+// —— Stage: gallery header ——
+.studio-gallery {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	padding: 18px 24px 24px;
+}
+
+.studio-gallery-count {
+	flex: 0 0 auto;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: #8a9380;
+}
+
+// —— The rail's empty state ——
+// One card saying where creations land. The stage's own empty card is the
+// invitation; this used to repeat it with capability tiles and "what Academic
+// Design makes" copy, which named a surface this is not.
+.studio-workspace-landing.has-artifacts .studio-empty {
+	display: none;
+}
+
+.studio-workspace-landing:not(.has-artifacts) .studio-workspace-landing:not(.has-artifacts) .studio-workspace-list {
+	display: none;
+}
+
+// —— Gallery grid (shown once artifacts exist) ——
+.studio-workspace-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 18px;
+	align-content: start;
+	padding-top: 26px;
+}
+
+.studio-gallery-card {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	border: 1px solid #ddd6c8;
+	border-radius: var(--af-radius-md);
+	background: #fffdf8;
+	text-align: start;
+	cursor: pointer;
+	overflow: hidden;
+	font: inherit;
+	color: inherit;
+	transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+
+	&:hover {
+		border-color: var(--af-accent);
+		background: #fff;
+		box-shadow: 0 6px 18px rgba(65, 75, 54, 0.08);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 3px rgba(54, 201, 209, 0.35);
+	}
+}
+
+.studio-gallery-card-thumb {
+	aspect-ratio: 16 / 9;
+	background: linear-gradient(160deg, #eef7e4 0%, #f7f4ec 100%);
+	border-block-end: 1px solid #eee6d8;
+
+	&.has-snippet {
+		display: flex;
+		align-items: flex-end;
+		box-sizing: border-box;
+		padding: 12px 14px;
+		background: #fffdf8;
+		font-size: 12px;
+		font-weight: 650;
+		line-height: 1.35;
+		color: #5c6650;
+		overflow: hidden;
+	}
+}
+
+.studio-gallery-card-meta {
+	padding: 12px 14px 14px;
+}
+
+.studio-gallery-card-title {
+	font-family: var(--af-font-display);
+	font-size: 14px;
+	font-weight: 700;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.studio-gallery-card-sub {
+	margin-top: 3px;
+	font-size: 11px;
+	color: #8a9380;
+}
+
+// —— Artifact stage ——
+.studio-workspace-stage {
+	min-height: 0;
+	min-width: 0;
+	width: 100%;
+	background: var(--af-surface);
+}
+
+.studio-workspace-stage-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px;
+	border-block-end: 1px solid #ddd6c8;
+	background: #fffdf8;
+}
+
+.studio-workspace-back {
+	min-height: 32px;
+	padding: 6px 14px;
+	border: 1px solid #ddd6c8;
+	border-radius: var(--af-radius-sm);
+	background: #fff;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 650;
+	cursor: pointer;
+
+	&:hover {
+		background: #f3f1eb;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 3px rgba(54, 201, 209, 0.35);
+	}
+}
+
+.studio-workspace-stage-body {
+	min-height: 0;
+	min-width: 0;
+}
+
+// —— The canvas ——
+// Always on screen. A session replaces what it holds; nothing hides the rail.
+.studio-workspace-stage {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	min-width: 0;
+	background: var(--af-surface);
+}
+
+.studio-stage-title {
+	font-family: var(--af-font-display);
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--af-ink);
+	text-transform: lowercase;
+}
+
+.studio-stage-tools {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-inline-start: auto;
+}
+
+.studio-stage-tool {
+	min-height: 28px;
+	padding: 5px 11px;
+	border: 0;
+	border-radius: var(--af-radius-sm);
+	background: transparent;
+	color: #6a7360;
+	font: inherit;
+	font-size: 12.5px;
+	font-weight: 650;
+	cursor: pointer;
+
+	&:hover {
+		background: #f3f1eb;
+		color: var(--af-ink);
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// The squared paper the work sits on. A background-image grid rather than a
+// drawn one: it costs no nodes and never scrolls out of step with the stage.
+.studio-stage-canvas {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	min-width: 0;
+	display: flex;
+	background-color: #fff;
+	background-image:
+		linear-gradient(to right, #e7eaf0 1px, transparent 1px),
+		linear-gradient(to bottom, #e7eaf0 1px, transparent 1px);
+	background-size: 28px 28px;
+}
+
+.studio-stage-empty {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.studio-stage-empty-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 18px;
+	padding: 30px 42px;
+	border-radius: var(--af-radius-md);
+	background: #fff;
+	box-shadow: 0 10px 34px rgb(31 35 40 / 10%);
+	pointer-events: auto;
+}
+
+.studio-stage-empty-title {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--af-ink);
+}
+
+.studio-stage-empty-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.studio-stage-make {
+	min-height: 34px;
+	padding: 8px 16px;
+	border: 1px solid #ddd6c8;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 650;
+	cursor: pointer;
+
+	&:hover {
+		background: #f3f1eb;
+	}
+
+	&.is-primary {
+		border-color: transparent;
+		background: var(--af-accent, #f2749a);
+		color: #fff;
+	}
+
+	&.is-primary:hover {
+		filter: brightness(0.96);
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.studio-stage-drop {
+	flex: 0 0 auto;
+	padding: 14px 22px 18px;
+	border-block-start: 1px solid #ddd6c8;
+	background: #fffdf8;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.studio-stage-drop-title {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #8a9180;
+}
+
+.studio-stage-drop-body {
+	margin-top: 4px;
+	font-size: 12.5px;
+	color: #6a7360;
+}

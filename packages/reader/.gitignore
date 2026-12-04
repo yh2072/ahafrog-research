@@ -1,0 +1,15 @@
+.*
+!.gitignore
+!.editorconfig
+!.zotero-locale-commit
+/node_modules/
+/build/
+/locales/
+
+# epubjs/epub.js is a dependency of this package (package.json: "epubjs":
+# "file:epubjs/epub.js"), and upstream it is a submodule -- a repository of its
+# own, with its own ignore rules. Flattened into this tree it falls under the
+# `.*` above instead, which silently dropped the nine dotfiles upstream tracks,
+# .babelrc.json and .eslintrc.js among them. Its own .gitignore still keeps its
+# node_modules out.
+!epubjs/epub.js/.*

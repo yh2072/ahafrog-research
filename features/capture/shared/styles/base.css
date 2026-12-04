@@ -1,0 +1,54 @@
+/* Shared capture host shell. Editor visuals come from theme/* bridge CSS. */
+
+:root {
+	font-family: var(--af-font-body, ui-rounded, system-ui, sans-serif);
+	color: var(--af-ink, #414b36);
+	background: var(--af-surface, #fffdf8);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+.sk-line {
+	height: 14px;
+	border-radius: 7px;
+	background: linear-gradient(90deg,
+		var(--af-surface-sunken, #fff1df) 25%,
+		var(--af-surface-raised, #fff) 50%,
+		var(--af-surface-sunken, #fff1df) 75%);
+	background-size: 200% 100%;
+	animation: sk-shimmer 1.4s ease infinite;
+}
+
+.sk-title { height: 28px; width: 45%; }
+.sk-short { width: 60%; }
+
+@keyframes sk-shimmer {
+	from { background-position: 200% 0; }
+	to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sk-line { animation: none; }
+}
+
+.banner-dismiss {
+	position: absolute;
+	inset-inline-end: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0.8;
+	padding: 4px 8px;
+}

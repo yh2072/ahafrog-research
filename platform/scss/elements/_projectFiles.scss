@@ -1,0 +1,183 @@
+// The project files pane under the library's item list (projectFilesPane.js):
+// a breadcrumb over the folder that follows the selection, and its files.
+// Colour comes only from --af-* tokens, like the home screen.
+
+#zotero-project-files-container {
+	min-height: 60px;
+	border-top: 1px solid var(--af-line);
+	background: var(--af-surface);
+}
+
+ahafrog-project-files {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.af-files {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	font-size: var(--af-fs-sm);
+	color: var(--af-ink);
+}
+
+.af-files-head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 8px;
+	border-bottom: 1px solid var(--af-line);
+	flex: none;
+}
+
+.af-files-crumbs {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.af-files-spacer {
+	flex: 1;
+}
+
+.af-files-crumb,
+.af-files-btn,
+.af-files-make {
+	appearance: none;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	padding: 2px 6px;
+	border-radius: var(--af-radius-sm);
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+
+	&:hover:not(:disabled) {
+		background: var(--af-hover);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&:disabled {
+		opacity: .4;
+	}
+}
+
+.af-files-crumb {
+	color: var(--af-ink-soft);
+
+	&[aria-current] {
+		color: var(--af-ink);
+		font-weight: var(--af-weight-strong);
+	}
+}
+
+.af-files-sep {
+	color: var(--af-ink-faint);
+}
+
+.af-files-message {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px;
+	color: var(--af-ink-soft);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-files-make {
+	color: var(--af-accent);
+}
+
+.af-files-list {
+	list-style: none;
+	margin: 0;
+	padding: 4px;
+	overflow-y: auto;
+	flex: 1;
+	min-height: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-files-row {
+	display: grid;
+	grid-template-columns: 16px minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 6px;
+	min-height: 24px;
+	padding: 0 8px;
+	border-radius: var(--af-radius-sm);
+	cursor: default;
+
+	&:hover {
+		background: var(--af-hover);
+	}
+
+	&[aria-selected="true"] {
+		background: var(--af-accent-soft);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.af-files-icon {
+	display: grid;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	color: var(--af-ink-soft);
+
+	svg {
+		width: 16px;
+		height: 16px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.af-files-row:not([data-kind="folder"]) & {
+		color: var(--af-ink-faint);
+	}
+}
+
+.af-files-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.af-files-meta {
+	color: var(--af-ink-faint);
+	white-space: nowrap;
+}
+
+.af-files-elsewhere .af-files-name {
+	font-style: italic;
+}
+
+.af-files-empty {
+	padding: 8px;
+	color: var(--af-ink-faint);
+}

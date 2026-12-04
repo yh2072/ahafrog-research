@@ -1,0 +1,132 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "example-science-evidence-board",
+  "title": "Science Evidence Board",
+  "title_i18n": {
+    "zh-CN": "科学证据板",
+    "zh-TW": "科學證據板",
+    "ja": "科学エビデンスボード",
+    "ko": "과학 증거 보드",
+    "de": "Science Evidence Board",
+    "fr": "Science Evidence Board",
+    "ru": "Science Evidence Board",
+    "es": "Science Evidence Board",
+    "pt-BR": "Science Evidence Board",
+    "it": "Science Evidence Board",
+    "vi": "Science Evidence Board",
+    "pl": "Science Evidence Board",
+    "id": "Science Evidence Board",
+    "nl": "Science Evidence Board",
+    "ar": "Science Evidence Board",
+    "tr": "Science Evidence Board",
+    "uk": "Science Evidence Board",
+    "en": "Science Evidence Board"
+  },
+  "version": "0.1.0",
+  "description": "Evidence board mapping claims to figures, methods, and confidence notes for a paper or study. Legacy \"evidence board\" triggers still match.",
+  "description_i18n": {
+    "zh-CN": "ahafrog 风格证据板：主张 / 证据 / 未决问题三栏，含置信度条。用于教学与组会讨论的视觉综合。",
+    "zh-TW": "ahafrog 風格證據板：主張 / 證據 / 未決問題三欄，含置信度條。用於教學與組會討論的視覺綜合。",
+    "ja": "ahafrog スタイルのエビデンスボード。主張・証拠・未解決の問い。",
+    "ko": "ahafrog 스타일 증거 보드. 주장·증거·미해결 질문.",
+    "de": "Visual evidence board in ahafrog styling.",
+    "fr": "Visual evidence board in ahafrog styling.",
+    "ru": "Visual evidence board in ahafrog styling.",
+    "es": "Visual evidence board in ahafrog styling.",
+    "pt-BR": "Visual evidence board in ahafrog styling.",
+    "it": "Visual evidence board in ahafrog styling.",
+    "vi": "Visual evidence board in ahafrog styling.",
+    "pl": "Visual evidence board in ahafrog styling.",
+    "id": "Visual evidence board in ahafrog styling.",
+    "nl": "Visual evidence board in ahafrog styling.",
+    "ar": "Visual evidence board in ahafrog styling.",
+    "tr": "Visual evidence board in ahafrog styling.",
+    "uk": "Visual evidence board in ahafrog styling.",
+    "en": "Evidence board mapping claims to figures, methods, and confidence notes for a paper or study. Legacy \"evidence board\" triggers still match."
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Open Design",
+    "url": "https://github.com/nexu-io"
+  },
+  "homepage": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/science-evidence-board",
+  "tags": [
+    "example",
+    "first-party",
+    "prototype",
+    "science",
+    "science-evidence-board",
+    "evidence-board",
+    "claim-evidence",
+    "science-learning",
+    "education",
+    "ahafrog"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "platform": "desktop",
+    "scenario": "science",
+    "surface": "web",
+    "preview": {
+      "type": "html",
+      "entry": "./example.html"
+    },
+    "useCase": {
+      "query": {
+        "en": "Evidence board mapping claims to figures, methods, and confidence notes for a paper or study. Legacy \"evidence board\" triggers still match.",
+        "zh-CN": "使用这个插件完成以下任务：用 ahafrog 证据板呈现「间隔提取优于集中练习」的主张，含三张证据卡和两个未决问题。"
+      },
+      "exampleOutputs": [
+        {
+          "path": "./example.html",
+          "title": "Science Evidence Board"
+        }
+      ]
+    },
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ],
+      "designSystem": {
+        "primary": true
+      },
+      "craft": [
+        "typography",
+        "color",
+        "anti-ai-slop",
+        "figure-integrity",
+        "scientific-visual"
+      ],
+      "assets": [
+        "./example.html"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}

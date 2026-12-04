@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Science Evidence Board · ahafrog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-900: #414b36; --ink-700: #5c6650; --ink-500: #7d856e;
+      --green-100: #d3edc5; --green-300: #afcf69; --green-400: #8fb14b;
+      --peach-200: #fcc190; --aqua-050: #d9f2f0; --aqua-300: #36c9d1;
+      --cream-000: #fffdf8; --cream-100: #fdf3d6; --pink-050: #fee3ec;
+      --border-soft: #f0e3d4; --surface-card: #fff;
+      --font-display: 'Quicksand', ui-rounded, system-ui, sans-serif;
+      --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
+      --radius-lg: 22px; --radius-pill: 999px;
+      --shadow-card: 0 2px 4px rgba(65,75,54,.05), 0 8px 20px rgba(65,75,54,.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--cream-000); color: var(--ink-900);
+      font: 400 15px/1.5 var(--font-body); padding: clamp(20px, 3vw, 40px);
+    }
+    header { max-width: 1100px; margin: 0 auto 20px; }
+    .eyebrow { font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
+    h1 { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 36px); margin: 8px 0 8px; }
+    .lede { color: var(--ink-700); max-width: 60ch; margin: 0; }
+    .board {
+      max-width: 1100px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start;
+    }
+    @media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+    .col h2 {
+      font-family: var(--font-display); font-size: 14px; letter-spacing: .08em;
+      text-transform: uppercase; margin: 0 0 12px; color: var(--ink-500);
+    }
+    .card {
+      background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+      padding: 16px 18px; margin-bottom: 12px;
+    }
+    .card h3 { font-family: var(--font-display); font-size: 17px; margin: 0 0 8px; line-height: 1.3; }
+    .card p { margin: 0; color: var(--ink-700); font-size: 14px; }
+    .badge {
+      display: inline-flex; padding: 3px 10px; border-radius: var(--radius-pill);
+      font-size: 11px; font-weight: 800; letter-spacing: .04em; margin-bottom: 8px;
+    }
+    .badge.fact { background: var(--green-100); color: var(--ink-900); }
+    .badge.hyp { background: var(--aqua-050); border: 1.5px dashed var(--aqua-300); color: var(--ink-700); }
+    .badge.open { background: var(--cream-100); color: var(--ink-700); }
+    .conf { margin-top: 12px; }
+    .conf label { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-500); margin-bottom: 6px; font-weight: 700; }
+    .track { height: 8px; border-radius: var(--radius-pill); background: var(--cream-100); overflow: hidden; }
+    .fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--green-300), var(--peach-200)); }
+    .source { margin-top: 10px; font-size: 12px; color: var(--ink-500); border-top: 1px dashed var(--border-soft); padding-top: 8px; }
+    footer {
+      max-width: 1100px; margin: 20px auto 0; display: flex; justify-content: space-between;
+      font-size: 13px; color: var(--ink-500);
+    }
+    .wordmark { font-family: var(--font-display); font-weight: 700; color: var(--green-400); }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Evidence board · demo</p>
+    <h1>Hippocampal ripples and predicted uncertainty</h1>
+    <p class="lede">Evidence board for Frank et al. 2026 — prestimulus ripples, cortical gamma, and precision-weighted prediction errors. Confidence bars are illustrative, not statistics.</p>
+  </header>
+
+  <div class="board">
+    <div class="col">
+      <h2>Claims</h2>
+      <article class="card">
+        <span class="badge hyp">Claim</span>
+        <h3>Prestimulus hippocampal ripples increase after unpredictable streams.</h3>
+        <p>Ripple frequency and duration rise before stimulus onset when prior context was unpredictable.</p>
+        <div class="conf">
+          <label><span>Confidence</span><span>72%</span></label>
+          <div class="track" aria-hidden="true"><div class="fill" style="width:72%"></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="badge hyp">Claim</span>
+        <h3>Ripples suppress uncertainty-linked gamma and modulate surprise responses.</h3>
+        <p>Prestimulus ripples covary with visual-cortex gamma; poststimulus prediction-error gamma shifts for surprising stimuli.</p>
+        <div class="conf">
+          <label><span>Confidence</span><span>48%</span></label>
+          <div class="track" aria-hidden="true"><div class="fill" style="width:48%"></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="col">
+      <h2>Evidence</h2>
+      <article class="card" data-od-source="">
+        <span class="badge fact">Fact · placeholder</span>
+        <h3>Human iEEG — hippocampus + visual cortex (Frank et al.)</h3>
+        <p>Intracranial LFP during visuomotor colored-shape task without explicit memory demand.</p>
+        <p class="source">Frank, D. et al. Nat. Neurosci. (2026) — s41593-026-02345-6</p>
+      </article>
+      <article class="card" data-od-source="">
+        <span class="badge fact">Fact · placeholder</span>
+        <h3>Prestimulus ripple rate × predictability</h3>
+        <p>Ripple metrics track expected information gain before sensory input arrives.</p>
+        <p class="source">Frank et al. — predictive coding / precision framing</p>
+      </article>
+      <article class="card" data-od-source="">
+        <span class="badge fact">Fact · placeholder</span>
+        <h3>Gamma-band prediction errors in fusiform gyrus</h3>
+        <p>Poststimulus gamma responses to surprising stimuli modulated by prestimulus ripple state.</p>
+        <p class="source">Frank et al. — occipital + fusiform readouts</p>
+      </article>
+    </div>
+
+    <div class="col">
+      <h2>Open questions</h2>
+      <article class="card">
+        <span class="badge open">Open</span>
+        <h3>Do ripples influence behavior without explicit memory demands?</h3>
+        <p>Frank et al. used perceptual selection — behavioral consequences of ripple modulation remain open.</p>
+      </article>
+      <article class="card">
+        <span class="badge open">Open</span>
+        <h3>Can scalp EEG proxy prestimulus precision signals?</h3>
+        <p>Intracranial coverage limits generalization — non-invasive markers need validation.</p>
+      </article>
+    </div>
+  </div>
+
+  <footer>
+    <span>Visual board · discovery loop not wired</span>
+    <span class="wordmark">ahafrog</span>
+  </footer>
+</body>
+</html>

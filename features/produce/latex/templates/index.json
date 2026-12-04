@@ -1,0 +1,133 @@
+{
+	"_comment": "LaTeX starters are our own text over publisher classes that ship with TeX Live (never bundled here; each is checked with kpsewhich at runtime and hidden when missing). A conference whose style file is not in TeX Live gets a \"fetch\" instead: its sources are listed newest first and the files are downloaded into the paper folder when the user asks, because none of NeurIPS, ICML, ICLR or ACL publishes its .sty under any licence. A starter may also carry files it is allowed to redistribute, in \"bundled\". Word starters are our own styled .docx equivalents (scripts/gen-word.mjs); publisher Word files are linked, not redistributed.",
+	"shared": ["sample.bib", "figures/example.pdf"],
+	"latex": [
+		{ "id": "neurips", "publisher": "NeurIPS", "name": "NeurIPS", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"fetch": { "venue": "neurips.cc", "family": "neurips_*", "take": ["neurips_*.sty"], "sources": [
+				{ "zip": "https://media.neurips.cc/Conferences/NeurIPS2027/Styles.zip" },
+				{ "zip": "https://media.neurips.cc/Conferences/NeurIPS2026/Styles.zip" },
+				{ "zip": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip" }
+			] },
+			"source": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
+			"official": "https://neurips.cc/Conferences/2025/CallForPapers" },
+		{ "id": "icml", "publisher": "ICML", "name": "ICML", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"fetch": { "venue": "icml.cc", "family": "icml*", "take": ["icml*.sty", "icml*.bst", "algorithm.sty", "algorithmic.sty", "fancyhdr.sty"], "sources": [
+				{ "zip": "https://media.icml.cc/Conferences/ICML2027/Styles/icml2027.zip" },
+				{ "zip": "https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip" },
+				{ "zip": "https://media.icml.cc/Conferences/ICML2025/Styles/icml2025.zip" }
+			] },
+			"source": "https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip",
+			"official": "https://icml.cc/Conferences/2026/AuthorInstructions" },
+		{ "id": "iclr", "publisher": "ICLR", "name": "ICLR", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"fetch": { "venue": "github.com/ICLR", "family": "iclr*_conference", "take": ["iclr*_conference.sty", "iclr*_conference.bst", "fancyhdr.sty", "natbib.sty"], "sources": [
+				{ "zip": "https://raw.githubusercontent.com/ICLR/Master-Template/master/iclr2028.zip" },
+				{ "zip": "https://raw.githubusercontent.com/ICLR/Master-Template/master/iclr2027.zip" },
+				{ "zip": "https://raw.githubusercontent.com/ICLR/Master-Template/master/iclr2026.zip" }
+			] },
+			"source": "https://github.com/ICLR/Master-Template",
+			"official": "https://github.com/ICLR/Master-Template" },
+		{ "id": "acl", "publisher": "*ACL", "name": "ACL · EMNLP · NAACL", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"fetch": { "venue": "github.com/acl-org", "family": "acl", "sources": [
+				{ "files": [
+					"https://raw.githubusercontent.com/acl-org/acl-style-files/master/acl.sty",
+					"https://raw.githubusercontent.com/acl-org/acl-style-files/master/acl_natbib.bst"
+				] }
+			] },
+			"source": "https://github.com/acl-org/acl-style-files",
+			"official": "https://github.com/acl-org/acl-style-files" },
+		{ "id": "aaai", "publisher": "AAAI", "name": "AAAI", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"fetch": { "venue": "aaai.org", "family": "aaai*", "take": ["aaai*.sty", "aaai*.bst"], "sources": [
+				{ "zip": "https://aaai.org/authorkit29/" },
+				{ "zip": "https://aaai.org/authorkit28/" },
+				{ "zip": "https://aaai.org/authorkit27/" },
+				{ "zip": "https://aaai.org/authorkit26-1/" }
+			] },
+			"source": "https://aaai.org/authorkit27/",
+			"official": "https://aaai.org/conference/aaai/aaai-26/" },
+		{ "id": "colm", "publisher": "COLM", "name": "COLM", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"fetch": { "venue": "github.com/COLM-org", "family": "colm*_conference", "sources": [
+				{ "files": [
+					"https://raw.githubusercontent.com/COLM-org/Template/master/colm2028_conference.sty",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/colm2028_conference.bst",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/fancyhdr.sty",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/natbib.sty"
+				] },
+				{ "files": [
+					"https://raw.githubusercontent.com/COLM-org/Template/master/colm2027_conference.sty",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/colm2027_conference.bst",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/fancyhdr.sty",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/natbib.sty"
+				] },
+				{ "files": [
+					"https://raw.githubusercontent.com/COLM-org/Template/master/colm2026_conference.sty",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/colm2026_conference.bst",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/fancyhdr.sty",
+					"https://raw.githubusercontent.com/COLM-org/Template/master/natbib.sty"
+				] }
+			] },
+			"source": "https://github.com/COLM-org/Template",
+			"official": "https://github.com/COLM-org/Template" },
+		{ "id": "arxiv", "publisher": "Preprint", "name": "arXiv · preprint", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/latex", "official": "https://info.arxiv.org/help/submit_tex.html", "license": "LPPL" },
+		{ "id": "elsarticle", "publisher": "Elsevier", "name": "elsarticle", "cls": "elsarticle", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/elsarticle", "official": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions", "license": "LPPL" },
+		{ "id": "cas-dc", "publisher": "Elsevier", "name": "CAS · double column", "cls": "cas-dc", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/els-cas-templates", "official": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions", "license": "LPPL" },
+		{ "id": "ieee-conference", "publisher": "IEEE", "name": "IEEEtran · conference", "cls": "IEEEtran", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/ieeetran", "official": "https://www.ieee.org/conferences/publishing/templates.html", "license": "LPPL" },
+		{ "id": "ieee-journal", "publisher": "IEEE", "name": "IEEEtran · journal", "cls": "IEEEtran", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/ieeetran", "official": "https://www.ieee.org/conferences/publishing/templates.html", "license": "LPPL" },
+		{ "id": "acmart", "publisher": "ACM", "name": "acmart · sigconf", "cls": "acmart", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/acmart", "official": "https://www.acm.org/publications/proceedings-template", "license": "LPPL" },
+		{ "id": "llncs", "publisher": "Springer", "name": "LNCS (llncs)", "cls": "llncs", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/llncs", "official": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines", "license": "see CTAN" },
+		{ "id": "jmlr", "publisher": "JMLR / PMLR", "name": "jmlr", "cls": "jmlr", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/jmlr", "official": "https://www.jmlr.org/author-info.html", "license": "LPPL" },
+		{ "id": "oup", "publisher": "Oxford (OUP)", "name": "oup-authoring-template", "cls": "oup-authoring-template", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/oup-authoring-template", "official": "https://academic.oup.com/journals/pages/authors", "license": "LPPL" },
+		{ "id": "nature", "publisher": "Nature", "name": "nature · community class", "cls": "nature", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/nature", "official": "https://www.nature.com/nature/for-authors/formatting-guide", "license": "LPPL" },
+		{ "id": "achemso", "publisher": "ACS", "name": "achemso", "cls": "achemso", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/achemso", "official": "https://pubs.acs.org/page/4authors/index.html", "license": "LPPL" },
+		{ "id": "apa7", "publisher": "APA", "name": "APA 7 (apa7)", "cls": "apa7", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/apa7", "official": "https://apastyle.apa.org/style-grammar-guidelines/paper-format", "license": "LPPL" },
+		{ "id": "revtex", "publisher": "APS / AIP", "name": "REVTeX 4.2", "cls": "revtex4-2", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/revtex", "official": "https://journals.aps.org/authors", "license": "LPPL" },
+		{ "id": "aastex", "publisher": "AAS", "name": "AASTeX 6.31", "cls": "aastex631", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/aastex", "official": "https://journals.aas.org/aastexguide/", "license": "LPPL" },
+		{ "id": "mnras", "publisher": "RAS", "name": "MNRAS", "cls": "mnras", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/mnras", "official": "https://academic.oup.com/mnras/pages/General_Instructions", "license": "LPPL" },
+		{ "id": "amsart", "publisher": "AMS", "name": "amsart", "cls": "amsart", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/amscls", "official": "https://www.ams.org/arc/journals/j-mathauthors.html", "license": "LPPL" },
+		{ "id": "article", "publisher": "General", "name": "article", "cls": "article", "engine": "pdflatex", "lang": "en",
+			"source": "https://ctan.org/pkg/latex", "license": "LPPL" },
+		{ "id": "ctexart", "publisher": "中文", "name": "ctexart · 期刊论文", "cls": "ctexart", "engine": "xelatex", "lang": "zh",
+			"source": "https://ctan.org/pkg/ctex", "official": "https://ctan.org/pkg/ctex", "license": "LPPL" },
+		{ "id": "ctexthesis", "publisher": "中文", "name": "ctexbook · 学位论文", "cls": "ctexbook", "engine": "xelatex", "lang": "zh",
+			"source": "https://ctan.org/pkg/ctex", "official": "https://ctan.org/pkg/ctex", "license": "LPPL" }
+	],
+	"word": [
+		{ "id": "elsevier", "publisher": "Elsevier", "name": "Journal article", "lang": "en",
+			"official": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions" },
+		{ "id": "ieee-conference", "publisher": "IEEE", "name": "Conference · 2 columns", "lang": "en",
+			"official": "https://www.ieee.org/conferences/publishing/templates.html" },
+		{ "id": "acm", "publisher": "ACM", "name": "Conference · 2 columns", "lang": "en",
+			"official": "https://www.acm.org/publications/proceedings-template" },
+		{ "id": "springer-lncs", "publisher": "Springer", "name": "LNCS proceedings", "lang": "en",
+			"official": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines" },
+		{ "id": "nature", "publisher": "Nature", "name": "Article · initial submission", "lang": "en",
+			"official": "https://www.nature.com/nature/for-authors/formatting-guide" },
+		{ "id": "acs", "publisher": "ACS", "name": "Journal article", "lang": "en",
+			"official": "https://researcher-resources.acs.org/publish/author_guidelines" },
+		{ "id": "aip", "publisher": "AIP / APS", "name": "Physics manuscript", "lang": "en",
+			"official": "https://pubs.aip.org/pages/author-instructions" },
+		{ "id": "apa7", "publisher": "APA", "name": "APA 7 manuscript", "lang": "en",
+			"official": "https://apastyle.apa.org/style-grammar-guidelines/paper-format" },
+		{ "id": "preprint", "publisher": "Preprint", "name": "arXiv · preprint", "lang": "en",
+			"official": "https://info.arxiv.org/help/submit.html" },
+		{ "id": "article", "publisher": "General", "name": "Manuscript · double-spaced", "lang": "en" },
+		{ "id": "chinese-journal", "publisher": "中文", "name": "期刊论文", "lang": "zh",
+			"official": "https://ctan.org/pkg/ctex" },
+		{ "id": "chinese-thesis", "publisher": "中文", "name": "学位论文", "lang": "zh" }
+	]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "science-mechanism-diagram",
+  "surface": "image",
+  "title": "Science Infographic - Mechanism / Pathway Diagram",
+  "summary": "Soft pastel mechanism diagram on cream paper with olive ink, leaf-green nodes, aqua arrows. Ahafrog teaching style; clear step labels; no photoreal biology gore.",
+  "category": "Science Infographic",
+  "tags": ["science", "education", "figure", "mechanism", "pathway", "ahafrog"],
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A SINGLE educational mechanism / pathway diagram on cream paper (#FFFDF8) with olive ink (#414B36). Rounded nodes filled with pastel leaf green (#AFCF69), blush (#F9B2BC), and aqua (#36C9D1). Solid arrows for established steps; dashed arrows for hypothesized links. Title: {argument name=\"title\" default=\"How evening light may delay melatonin\"}. Three to five labeled stages with short plain-language captions. Generous whitespace, soft shadows, no hard black borders. Tiny watercolor accent only in margins. Aspect 16:9.\n\n# Negative prompt\nno photoreal organs, no blood, no neon, no purple gradient mesh, no dense textbook microscopic realism, no watermark",
+  "previewImageUrl": "",
+  "source": {
+    "repo": "nexu-io/open-design",
+    "license": "Apache-2.0",
+    "author": "open-design contributors",
+    "url": "https://github.com/nexu-io/open-design"
+  }
+}

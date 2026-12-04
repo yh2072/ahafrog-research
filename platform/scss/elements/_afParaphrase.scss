@@ -1,0 +1,212 @@
+// The paraphrase panel over the reader (features/understand/readerParaphrase.js):
+// original beside the AI rewrite, the citation in the header, and the
+// actions that are the only way anything leaves it.
+
+.af-paraphrase {
+	position: fixed;
+	inset: 96px 24px auto auto;
+	margin: 0;
+	width: min(640px, calc(100vw - 48px));
+	max-height: calc(100vh - 140px);
+	overflow: auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-3);
+	padding: var(--af-space-4);
+	border: var(--af-rule);
+	border-radius: var(--af-radius-lg);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	box-shadow: var(--af-shadow-hard-lg);
+	font-family: var(--af-font-body);
+	font-size: 13px;
+	line-height: var(--af-line-height);
+}
+
+.af-paraphrase-head {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+}
+
+.af-paraphrase-kicker {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: 15px;
+}
+
+.af-paraphrase-cite {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 2px 10px;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-accent-soft);
+	color: var(--af-accent-text);
+	font-size: 12px;
+	font-weight: var(--af-weight-strong);
+}
+
+.af-paraphrase-columns {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--af-space-3);
+}
+
+.af-paraphrase-col {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-1);
+	min-width: 0;
+}
+
+.af-paraphrase-label {
+	font-size: 11px;
+	font-weight: var(--af-weight-strong);
+	letter-spacing: var(--af-tracking-kicker);
+	text-transform: uppercase;
+	color: var(--af-ink-faint);
+}
+
+.af-paraphrase-text,
+.af-paraphrase-output,
+.af-paraphrase-pending {
+	min-height: 140px;
+	max-height: 320px;
+	padding: var(--af-space-2) var(--af-space-3);
+	border-radius: var(--af-radius-md);
+	font: inherit;
+	line-height: var(--af-line-height);
+}
+
+.af-paraphrase-text {
+	overflow: auto;
+	background: var(--af-surface-sunken);
+	color: var(--af-ink-soft);
+	user-select: text;
+}
+
+.af-paraphrase-output {
+	resize: vertical;
+	border: 1px solid var(--af-accent);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	box-sizing: border-box;
+	width: 100%;
+	height: 200px;
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-paraphrase-pending {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--af-space-2);
+	border: 1px dashed var(--af-line-strong);
+	color: var(--af-ink-faint);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-paraphrase-reference {
+	font-size: 12px;
+	color: var(--af-ink-faint);
+
+	&:empty {
+		display: none;
+	}
+}
+
+.af-paraphrase-status {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+
+	&.is-error {
+		color: var(--af-danger);
+	}
+}
+
+.af-paraphrase-actions,
+.af-paraphrase-doclist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--af-space-2);
+}
+
+.af-paraphrase-chooser {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-2);
+	padding-top: var(--af-space-2);
+	border-top: var(--af-rule-thin);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-paraphrase-btn {
+	appearance: none;
+	min-height: 30px;
+	padding: 4px 14px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font: inherit;
+	font-weight: var(--af-weight-strong);
+
+	&:hover:not(:disabled) {
+		background: var(--af-accent-soft);
+		border-color: var(--af-accent);
+		color: var(--af-accent-text);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&:disabled {
+		opacity: .5;
+	}
+
+	&.is-primary {
+		background: var(--af-accent);
+		border-color: var(--af-accent);
+		color: var(--af-accent-ink);
+
+		&:hover:not(:disabled) {
+			background: var(--af-accent-hover);
+			color: var(--af-accent-ink);
+		}
+	}
+}
+
+.af-paraphrase-close {
+	margin-inline-start: auto;
+	min-height: 26px;
+	width: 26px;
+	padding: 0;
+	border-color: transparent;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--af-ink-faint);
+}
+
+.af-paraphrase-doc {
+	font-weight: normal;
+}

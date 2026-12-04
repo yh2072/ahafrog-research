@@ -1,0 +1,259 @@
+name: CI
+on: [push, pull_request]
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+# Inherited from zotero/zotero and corrected for this fork. Three things were
+# wrong or stale and are fixed here; none of this has ever actually run, because
+# the repository has no remote yet.
+#
+#  - Node was pinned to 18. Several of the trees js-build compiles out of their
+#    own directories pull in dependencies that declare node >=20 or >=22, and
+#    nothing here has ever been built on 18.
+#  - The utilities job used the pre-reorganisation path (chrome/... instead of
+#    platform/chrome/...), so it could only ever fail at the install step. Its
+#    -j argument was wrong too: `npm run --prefix X` runs with the cwd set to X,
+#    and utilities/resource has no schema/ of its own since the flattening, so
+#    the path has to climb back out to platform/resource.
+#  - checkout asked for `lfs: true` and `submodules: recursive`. Neither does
+#    anything any more: `git lfs ls-files` is empty (the four updater tarballs
+#    are ordinary blobs now) and `git ls-files -s` has no gitlink at all.
+#  - There was a deploy job gated on `github.repository == 'zotero/zotero'`,
+#    uploading to Zotero's own S3 bucket with Zotero's AWS secrets. It could
+#    never run here; it is removed rather than left to mislead.
+
+jobs:
+  test:
+    name: Test (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    # Same-repo PRs are covered by the push run, so run pull_request jobs only for forks
+    if: >
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          #cache: npm
+
+      # On GitHub
+      - name: Install xvfb
+        if: env.ACT != 'true'
+        run: sudo apt update && sudo apt install -y xvfb
+
+      # Local via act
+      - name: Install packages for act
+        if: env.ACT == 'true'
+        run: apt update && apt install -y zstd xvfb dbus-x11 libgtk-3-0 libx11-xcb1 libdbus-glib-1-2 libxt6
+
+      - name: Cache xulrunner
+        id: xulrunner-cache
+        uses: actions/cache@v4
+        with:
+          path: dist/app/xulrunner/firefox-x86_64
+          key: xulrunner-${{ hashFiles('dist/app/config.sh', 'dist/app/scripts/fetch_xulrunner') }}
+
+      - name: Fetch xulrunner
+        if: steps.xulrunner-cache.outputs.cache-hit != 'true'
+        run: dist/app/scripts/fetch_xulrunner -p l
+
+      - name: Cache Node modules
+        id: node-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Node modules
+        if: steps.node-cache.outputs.cache-hit != 'true'
+        run: npm install
+
+      - name: Build
+        run: npm run build
+        # Currently necessary for document-worker Webpack: https://stackoverflow.com/a/69746937
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+
+      # Create deployment ZIP from the build output, then replace build/ with the
+      # unzipped contents so that tests run against the same artifact that gets
+      # deployed. This catches problems that only manifest after a zip round-trip
+      # (e.g., resolved symlinks, missing files).
+      - name: Create deployment ZIP
+        run: |
+          cd dist/build
+          zip -r ../../build.zip *
+          cd ../..
+
+      - name: Replace build with ZIP contents
+        run: |
+          rm -rf dist/build
+          mkdir -p dist/build
+          cd dist/build
+          unzip ../../build.zip
+
+      - name: Run tests
+        run: xvfb-run tooling/test/runtests.sh -f -r 3 -p ${{ matrix.shard }}/${{ strategy.job-total }}
+
+  utilities:
+    name: Utilities Tests
+    runs-on: ubuntu-latest
+    if: >
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository
+    env:
+      UTILITIES_DIR: platform/chrome/content/zotero/xpcom/utilities
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache utilities Node modules
+        id: utilities-node-cache
+        uses: actions/cache@v4
+        with:
+          path: platform/chrome/content/zotero/xpcom/utilities/node_modules
+          key: utilities-node-modules-${{ hashFiles('platform/chrome/content/zotero/xpcom/utilities/package-lock.json') }}
+
+      - name: Install utilities Node modules
+        if: steps.utilities-node-cache.outputs.cache-hit != 'true'
+        run: npm install --prefix "$UTILITIES_DIR"
+
+      # The schema is at platform/resource/, and the script runs with its cwd
+      # set to the prefix, so the path has to climb back out of five directories
+      - name: Run utilities tests
+        run: npm test --prefix "$UTILITIES_DIR" -- -j ../../../../../resource/schema/global/schema.json
+
+  macos:
+    name: macOS app
+    runs-on: macos-latest
+    # The question this job exists to answer is "does a Mac build still produce
+    # an app that opens", which until now nothing automated checked -- CI only
+    # ever ran on ubuntu. It builds, assembles the bundle, ad-hoc-signs it and
+    # runs it once; it does not run the test suite, which is covered above.
+    if: >
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The Studio workspace is a pnpm workspace; js-build's studio.js and
+      # scripts/stage_studio both shell out to pnpm
+      - name: Enable pnpm
+        run: corepack enable pnpm
+
+      - name: Cache xulrunner
+        id: xulrunner-cache
+        uses: actions/cache@v4
+        with:
+          path: dist/app/xulrunner
+          key: xulrunner-mac-${{ hashFiles('dist/app/config.sh', 'dist/app/scripts/fetch_xulrunner') }}
+
+      # 239 MB of Node runtimes, same for every run until config.sh bumps them
+      - name: Cache the vendored Node runtimes
+        uses: actions/cache@v4
+        with:
+          path: dist/app/node
+          key: studio-node-${{ hashFiles('dist/app/config.sh') }}
+
+      - name: Fetch xulrunner
+        if: steps.xulrunner-cache.outputs.cache-hit != 'true'
+        run: dist/app/scripts/fetch_xulrunner -p m
+
+      - name: Cache Node modules
+        id: node-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Node modules
+        if: steps.node-cache.outputs.cache-hit != 'true'
+        run: npm install
+
+      - name: Build
+        run: npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+
+      - name: Assemble the app
+        run: dist/app/scripts/dir_build -p m
+
+      - name: Check the bundle
+        run: |
+          set -euo pipefail
+          APP=dist/app/staging/AhaFrog-Research.app
+          test -x "$APP/Contents/MacOS/zotero"
+          # The updater only reappeared once dist/app/mac/updater.tar.xz was
+          # recovered; before that every build printed "building without the
+          # updater" and shipped a bundle with no updater.app in it
+          test -x "$APP/Contents/MacOS/updater.app/Contents/MacOS/org.mozilla.updater"
+          # resource/ is NOT a directory in a built bundle -- build.sh packs it
+          # into Contents/Resources/app/omni.ja, a zip. An earlier version of
+          # this job tested for the unpacked paths and would have failed on
+          # every run; it never ran, because the repository had no remote.
+          OMNI="$APP/Contents/Resources/app/omni.ja"
+          test -f "$OMNI"
+          omni_has () {
+            unzip -l "$OMNI" "$1" > /dev/null 2>&1
+          }
+          # The reader is built from source via packages/reader/epubjs/epub.js;
+          # when that was missing the whole directory was absent and the app
+          # simply had no PDF reader
+          omni_has 'resource/reader/*'
+          omni_has 'resource/reader/quickjs-eval.wasm'
+          for host in ahafrog-note canvas office draw latex fonts; do
+            omni_has "resource/$host/*"
+          done
+
+      # Studio is staged into the bundle as a real directory, not into omni.ja:
+      # the daemon is a Node process that reads its own files, and nothing can
+      # read out of a zip. Skipped rather than failed when the build left
+      # Studio out -- build.sh treats it as optional, and so does this.
+      - name: Check Studio
+        run: |
+          set -euo pipefail
+          STUDIO=dist/app/staging/AhaFrog-Research.app/Contents/Resources/studio
+          if [ ! -d "$STUDIO" ]; then
+            echo "Studio was not staged -- see the build log above" >&2
+            exit 0
+          fi
+          test -f "$STUDIO/apps/daemon/dist/cli.js"
+          test -f "$STUDIO/apps/web/out/index.html"
+          test -d "$STUDIO/design-systems"
+          # The runtime findNode() looks for, and the native modules that have
+          # to match it
+          test -x "$STUDIO/node/darwin-arm64/node"
+          sqlite=$(ls "$STUDIO"/apps/daemon/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3/build/Release/better_sqlite3.node)
+          lipo -archs "$sqlite"
+          # pnpm unpacks these 0644 and node-pty's post-install does not reach
+          # them; shipped that way, requiring node-pty throws and every Studio
+          # terminal is dead
+          for helper in "$STUDIO"/apps/daemon/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/*/spawn-helper; do
+            test -x "$helper"
+          done
+
+      - name: Ad-hoc-sign and verify
+        run: |
+          set -euo pipefail
+          APP=dist/app/staging/AhaFrog-Research.app
+          dist/app/scripts/codesign_local -a "$APP"
+          codesign --verify --deep --strict "$APP"
+
+      - name: Does it start
+        run: dist/app/staging/AhaFrog-Research.app/Contents/MacOS/zotero --version

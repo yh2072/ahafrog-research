@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Science Defense Deck · ahafrog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-900: #414b36; --ink-700: #5c6650; --ink-500: #7d856e;
+      --green-100: #d3edc5; --green-300: #afcf69; --green-400: #8fb14b;
+      --pink-200: #f9b2bc; --aqua-050: #d9f2f0; --aqua-300: #36c9d1;
+      --cream-000: #fffdf8; --cream-100: #fdf3d6; --peach-200: #fcc190;
+      --surface-page: var(--cream-000); --surface-card: #ffffff;
+      --text-body: var(--ink-900); --text-soft: var(--ink-700);
+      --accent-primary: var(--green-300); --border-soft: #f0e3d4;
+      --font-display: 'Quicksand', ui-rounded, system-ui, sans-serif;
+      --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
+      --radius-lg: 22px; --radius-pill: 999px;
+      --shadow-card: 0 2px 4px rgba(65,75,54,.05), 0 8px 20px rgba(65,75,54,.08);
+      --gingham: repeating-linear-gradient(90deg, rgba(175,207,105,.12) 0 14px, transparent 14px 28px),
+                 repeating-linear-gradient(0deg, rgba(249,178,188,.10) 0 14px, transparent 14px 28px);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--surface-page); color: var(--text-body);
+      font: 400 17px/1.55 var(--font-body); }
+    body:focus { outline: none; }
+    .deck { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .slide {
+      position: absolute; inset: 0; padding: clamp(28px, 5vw, 56px) clamp(32px, 6vw, 72px);
+      display: flex; flex-direction: column; opacity: 0; pointer-events: none;
+      transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .slide.active, .slide.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
+    .slide.cover { background: var(--gingham), var(--surface-page); }
+    .eyebrow { font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); margin: 0 0 16px; }
+    h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; margin: 0 0 16px; color: var(--ink-900); }
+    h1 { font-size: clamp(36px, 5vw, 52px); max-width: 18ch; }
+    h2 { font-size: clamp(28px, 3.5vw, 36px); max-width: 22ch; }
+    .lede { font-size: 18px; color: var(--text-soft); max-width: 48ch; margin: 0 0 20px; }
+    .meta { margin-top: auto; display: flex; justify-content: space-between; gap: 16px;
+      font-size: 14px; color: var(--ink-500); }
+    .wordmark { font-family: var(--font-display); font-weight: 700; color: var(--green-400); }
+    .card {
+      background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 20px 22px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+    @media (max-width: 800px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; }
+    .chip.fact { background: var(--green-100); color: var(--ink-900); }
+    .chip.hyp { background: var(--aqua-050); color: var(--ink-700); border: 1.5px dashed var(--aqua-300); }
+    .chip.open { background: var(--cream-100); color: var(--ink-700); }
+    ul.clean { margin: 0; padding-left: 1.1em; color: var(--text-soft); }
+    ul.clean li { margin: 8px 0; }
+    .figure {
+      margin-top: 12px; background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg); padding: 18px 20px 14px; box-shadow: var(--shadow-card);
+    }
+    .bars { display: flex; align-items: flex-end; gap: 18px; height: 160px; padding: 8px 8px 0; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+    .bar { width: 100%; max-width: 56px; border-radius: 10px 10px 4px 4px; background: var(--accent-primary); position: relative; }
+    .bar.err::after {
+      content: ''; position: absolute; left: 50%; top: -10px; width: 2px; height: 20px;
+      background: var(--ink-700); transform: translateX(-50%);
+    }
+    .bar.err::before {
+      content: ''; position: absolute; left: 50%; top: -10px; width: 14px; height: 2px;
+      background: var(--ink-700); transform: translateX(-50%);
+    }
+    .bar-label { font-size: 12px; color: var(--ink-500); text-align: center; }
+    .caption { font-size: 13px; color: var(--text-soft); margin: 12px 0 0; }
+    .caption strong { color: var(--ink-900); }
+    .steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .step { flex: 1 1 140px; background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg); padding: 14px 16px; }
+    .step .n { font-family: var(--font-display); font-weight: 700; color: var(--green-400); font-size: 13px; letter-spacing: .08em; }
+    .dots {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 5; padding: 8px 12px; border-radius: var(--radius-pill);
+      background: rgba(255,253,248,.9); border: 1.5px solid var(--border-soft);
+    }
+    .dots button {
+      width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+      background: var(--border-soft);
+    }
+    .dots button[aria-current="true"] { background: var(--green-400); }
+    .counter {
+      position: fixed; right: 20px; bottom: 20px; z-index: 5; font-size: 12px; font-weight: 700;
+      color: var(--ink-500); background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-pill); padding: 6px 12px;
+    }
+    aside.notes { display: none; }
+  </style>
+</head>
+<body tabindex="-1">
+  <div class="deck" id="deck">
+    <section class="slide cover active is-active" data-od-id="slide-title">
+      <p class="eyebrow">Lab talk · Frank et al. 2026</p>
+      <h1>Do hippocampal ripples tune visual cortex based on predicted uncertainty?</h1>
+      <p class="lede">Human iEEG during a visuomotor task — prestimulus ripples, gamma uncertainty signatures, and precision-weighted prediction errors.</p>
+      <div class="meta">
+        <span>Darya Frank · Strange Lab journal club</span>
+        <span class="wordmark">ahafrog</span>
+      </div>
+      <aside class="notes">Open with the question, not the methods.</aside>
+    </section>
+
+    <section class="slide" data-od-id="slide-question">
+      <p class="eyebrow">Research question</p>
+      <h2>After unpredictable stimulus streams, do prestimulus hippocampal ripples re-weight visual gamma before each new input?</h2>
+      <p class="lede">Primary readouts: ripple rate/duration (hippocampus), prestimulus gamma (uncertainty), poststimulus gamma (prediction error). Task: colored-shape visuomotor selection.</p>
+      <span class="chip fact">Fact framing · measurable endpoint</span>
+    </section>
+
+    <section class="slide" data-od-id="slide-why">
+      <p class="eyebrow">Why it matters</p>
+      <h2>Predictive coding needs a precision signal — ripples are a candidate.</h2>
+      <div class="grid-3">
+        <div class="card"><strong>Uncertainty</strong><p class="lede" style="margin:8px 0 0">Unpredictable streams increase expected information gain before each stimulus.</p></div>
+        <div class="card"><strong>Hippocampus</strong><p class="lede" style="margin:8px 0 0">Ripples may coordinate hippocampal–neocortical message passing without explicit recall.</p></div>
+        <div class="card"><strong>Decision</strong><p class="lede" style="margin:8px 0 0">Can we link ripple metrics to gamma prediction errors in human visual cortex?</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-od-id="slide-gap">
+      <p class="eyebrow">Prior work · gap</p>
+      <h2>Ripples support memory recall — less clear whether they encode predictions of predictability.</h2>
+      <ul class="clean">
+        <li>Rodent work often ties ripples to navigation and reward at goal locations.</li>
+        <li>Few human studies pair ripples with cortical gamma during perceptual uncertainty.</li>
+        <li><span class="chip open">Open</span> Precision-weighting mechanism in predictive coding remains debated.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-od-id="slide-approach">
+      <p class="eyebrow">Approach</p>
+      <h2>Intracranial LFP — hippocampus + ventral visual stream.</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><strong>Paradigm</strong><p class="lede" style="margin:6px 0 0;font-size:15px">Colored shapes, visuomotor selection — no explicit memory demand.</p></div>
+        <div class="step"><div class="n">02</div><strong>Manipulate predictability</strong><p class="lede" style="margin:6px 0 0;font-size:15px">Unpredictable vs predictable stimulus streams.</p></div>
+        <div class="step"><div class="n">03</div><strong>Prestimulus ripples</strong><p class="lede" style="margin:6px 0 0;font-size:15px">Rate and duration before each stimulus.</p></div>
+        <div class="step"><div class="n">04</div><strong>Cortical gamma</strong><p class="lede" style="margin:6px 0 0;font-size:15px">Occipital + fusiform — uncertainty and prediction error bands.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-od-id="slide-method">
+      <p class="eyebrow">Method detail</p>
+      <h2>Patients, electrodes, measures.</h2>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Sample</strong>
+          <ul class="clean">
+            <li>Epilepsy patients with iEEG coverage</li>
+            <li>Hippocampus + occipital + fusiform</li>
+            <li>Visuomotor task, no episodic recall instruction</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Measures</strong>
+          <ul class="clean">
+            <li>Hippocampal ripple rate &amp; duration</li>
+            <li>Prestimulus gamma (uncertainty)</li>
+            <li>Poststimulus gamma (prediction error)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-od-id="slide-result-hero">
+      <p class="eyebrow">Result · hero figure</p>
+      <h2>Prestimulus ripple rate rises after unpredictable streams</h2>
+      <div class="figure" data-od-source="">
+        <div class="bars" aria-hidden="true">
+          <div class="bar-col"><div class="bar err" style="height:55%"></div><span class="bar-label">Predictable</span></div>
+          <div class="bar-col"><div class="bar err" style="height:82%; background: var(--aqua-300)"></div><span class="bar-label">Unpredictable</span></div>
+        </div>
+        <p class="caption"><strong>Figure 1.</strong> Illustrative prestimulus hippocampal ripple rate (events/s) ± error whiskers after predictable vs unpredictable streams. Demo schematic — see Frank et al. 2026 for reported statistics.</p>
+      </div>
+      <p style="margin-top:12px"><span class="chip fact">Ripples suppress uncertainty gamma</span> <span class="chip hyp">Modulate surprise prediction-error gamma</span></p>
+    </section>
+
+    <section class="slide" data-od-id="slide-result-2">
+      <p class="eyebrow">Secondary</p>
+      <h2>Ripples covary with cortical gamma signatures — descriptive coupling.</h2>
+      <div class="grid-2">
+        <div class="card"><strong>Prestimulus</strong><p class="lede" style="margin:8px 0 0">Ripples suppress uncertainty-linked gamma in visual cortex.</p></div>
+        <div class="card"><strong>Poststimulus</strong><p class="lede" style="margin:8px 0 0">Surprising inputs show modulated prediction-error gamma in fusiform.</p></div>
+      </div>
+      <p class="caption" data-od-source="">Interpretation follows Frank et al. — precision-weighted prediction errors, not inferential claims in this demo deck.</p>
+    </section>
+
+    <section class="slide" data-od-id="slide-interpret">
+      <p class="eyebrow">Interpretation</p>
+      <h2>Ripples may propagate visual information based on expected information gain.</h2>
+      <ul class="clean">
+        <li><span class="chip hyp">Inference</span> Hippocampus estimates predictability before sensory evidence arrives.</li>
+        <li><span class="chip open">Unknown</span> Generalization beyond intracranial epilepsy cohort untested here.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-od-id="slide-limits">
+      <p class="eyebrow">Limitations</p>
+      <h2>Be explicit about what this cannot say.</h2>
+      <ul class="clean">
+        <li>Demo deck — figures are illustrative schematics, not reproduced statistics.</li>
+        <li>Epilepsy surgery cohort ≠ general population.</li>
+        <li>Single visuomotor task; transfer to explicit memory paradigms unproven.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-od-id="slide-next">
+      <p class="eyebrow">Next steps</p>
+      <h2>What we would run next.</h2>
+      <div class="grid-3">
+        <div class="card"><strong>Replication</strong><p class="lede" style="margin:8px 0 0;font-size:15px">Zurich iEEG subset — ripple–gamma coupling.</p></div>
+        <div class="card"><strong>Non-invasive</strong><p class="lede" style="margin:8px 0 0;font-size:15px">Scalp proxies for ripple-linked precision signals.</p></div>
+        <div class="card"><strong>Bridge</strong><p class="lede" style="margin:8px 0 0;font-size:15px">Link to attention-set-shifting EEG/TMS work.</p></div>
+      </div>
+    </section>
+
+    <section class="slide cover" data-od-id="slide-thanks">
+      <p class="eyebrow">Discussion</p>
+      <h1>Thanks — questions welcome.</h1>
+      <p class="lede">What would falsify this story for you?</p>
+      <div class="meta">
+        <span>darya.frank@manchester.ac.uk · journal club deck</span>
+        <span class="wordmark">ahafrog</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+  <div class="counter" id="counter">1 / 12</div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dots = document.getElementById('dots');
+      const counter = document.getElementById('counter');
+      let active = 0;
+      let wheelAcc = 0;
+
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        b.addEventListener('click', () => go(i));
+        dots.appendChild(b);
+      });
+
+      function go(i) {
+        active = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => {
+          const on = idx === active;
+          s.classList.toggle('active', on);
+          s.classList.toggle('is-active', on);
+        });
+        Array.from(dots.children).forEach((d, idx) => {
+          if (idx === active) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
+        counter.textContent = (active + 1) + ' / ' + slides.length;
+      }
+
+      function onKey(e) {
+        if (e.defaultPrevented) return;
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(active + 1); }
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(active - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+      }
+
+      function onWheel(e) {
+        wheelAcc += e.deltaX + e.deltaY;
+        if (Math.abs(wheelAcc) < 40) return;
+        const dir = wheelAcc > 0 ? 1 : -1;
+        wheelAcc = 0;
+        go(active + dir);
+      }
+
+      let touchX = null;
+      function onTouchStart(e) { touchX = e.changedTouches[0].clientX; }
+      function onTouchEnd(e) {
+        if (touchX == null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - (e.changedTouches[0].clientY);
+        touchX = null;
+        if (Math.abs(dx) < 50) return;
+        go(active + (dx < 0 ? 1 : -1));
+      }
+
+      window.addEventListener('keydown', onKey, true);
+      document.addEventListener('keydown', onKey, true);
+      document.addEventListener('wheel', onWheel, { passive: true });
+      document.addEventListener('touchstart', onTouchStart, { passive: true });
+      document.addEventListener('touchend', onTouchEnd, { passive: true });
+
+      function focusDeck() {
+        try { window.focus(); document.body.focus({ preventScroll: true }); } catch (_) {}
+      }
+      document.addEventListener('pointerdown', focusDeck);
+      window.addEventListener('load', focusDeck);
+      go(0);
+      focusDeck();
+    })();
+  </script>
+</body>
+</html>

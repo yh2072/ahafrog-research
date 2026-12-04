@@ -1,0 +1,183 @@
+// Gecko's commonDialog.xhtml -- every Services.prompt alert, confirm and
+// prompt the app still uses (new collection, deletes, errors) -- dressed like
+// Zotero.AF.Dialog. The window loads zotero.css, so these rules reach it; the
+// .af-common-dialog class and the button parts are added by
+// Zotero.AF.Dialog.dressCommonDialog (ui/dialog/dialog.js).
+
+#commonDialogWindow:not([subdialog]) {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+
+	#commonDialog {
+		padding: 18px 22px 16px;
+		border-top: 4px solid var(--af-accent);
+		background: var(--af-surface-raised);
+		font-family: var(--af-font-body);
+
+		// Nested under #commonDialog to outrank toolkit's macOS
+		// `:root:not([subdialog]) #commonDialog #infoTitle { font: menu }`
+		#infoTitle {
+			font-family: var(--af-font-display);
+			font-size: 16px;
+			font-weight: 700;
+			line-height: 1.4;
+			color: var(--af-ink);
+			margin: 0 0 6px;
+		}
+
+		// The message wraps; the stock box scrolled even two lines of it
+		#infoBody {
+			font-size: 13px;
+			line-height: 1.55;
+			color: var(--af-ink-soft);
+			margin: 0;
+			overflow-y: visible;
+			max-height: none;
+		}
+	}
+
+	// The platform's question / warning bitmap
+	#iconContainer {
+		display: none;
+	}
+
+	#dialogGrid {
+		grid-template-columns: 1fr;
+		row-gap: 10px;
+	}
+
+	#infoContainer {
+		max-width: 30em;
+	}
+
+	#loginTextbox,
+	#password1Textbox {
+		appearance: none;
+		height: 34px;
+		padding: 0 12px;
+		margin: 4px 0 0;
+		border-radius: 10px;
+		border: 1px solid var(--af-line);
+		background: var(--af-surface);
+		color: var(--af-ink);
+		font: inherit;
+		font-size: 14px;
+		outline: none;
+
+		&:focus {
+			border-color: var(--af-accent);
+			box-shadow: 0 0 0 3px var(--af-accent-soft);
+		}
+	}
+
+	// The login/prompt label column is empty for a plain prompt
+	#loginLabel[value=""] {
+		display: none;
+	}
+
+	#checkbox {
+		color: var(--af-ink-soft);
+	}
+}
+
+// Every chrome window built on a XUL <dialog> (marked .af-dialog-window by
+// Zotero.AF.Dialog.dressCommonDialog): Zotero's own dialogs -- new
+// collection, rename, create parent, ... -- and the prompt window above.
+// Native macOS push buttons and the system blue read as another program.
+:root.af-dialog-window:not([subdialog]) {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+
+	> dialog,
+	dialog {
+		border-top: 4px solid var(--af-accent);
+		background: var(--af-surface-raised);
+		font-family: var(--af-font-body);
+	}
+
+	label,
+	description {
+		color: var(--af-ink);
+	}
+
+	// Text fields
+	input:is([type="text"], [type="search"], [type="number"], :not([type])),
+	textarea {
+		appearance: none;
+		min-height: 32px;
+		padding: 0 12px;
+		border-radius: 10px;
+		border: 1px solid var(--af-line);
+		background: var(--af-surface);
+		color: var(--af-ink);
+		font: inherit;
+		font-size: 14px;
+		outline: none;
+
+		&:focus {
+			border-color: var(--af-accent);
+			box-shadow: 0 0 0 3px var(--af-accent-soft);
+		}
+	}
+
+	textarea {
+		padding: 8px 12px;
+	}
+
+	// Pickers
+	menulist {
+		appearance: none;
+		min-height: 32px;
+		padding-inline: 10px 6px;
+		border-radius: 10px;
+		border: 1px solid var(--af-line);
+		background: var(--af-surface);
+		color: var(--af-ink);
+
+		&:hover {
+			border-color: var(--af-border-strong);
+		}
+
+		&:focus-visible {
+			border-color: var(--af-accent);
+			box-shadow: 0 0 0 3px var(--af-accent-soft);
+		}
+	}
+
+	dialog::part(dialog-button) {
+		appearance: none;
+		min-width: 76px;
+		height: 32px;
+		margin: 14px 0 0 8px;
+		padding: 0 16px;
+		border-radius: 999px;
+		border: 1px solid var(--af-line);
+		background: transparent;
+		color: var(--af-ink);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	dialog::part(dialog-button):hover {
+		background: var(--af-surface-sunken);
+	}
+
+	dialog::part(dialog-button-accept) {
+		border-color: transparent;
+		background: var(--af-accent);
+		color: var(--af-accent-ink);
+	}
+
+	dialog::part(dialog-button-accept):hover {
+		background: var(--af-accent-hover);
+	}
+
+	dialog::part(dialog-button-accept):disabled {
+		opacity: .5;
+	}
+
+	dialog::part(dialog-button):focus-visible {
+		outline: 2px solid var(--af-accent);
+		outline-offset: 2px;
+	}
+}

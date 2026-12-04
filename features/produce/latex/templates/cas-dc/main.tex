@@ -1,0 +1,91 @@
+%% Elsevier CAS, double column (cas-dc class, from TeX Live). This is the
+%% typeset format most Elsevier journals now use; elsarticle is the preprint
+%% one. Instructions: https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions
+\documentclass[a4paper,fleqn]{cas-dc}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+
+\begin{document}
+
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{A short running title}
+\shortauthors{F. Author et al.}
+
+\title[mode=title]{A Title That Says What You Found}
+
+\author[1]{First Author}[orcid=0000-0000-0000-0000]
+\cormark[1]
+\ead{first.author@example.org}
+\affiliation[1]{organization={Department of Psychology, Example University},
+	city={City}, country={Country}}
+
+\author[2]{Second Author}
+\affiliation[2]{organization={Institute of Example Studies},
+	city={City}, country={Country}}
+
+\cortext[1]{Corresponding author.}
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. Keep it under 250 words.
+\end{abstract}
+
+\begin{keywords}
+	first keyword \sep second keyword \sep third keyword
+\end{keywords}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\columnwidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next
+\citep{lamport1994latex}.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{refs,sample}
+
+\end{document}

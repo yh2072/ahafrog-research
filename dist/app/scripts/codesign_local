@@ -1,0 +1,102 @@
+#!/bin/bash
+set -euo pipefail
+
+# Local code signing, without an Apple Developer ID.
+#
+#   codesign_local <app>        sign only what a developer needs (the default)
+#   codesign_local -a <app>     ad-hoc-sign the whole bundle
+#
+# Without -a this signs just the Word integration dylib, which is what a
+# developer on Apple Silicon needs in order to work on Word integration. That
+# is all dir_build asks for, and it leaves the bundle itself unsigned.
+#
+# With -a the whole bundle is ad-hoc-signed. That is the best a build can do
+# without the $99 Apple Developer Program, and it is worth doing before you
+# hand a copy to anyone else. Measured on macOS 15.6.1:
+#
+#   unsigned          codesign --verify  -> "code object is not signed at all"
+#                     spctl              -> rejected, source=no usable signature
+#                     syspolicy_check    -> 2 fatal: not signed, not notarized
+#
+#   ad-hoc (this -a)  codesign --verify  -> valid, satisfies its Designated Requirement
+#                     spctl              -> rejected (no "no usable signature")
+#                     syspolicy_check    -> 1 fatal: not notarized
+#
+# So -a removes one of the two blockers; only notarization still needs a paid
+# account. It also gives the bundle a real identity (org.ahafrog.research
+# instead of xulrunner's leftover tmp... name) and seals its resources, so
+# tampering is detectable. The app still has no notarization ticket, so a
+# downloaded copy is still stopped by Gatekeeper once -- the user has to allow
+# it in System Settings -> Privacy & Security.
+#
+# Two things about -a that are not obvious, both found the hard way:
+#
+#  1. NO --options runtime. The hardened runtime turns on library validation,
+#     which requires every loaded library to carry the same Team ID as the
+#     process -- and an ad-hoc signature has no Team ID at all. Sign this
+#     bundle with --options runtime and it passes codesign --verify and then
+#     refuses to start: "dyld: Library not loaded: @rpath/libmozglue.dylib ...
+#     mapping process and mapped file (non-platform) have different Team IDs".
+#     The hardened runtime is a notarization requirement, and a real Developer
+#     ID gives every piece the same Team ID, so it belongs in the signed
+#     release path (build.sh with SIGN=1) -- not here.
+#
+#  2. Nested code must be signed from the inside out, and updater.app has a
+#     framework of its own (UpdateSettings.framework). Sign the outer bundle
+#     first and codesign stops with "In subcomponent: .../updater.app". This
+#     could not happen before dist/app/mac/updater.tar.xz was recovered,
+#     because until then there was no updater.app in the bundle.
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+ROOT_DIR="$(dirname "$SCRIPT_DIR")"
+. "$ROOT_DIR/config.sh"
+
+all=0
+while getopts "a" opt; do
+	case $opt in
+		a) all=1 ;;
+		*) echo "Usage: $0 [-a] path/to/${APP_NAME}.app" >&2; exit 1 ;;
+	esac
+done
+shift $((OPTIND-1))
+
+if [ -z "${1:-}" ]; then
+	echo "Usage: $0 [-a] path/to/${APP_NAME}.app" >&2
+	exit 1
+fi
+
+APPDIR=$1
+entitlements_file="$ROOT_DIR/mac/entitlements.xml"
+
+if [ $all -eq 0 ]; then
+	# Ad-hoc-sign the Word dylib so it works on Apple Silicon
+	find "$APPDIR/Contents" -name 'libZoteroWordIntegration.dylib' \
+		-exec /usr/bin/codesign --force --options runtime \
+			--entitlements "$entitlements_file" --sign - {} \;
+	exit 0
+fi
+
+echo "Ad-hoc-signing $APPDIR"
+
+# Inside out. Libraries first, then bundles that contain them, then the app.
+find "$APPDIR/Contents" -name '*.dylib' -print0 \
+	| xargs -0 -n1 /usr/bin/codesign --force --sign - >/dev/null
+
+for nested in \
+	"Contents/MacOS/updater.app/Contents/Frameworks/UpdateSettings.framework" \
+	"Contents/MacOS/updater.app" \
+	"Contents/Frameworks/ChannelPrefs.framework" \
+	"Contents/MacOS/media-plugin-helper.app" \
+	"Contents/MacOS/plugin-container.app" \
+	"Contents/MacOS/XUL"
+do
+	if [ -e "$APPDIR/$nested" ]; then
+		/usr/bin/codesign --force --sign - "$APPDIR/$nested"
+	fi
+done
+
+/usr/bin/codesign --force --sign - "$APPDIR"
+
+echo
+/usr/bin/codesign --verify --deep --strict --verbose=1 "$APPDIR"
+echo "Signed. Still not notarized -- see the comments at the top of this script."

@@ -1,0 +1,19 @@
+{
+	"name": "ahafrog-draw",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Vector drawing with templates and open asset packs (SVG-Edit host)",
+	"scripts": {
+		"build": "node scripts/build.js"
+	},
+	"dependencies": {
+		"svgedit": "7.4.2",
+		"@iconify-json/tabler": "1.2.42",
+		"@iconify-json/healthicons": "1.2.15",
+		"@iconify-json/fluent-emoji-flat": "1.2.6"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0"
+	},
+	"license": "AGPL-3.0"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ahafrog-python",
+  "displayName": "AhaFrog: Python and Jupyter for notebooks",
+  "description": "Says how the install of the Python and Jupyter extensions AhaFrog-Research provides is going, so an empty kernel list explains itself.",
+  "version": "1.0.0",
+  "publisher": "ahafrog",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onNotebook:jupyter-notebook"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  }
+}

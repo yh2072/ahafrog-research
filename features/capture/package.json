@@ -1,0 +1,30 @@
+{
+	"name": "ahafrog-capture",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Capture hosts (note + canvas) with a shared dependency tree",
+	"workspaces": [
+		"note",
+		"canvas"
+	],
+	"scripts": {
+		"build": "npm run build -w ahafrog-note && npm run build -w zotero-canvas",
+		"build:note": "npm run build -w ahafrog-note",
+		"build:canvas": "npm run build -w zotero-canvas",
+		"test:note": "npm run test -w ahafrog-note"
+	},
+	"dependencies": {
+		"@blocksuite/affine": "0.22.4",
+		"lit": "^3.2.1",
+		"mammoth": "^1.12.0",
+		"pdfmake": "^0.2.23",
+		"tldts": "^7.4.9",
+		"yjs": "^13.6.20"
+	},
+	"devDependencies": {
+		"@vanilla-extract/css": "^1.21.1",
+		"@vanilla-extract/esbuild-plugin": "^2.3.22",
+		"esbuild": "^0.25.0"
+	},
+	"license": "AGPL-3.0"
+}

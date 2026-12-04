@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swiss International · sample</title>
+  <style>
+    /* Framework geometry — keep in sync with templates/deck-framework.html */
+    :root {
+      --bg: #fafaf8;
+      --fg: #0a0a0a;
+      --muted: #6b6964;
+      --accent: #002FA7;
+      --shell: #08090d;
+      --deck-scale: 1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--shell); color: var(--fg);
+      font: 16px/1.45 Inter, "Noto Sans SC", system-ui, sans-serif;
+    }
+    .deck-stage {
+      position: absolute; top: 50%; left: 50%;
+      width: 1920px; height: 1080px;
+      background: var(--bg);
+      transform: translate(-50%, -50%) scale(var(--deck-scale, 1));
+      transform-origin: center; overflow: hidden;
+    }
+    .slide {
+      position: absolute; inset: 0; display: none;
+      flex-direction: column; overflow: hidden;
+    }
+    .slide.active { display: flex; }
+    .deck-counter {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(10, 14, 26, 0.92); padding: 6px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08); color: #fff;
+      font: 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.18em; z-index: 1000;
+    }
+    .deck-counter button {
+      width: 36px; height: 36px; background: transparent; color: #fff;
+      border: 0; border-radius: 50%; font-size: 18px; cursor: pointer;
+    }
+    .deck-hint {
+      position: fixed; bottom: 26px; right: 28px;
+      color: rgba(255,255,255,0.4); font: 11px/1 ui-monospace, Menlo, monospace;
+      letter-spacing: 0.2em; text-transform: uppercase; z-index: 999;
+    }
+  </style>
+  <style>
+    /* Per-deck — Swiss International sample (framework-compatible) */
+    .s01 { background: var(--accent); color: #fff; padding: 96px; justify-content: flex-end; }
+    .s01 h1 { font-size: 120px; font-weight: 700; letter-spacing: -0.03em; line-height: 0.95; max-width: 14ch; }
+    .s01 .meta { margin-top: 32px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+    .s06 { padding: 72px 96px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 0; }
+    .s06 h2 { grid-column: 1 / -1; font-size: 48px; margin-bottom: 48px; }
+    .kpi { grid-column: span 4; border-top: 1px solid var(--accent); padding-top: 24px; }
+    .kpi .n { font-size: 72px; font-weight: 700; color: var(--accent); line-height: 1; }
+    .kpi .l { margin-top: 12px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="deck-stage" id="deck-stage">
+    <section class="slide active s01" data-screen-label="01 Cover" data-od-id="s01">
+      <h1 data-od-id="s01-title">Product road map</h1>
+      <div class="meta" data-od-id="s01-meta">Swiss International · sample</div>
+    </section>
+    <section class="slide s06" data-screen-label="02 KPI" data-od-id="s06">
+      <h2 data-od-id="s06-title">Quarter snapshot</h2>
+      <div class="kpi" data-od-id="kpi-1"><div class="n">42</div><div class="l">Ships</div></div>
+      <div class="kpi" data-od-id="kpi-2"><div class="n">18</div><div class="l">Experiments</div></div>
+      <div class="kpi" data-od-id="kpi-3"><div class="n">9</div><div class="l">Partners</div></div>
+      <div class="kpi" data-od-id="kpi-4"><div class="n">3</div><div class="l">Regions</div></div>
+    </section>
+  </div>
+  <nav class="deck-counter" role="navigation" aria-label="Deck navigation">
+    <button type="button" id="deck-prev" aria-label="Previous slide">‹</button>
+    <span class="deck-count"><span id="deck-cur">01</span> <span class="total">/ <span id="deck-total">02</span></span></span>
+    <button type="button" id="deck-next" aria-label="Next slide">›</button>
+  </nav>
+  <div class="deck-hint">← / → · space</div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var prev = document.getElementById('deck-prev');
+      var next = document.getElementById('deck-next');
+      var cur = document.getElementById('deck-cur');
+      var total = document.getElementById('deck-total');
+      var idx = 0;
+      function fit() {
+        var s = Math.min((window.innerWidth - 24) / 1920, (window.innerHeight - 24) / 1080);
+        if (!isFinite(s) || s <= 0) s = 1;
+        root.style.setProperty('--deck-scale', String(s));
+      }
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function paint() {
+        slides.forEach(function (el, i) { el.classList.toggle('active', i === idx); });
+        if (cur) cur.textContent = pad2(idx + 1);
+        if (total) total.textContent = pad2(slides.length);
+        if (prev) prev.toggleAttribute('disabled', idx <= 0);
+        if (next) next.toggleAttribute('disabled', idx >= slides.length - 1);
+      }
+      function go(i) { idx = Math.max(0, Math.min(slides.length - 1, i)); paint(); }
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      }, true);
+      if (prev) prev.addEventListener('click', function () { go(idx - 1); });
+      if (next) next.addEventListener('click', function () { go(idx + 1); });
+      window.addEventListener('resize', fit);
+      fit(); paint();
+    })();
+  </script>
+</body>
+</html>

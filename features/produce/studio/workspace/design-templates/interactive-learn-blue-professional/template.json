@@ -1,0 +1,47 @@
+{
+  "slug": "interactive-learn-blue-professional",
+  "name": "Blue Professional · Hypothesis Workbench",
+  "tagline": "Cream and cobalt skin for slider-driven hypothesis and power labs.",
+  "mood": [
+    "professional",
+    "calm",
+    "academic",
+    "trustworthy"
+  ],
+  "occasion": [
+    "journal club prep",
+    "classroom",
+    "self-study",
+    "interactive learning",
+    "biostatistics",
+    "experimental design",
+    "knowledge visualization",
+    "grant prep"
+  ],
+  "tone": [
+    "measured",
+    "precise",
+    "collegial",
+    "evidence-based"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "cream": "#F7F4EC",
+    "cobalt": "#1F4BFF",
+    "ink": "#1A1F2E",
+    "muted": "#5C6578",
+    "description": "warm cream paper with cobalt accent bars and serif display headlines"
+  },
+  "typography": {
+    "display": "Source Serif 4",
+    "body": "Inter",
+    "style": "serif display for titles, Inter for controls and readouts"
+  },
+  "scheme": "light",
+  "best_for": "Interactive learning PPT, knowledge visualization deck, game-based learning slides — slider-driven power gauge infographic embedded in full Blue Professional multi-slide deck.",
+  "avoid_for": "Playful youth-facing content that needs loud color blocks or poster typography.",
+  "slide_count": 10,
+  "navigation": "multi-slide deck (progress bar, nav buttons, keyboard) + power-lab sliders on dashboard slide",
+  "source": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/blue-professional"
+}

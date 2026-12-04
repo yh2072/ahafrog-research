@@ -1,0 +1,86 @@
+#!/bin/bash
+set -euo pipefail
+
+# Vendor the Node runtime(s) the Studio daemon runs on.
+#
+#   fetch_node              fetch every arch in STUDIO_NODE_ARCHS
+#   fetch_node -a arm64     fetch one
+#
+# Downloads land in node/darwin-<arch>/node and are reused, so this is a no-op
+# on a second run. Only the `bin/node` member of the tarball is kept -- npm,
+# corepack and the headers are 60 MB of things a packaged daemon never calls.
+#
+# Why this exists at all, rather than using whatever node the user has: the
+# daemon loads native modules (better-sqlite3, node-pty) compiled against one
+# ABI. A user's own node is whichever version they happen to have installed,
+# and an ABI mismatch does not fail at startup -- the daemon starts and then
+# crashes partway through a request. Shipping the runtime is what makes those
+# modules a known quantity. See findNode() in
+# features/produce/studio/bridge/daemon.js, which prefers this over PATH.
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+CALLDIR="$(dirname "$SCRIPT_DIR")"
+. "$CALLDIR/config.sh"
+
+archs="$STUDIO_NODE_ARCHS"
+while getopts "a:" opt; do
+	case $opt in
+		a) archs="$OPTARG" ;;
+		*) echo "Usage: $0 [-a arch]" >&2; exit 1 ;;
+	esac
+done
+
+if [ "$(uname -s)" != "Darwin" ]; then
+	echo "fetch_node: only the Mac runtimes are wired up so far" >&2
+	exit 1
+fi
+
+if command -v shasum > /dev/null; then
+	sha256="shasum -a 256"
+else
+	sha256=sha256sum
+fi
+
+for arch in $archs; do
+	target="$CALLDIR/node/darwin-$arch/node"
+	# Indirect expansion: the hashes are per-arch variables in config.sh
+	hash_var="NODE_SHA256_darwin_$arch"
+	hash="${!hash_var:-}"
+	if [ -z "$hash" ]; then
+		echo "fetch_node: no checksum for darwin-$arch in config.sh" >&2
+		exit 1
+	fi
+
+	if [ -x "$target" ]; then
+		# Already there -- but check it is the version config.sh now asks for,
+		# so a version bump is not silently ignored on a machine that fetched
+		# the old one
+		have=$("$target" --version 2>/dev/null || echo "")
+		if [ "$have" = "v$NODE_VERSION" ]; then
+			echo "node v$NODE_VERSION (darwin-$arch) already vendored"
+			continue
+		fi
+		echo "Replacing vendored node $have with v$NODE_VERSION (darwin-$arch)"
+		rm -f "$target"
+	fi
+
+	tmp=$(mktemp -d)
+	trap 'rm -rf "$tmp"' EXIT
+	tarball="node-v$NODE_VERSION-darwin-$arch.tar.xz"
+	url="https://nodejs.org/dist/v$NODE_VERSION/$tarball"
+
+	echo "Fetching $tarball"
+	curl -fL --retry 3 -o "$tmp/$tarball" "$url"
+	echo "$hash  $tmp/$tarball" | $sha256 -c -
+
+	# Just the binary. --strip-components drops the versioned top directory
+	tar -xJf "$tmp/$tarball" -C "$tmp" --strip-components=2 \
+		"node-v$NODE_VERSION-darwin-$arch/bin/node"
+	mkdir -p "$(dirname "$target")"
+	mv "$tmp/node" "$target"
+	chmod 755 "$target"
+	rm -rf "$tmp"
+	trap - EXIT
+
+	echo "  -> $target  ($(du -h "$target" | cut -f1))"
+done

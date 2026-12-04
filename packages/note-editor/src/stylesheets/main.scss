@@ -1,0 +1,51 @@
+
+$mobile: false;
+@if $platform == 'ios' or $platform == 'android' {
+	$mobile: true;
+}
+
+//
+// Abstracts
+//
+
+@import "abstracts/mixins";
+@import "abstracts/ahafrog";
+
+//
+// Themes
+//
+
+@import "themes/light";
+@import "themes/dark";
+
+//
+// Base
+//
+
+@import "base/base";
+
+//
+// Components
+//
+
+@import "components/core/core";
+@import "components/core/image";
+@import "components/core/math";
+// ahafrog 的正文块样式必须排在上面三个之后 -- 它靠同形选择器 + 后导入覆盖，
+// 这样 _core.scss / _image.scss / _math.scss 就能保持与上游一致、可直接合并。
+@import "components/core/ahafrog-blocks";
+@import "components/core/code-highlight";
+@import "components/core/block-decorations";
+
+@import "components/ui/popup";
+@import "components/ui/editor";
+@import "components/ui/findbar";
+@import "components/ui/noticebar";
+@import "components/ui/toolbar";
+@import "components/ui/ahafrog-menu";
+@import "components/ui/slash-menu";
+@import "components/ui/ahafrog-drag";
+@import "components/ui/ahafrog-outline";
+// 覆盖 _popup.scss 的底座样式，必须排在它之后
+@import "components/ui/ahafrog-popup";
+

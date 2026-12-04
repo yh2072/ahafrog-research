@@ -1,0 +1,58 @@
+{
+  "name": "ahafrog-follow",
+  "displayName": "AhaFrog: follow the library, open Office files and PDFs in the app",
+  "description": "Reveals in the explorer the folder AhaFrog-Research's project files pane is showing, opens Word, Excel, PowerPoint and PDF files in AhaFrog (its editors, its reader), shows files in Finder and moves them to the Trash through the app, and tells the chat where files dropped on it from the app are.",
+  "version": "1.0.0",
+  "publisher": "ahafrog",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCustomEditor:ahafrog.officeFile",
+    "onCommand:ahafrog.chatDrop",
+    "onCommand:ahafrog.revealInApp",
+    "onCommand:ahafrog.trashInApp"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "ahafrog.officeFile",
+        "displayName": "AhaFrog Office",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          },
+          {
+            "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.pptx"
+          },
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "workbench.action.closeActiveEditor",
+        "key": "cmd+w",
+        "when": "isMac"
+      }
+    ]
+  }
+}

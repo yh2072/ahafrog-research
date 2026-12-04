@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="600" y="70" font-size="30" font-weight="700" fill="#1e2430" text-anchor="middle">图形摘要标题</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#636c7c"/></marker></defs>
+  <g><circle cx="220" cy="300" r="130" fill="#e5f0fa"/><circle cx="220" cy="270" r="52" fill="#7fb9e6"/>
+    <text x="220" y="372" font-size="20" font-weight="700" fill="#2b6a9b" text-anchor="middle">输入 / 样本</text>
+    <text x="220" y="398" font-size="14" fill="#4a5363" text-anchor="middle">n = 120</text></g>
+  <path d="M370 300H470" stroke="#636c7c" stroke-width="3" marker-end="url(#arrow)"/>
+  <g><rect x="490" y="170" width="220" height="260" rx="24" fill="#eef3da"/><rect x="545" y="215" width="110" height="80" rx="12" fill="#b7c96a"/>
+    <text x="600" y="345" font-size="20" font-weight="700" fill="#556a12" text-anchor="middle">处理 / 方法</text>
+    <text x="600" y="372" font-size="14" fill="#4a5363" text-anchor="middle">关键操作</text></g>
+  <path d="M730 300H830" stroke="#636c7c" stroke-width="3" marker-end="url(#arrow)"/>
+  <g><circle cx="980" cy="300" r="130" fill="#ffeadb"/><path d="M930 320l35 30 70-80" fill="none" stroke="#ff8f45" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="980" y="398" font-size="20" font-weight="700" fill="#a84a08" text-anchor="middle">发现 / 结果</text></g>
+  <text x="600" y="530" font-size="16" fill="#4a5363" text-anchor="middle">一句话总结：A 通过 B 导致 C。</text>
+</svg>

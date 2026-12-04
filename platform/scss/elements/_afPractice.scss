@@ -1,0 +1,519 @@
+// The practice panel over the reader (features/understand/readerPractice.js):
+// one exercise at a time under a progress bar, and a bottom bar that holds
+// Check, then turns green or red with the verdict and Continue.
+
+.af-practice {
+	position: fixed;
+	inset: 96px 24px auto auto;
+	margin: 0;
+	width: min(460px, calc(100vw - 48px));
+	max-height: calc(100vh - 140px);
+	overflow: auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-3);
+	padding: var(--af-space-4);
+	border: var(--af-rule);
+	border-radius: var(--af-radius-lg);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	box-shadow: var(--af-shadow-hard-lg);
+	font-family: var(--af-font-body);
+	font-size: 13px;
+	line-height: var(--af-line-height);
+
+	&:focus-visible {
+		outline: none;
+	}
+
+	// A long exercise scrolls the panel; it never squeezes a two-line
+	// option down onto the one below it
+	> *,
+	.af-practice-body > *,
+	.af-practice-choices > * {
+		flex-shrink: 0;
+	}
+}
+
+.af-practice-head {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+	// The handle: drag the panel by it (readerPractice.js, _makeDraggable)
+	cursor: grab;
+	user-select: none;
+	touch-action: none;
+
+	.af-practice-close {
+		cursor: pointer;
+	}
+}
+
+.af-practice.is-dragging {
+	user-select: none;
+
+	.af-practice-head {
+		cursor: grabbing;
+	}
+}
+
+.af-practice-kicker {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: 15px;
+}
+
+.af-practice-scope {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 2px 10px;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-accent-soft);
+	color: var(--af-accent-text);
+	font-size: 12px;
+	font-weight: var(--af-weight-strong);
+}
+
+.af-practice-progress {
+	height: 8px;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-sunken);
+	overflow: hidden;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-practice-progress-fill {
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--af-accent);
+	transition: width var(--af-duration-normal) var(--af-ease-soft);
+}
+
+.af-practice-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-3);
+	min-height: 180px;
+}
+
+.af-practice-kind,
+.af-practice-again {
+	font-size: 11px;
+	font-weight: var(--af-weight-strong);
+	letter-spacing: var(--af-tracking-kicker);
+	text-transform: uppercase;
+	color: var(--af-ink-faint);
+}
+
+.af-practice-again {
+	color: var(--af-warning);
+}
+
+.af-practice-prompt {
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--af-ink);
+	user-select: text;
+}
+
+.af-practice-hint {
+	font-size: 12px;
+	color: var(--af-ink-faint);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.af-practice-pending {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--af-space-2);
+	min-height: 180px;
+	padding: var(--af-space-3);
+	border: 1px dashed var(--af-line-strong);
+	border-radius: var(--af-radius-md);
+	color: var(--af-ink-faint);
+	text-align: center;
+
+	&.is-error {
+		color: var(--af-danger);
+	}
+}
+
+// Multiple choice and true/false
+.af-practice-choices {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-2);
+}
+
+// A div with role="radio" (see _renderChoices), so there is no button
+// internals to fight: height is just its content
+.af-practice-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--af-space-2);
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 12px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font: inherit;
+	text-align: start;
+	white-space: normal;
+	cursor: pointer;
+	user-select: none;
+
+	.af-practice-choice-text {
+		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	&[aria-disabled="true"] {
+		cursor: default;
+	}
+
+	&:hover:not([aria-disabled="true"]) {
+		border-color: var(--af-accent);
+		background: var(--af-accent-soft);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&.is-selected {
+		border-color: var(--af-accent);
+		background: var(--af-accent-soft);
+		color: var(--af-accent-text);
+	}
+
+	&.is-correct {
+		border-color: var(--af-success);
+		background: var(--af-matcha-soft);
+		color: var(--af-ink);
+	}
+
+	&.is-wrong {
+		border-color: var(--af-danger);
+		background: var(--af-pink-soft);
+		color: var(--af-ink);
+	}
+}
+
+.af-practice-key {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-sm);
+	font-size: 11px;
+	color: var(--af-ink-faint);
+}
+
+// Fill in the blank and ordering: a word bank of chips
+.af-practice-cloze {
+	line-height: 2.1;
+}
+
+.af-practice-slot {
+	appearance: none;
+	display: inline-block;
+	min-width: 72px;
+	min-height: 26px;
+	margin: 0 4px;
+	padding: 0 10px;
+	vertical-align: middle;
+	border: none;
+	border-bottom: 2px solid var(--af-line-strong);
+	border-radius: 0;
+	background: transparent;
+	color: var(--af-accent-text);
+	font: inherit;
+	font-weight: var(--af-weight-strong);
+	line-height: 26px;
+
+	&.is-filled {
+		border-radius: var(--af-radius-sm);
+		border-bottom-color: var(--af-accent);
+		background: var(--af-accent-soft);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.af-practice-bank,
+.af-practice-pool {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--af-space-2);
+}
+
+.af-practice-chip {
+	appearance: none;
+	min-height: 30px;
+	padding: 4px 12px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-raised);
+	box-shadow: 0 2px 0 var(--af-line-strong);
+	color: var(--af-ink);
+	font: inherit;
+	text-align: start;
+
+	&:hover:not(:disabled) {
+		border-color: var(--af-accent);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&:disabled {
+		opacity: .35;
+		box-shadow: none;
+	}
+
+	&.is-placed:disabled {
+		opacity: 1;
+	}
+}
+
+.af-practice-answer-row {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-2);
+	min-height: 44px;
+	margin: 0;
+	padding: var(--af-space-2) var(--af-space-2) var(--af-space-2) 28px;
+	border: 1px dashed var(--af-line-strong);
+	border-radius: var(--af-radius-md);
+
+	&.is-empty::before {
+		content: attr(data-placeholder);
+		margin-inline-start: -16px;
+		color: var(--af-ink-faint);
+		font-size: 12px;
+	}
+
+	li::marker {
+		color: var(--af-ink-faint);
+	}
+}
+
+// Flashcards
+.af-practice-card {
+	appearance: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--af-space-3);
+	min-height: 160px;
+	padding: var(--af-space-4);
+	border: var(--af-rule);
+	border-radius: var(--af-radius-lg);
+	background: var(--af-surface-sunken);
+	color: var(--af-ink);
+	font: inherit;
+	text-align: center;
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&.is-flipped {
+		background: var(--af-surface-raised);
+	}
+}
+
+.af-practice-card-front {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: 17px;
+}
+
+.af-practice-card-back {
+	padding-top: var(--af-space-3);
+	border-top: var(--af-rule-thin);
+	color: var(--af-ink-soft);
+	font-size: 14px;
+	line-height: 1.55;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// The bottom bar
+.af-practice-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--af-space-2);
+	margin: 0 calc(-1 * var(--af-space-4)) calc(-1 * var(--af-space-4));
+	padding: var(--af-space-3) var(--af-space-4);
+	border-top: var(--af-rule-thin);
+	border-radius: 0 0 var(--af-radius-lg) var(--af-radius-lg);
+	transition: background var(--af-duration-quick) var(--af-ease-soft);
+
+	&:empty {
+		display: none;
+	}
+
+	&.is-right {
+		background: var(--af-matcha-soft);
+		border-top-color: var(--af-success);
+	}
+
+	&.is-wrong {
+		background: var(--af-pink-soft);
+		border-top-color: var(--af-danger);
+	}
+}
+
+.af-practice-verdict {
+	flex: 1 1 200px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+
+	strong {
+		font-size: 14px;
+	}
+
+	.is-right & strong {
+		color: var(--af-success);
+	}
+
+	.is-wrong & strong {
+		color: var(--af-danger);
+	}
+}
+
+.af-practice-solution {
+	font-weight: var(--af-weight-strong);
+}
+
+.af-practice-explanation {
+	font-size: 12px;
+	color: var(--af-ink-soft);
+}
+
+.af-practice-btn {
+	appearance: none;
+	min-height: 30px;
+	padding: 4px 16px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font: inherit;
+	font-weight: var(--af-weight-strong);
+
+	&:hover:not(:disabled) {
+		background: var(--af-accent-soft);
+		border-color: var(--af-accent);
+		color: var(--af-accent-text);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&:disabled {
+		opacity: .5;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	&.is-primary {
+		background: var(--af-accent);
+		border-color: var(--af-accent);
+		color: var(--af-accent-ink);
+
+		&:hover:not(:disabled) {
+			background: var(--af-accent-hover);
+			color: var(--af-accent-ink);
+		}
+	}
+}
+
+.af-practice-close {
+	margin-inline-start: auto;
+	min-height: 26px;
+	width: 26px;
+	padding: 0;
+	border-color: transparent;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--af-ink-faint);
+}
+
+// The end of a round
+.af-practice-summary {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--af-space-2);
+	padding: var(--af-space-3) 0;
+	text-align: center;
+}
+
+.af-practice-summary-title {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: 18px;
+}
+
+.af-practice-stats {
+	display: flex;
+	gap: var(--af-space-3);
+}
+
+.af-practice-stat {
+	min-width: 96px;
+	padding: var(--af-space-2) var(--af-space-3);
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	background: var(--af-surface-sunken);
+}
+
+.af-practice-stat-value {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: 20px;
+	color: var(--af-accent-text);
+}
+
+.af-practice-stat-label {
+	font-size: 11px;
+	color: var(--af-ink-faint);
+}

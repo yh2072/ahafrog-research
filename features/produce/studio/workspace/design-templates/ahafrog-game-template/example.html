@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>欧姆定律微课 — Creative Mode 互动课件</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="assets/deck-stage.js"></script>
+<style>
+  :root{
+    --cream:#EFE9D9;
+    --cream-2:#E4DCC4;
+    --green:#1F8A4C;
+    --green-dark:#136636;
+    --pink:#F06CA8;
+    --pink-dark:#D14E8B;
+    --orange:#E85A1F;
+    --yellow:#F5C518;
+    --ink:#0F0F0F;
+    --ink-2:#2A2A2A;
+    --rule:#0F0F0F;
+  }
+  html, body { margin:0; padding:0; background:#000; }
+  body { font-family:"Space Grotesk","Noto Sans SC", system-ui, sans-serif; color:var(--ink); }
+
+  deck-stage > section{
+    width:1920px; height:1080px;
+    background:var(--cream);
+    color:var(--ink);
+    position:relative;
+    overflow:hidden;
+    box-sizing:border-box;
+  }
+
+  /* shared */
+  .display { font-family:"Archivo Black","Noto Sans SC", sans-serif; font-weight:900; letter-spacing:-.01em; line-height:.92; text-transform:uppercase; }
+  .mono { font-family:"JetBrains Mono","Noto Sans SC", monospace; }
+  .body { font-family:"Space Grotesk","Noto Sans SC", sans-serif; }
+
+  .slide-meta{
+    position:absolute; left:64px; right:64px; bottom:40px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink);
+  }
+  .slide-meta .dot{ width:10px; height:10px; background:var(--ink); border-radius:50%; display:inline-block; margin:0 14px; transform:translateY(-2px); }
+
+  .topbar{
+    position:absolute; left:64px; right:64px; top:48px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .topbar .pill{
+    border:2px solid var(--ink); padding:6px 14px; border-radius:999px;
+  }
+
+  /* --- SLIDE 1: TITLE / POSTER --- */
+  .s1 .title{
+    position:absolute; left:96px; top:50%; transform:translateY(-50%);
+    font-size:200px; color:var(--ink); width:900px;
+  }
+  .s1 .title .row{ display:block; }
+  .s1 .poster{
+    position:absolute; right:96px; top:140px; bottom:140px;
+    width:760px;
+    background:var(--green);
+    border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s1 .poster .switch{
+    position:relative; width:380px; height:380px;
+    background:var(--pink); border:4px solid var(--ink);
+    box-shadow: 24px 24px 0 var(--orange), 24px 24px 0 4px var(--ink);
+  }
+  .s1 .poster .switch .lever{
+    position:absolute; top:64px; left:64px; width:240px; height:170px;
+    background:#FBD0E3; border:4px solid var(--ink);
+    transform: skewY(-8deg);
+  }
+  .s1 .poster .switch .lever:after{
+    content:""; position:absolute; left:0; right:0; bottom:-30px; height:30px;
+    background:var(--pink-dark); border:4px solid var(--ink); border-top:0;
+  }
+  .s1 .poster .switch .label-on{
+    position:absolute; top:78px; right:60px; font-family:"Archivo Black"; font-size:32px; color:var(--ink);
+  }
+  .s1 .poster .switch .label-off{
+    position:absolute; bottom:48px; left:0; right:0; text-align:center;
+    font-family:"Archivo Black"; font-size:32px; color:var(--ink);
+  }
+  .s1 .tagline{
+    position:absolute; left:96px; top:160px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink);
+  }
+  .s1 .tagline span{ display:inline-block; width:60px; height:3px; background:var(--ink); vertical-align:middle; margin-right:18px; transform:translateY(-3px);}
+  .s1 .footnote{
+    position:absolute; left:96px; bottom:140px;
+    font-family:"Space Grotesk","Noto Sans SC", sans-serif; font-size:26px; color:var(--ink-2); max-width:760px; line-height:1.5;
+  }
+
+  /* --- SLIDE 2: INTERACTIVE CIRCUIT LAB (rebuilt interior) --- */
+  .lab .lab-kicker{
+    position:absolute; left:96px; top:118px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.14em;
+    background:var(--ink); color:var(--cream); padding:8px 16px; display:inline-block; white-space:nowrap;
+  }
+  .lab .lab-h{
+    position:absolute; margin:0; left:92px; top:166px; font-size:100px; line-height:.9; color:var(--ink);
+  }
+  .lab .lab-h .accent{ color:var(--orange); }
+  .lab .lab-sub{
+    position:absolute; margin:0; left:96px; top:280px; right:96px;
+    font-size:24px; line-height:1.35; color:var(--ink-2); max-width:1300px;
+  }
+
+  .lab .panel{ position:absolute; border:4px solid var(--ink); box-sizing:border-box; }
+  .lab .panel .cap{
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; letter-spacing:.1em; text-transform:uppercase;
+  }
+
+  /* controls */
+  .lab .controls{ left:96px; top:372px; width:604px; height:548px; background:var(--cream); padding:26px 30px; }
+  .lab .controls .cap{ display:flex; justify-content:space-between; align-items:center; }
+  .lab .switch-row{ display:flex; align-items:center; gap:22px; margin-top:22px; }
+  .lab .toggle{
+    appearance:none; border:4px solid var(--ink); background:var(--cream-2);
+    width:150px; height:104px; position:relative; cursor:pointer; padding:0; flex:0 0 auto;
+    box-shadow: 10px 10px 0 var(--ink);
+    transition: background .18s cubic-bezier(.23,1,.32,1), box-shadow .18s;
+  }
+  .lab .toggle[data-on="1"]{ background:var(--green); box-shadow: 10px 10px 0 var(--ink); }
+  .lab .toggle .knob{
+    position:absolute; left:10px; top:10px; width:64px; height:66px;
+    background:#FBD0E3; border:4px solid var(--ink);
+    transform: translateY(18px) skewY(-8deg);
+    transition: transform .18s cubic-bezier(.23,1,.32,1), background .18s;
+  }
+  .lab .toggle[data-on="1"] .knob{ background:var(--yellow); transform: translateX(66px) translateY(-2px) skewY(-8deg); }
+  .lab .sw-meta{ line-height:1.2; }
+  .lab .sw-meta .t{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:36px; }
+  .lab .sw-meta .js-sw-state{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; color:var(--ink-2); display:block; margin-top:6px; }
+
+  .lab .slider{ margin-top:24px; }
+  .lab .slider .row1{ display:flex; justify-content:space-between; align-items:baseline; }
+  .lab .slider .name{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:23px; letter-spacing:.06em; text-transform:uppercase; }
+  .lab .slider .val{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:44px; line-height:.9; }
+  .lab .slider .val .u{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; margin-left:4px; }
+  .lab input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:16px; margin:12px 0 4px;
+    background:var(--cream-2); border:3px solid var(--ink); cursor:pointer;
+  }
+  .lab input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:30px; height:38px; background:var(--pink);
+    border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); cursor:grab;
+  }
+  .lab input[type=range]::-moz-range-thumb{
+    width:30px; height:38px; background:var(--pink); border:3px solid var(--ink); cursor:grab; border-radius:0;
+  }
+  .lab .slider.r input[type=range]::-webkit-slider-thumb{ background:var(--yellow); }
+  .lab .slider.r input[type=range]::-moz-range-thumb{ background:var(--yellow); }
+  .lab .ticks{ display:flex; justify-content:space-between; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:18px; color:var(--ink-2); }
+  .lab .chips{ position:absolute; left:30px; right:30px; bottom:24px; display:flex; gap:10px; flex-wrap:wrap; }
+  .lab .chip{
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:19px; letter-spacing:.02em;
+    border:3px solid var(--ink); padding:7px 12px; background:var(--cream-2);
+  }
+  .lab .chip.target{ background:var(--yellow); }
+
+  /* stage — the circuit world */
+  .lab .stage{ left:732px; top:372px; width:756px; height:548px; background:var(--green); overflow:hidden; }
+  .lab .stage .cap{ position:absolute; left:22px; top:18px; color:var(--cream); z-index:3; }
+  .lab .stage .cap .live{ display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--yellow); margin-right:8px; transform:translateY(1px); animation:pulseDot 1.1s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .lab .stage svg.circuit{ position:absolute; left:28px; top:52px; width:700px; height:452px; }
+  .lab .stage .wtrack{ position:absolute; left:648px; top:208px; width:16px; height:150px; z-index:5; background:rgba(15,15,15,.28); border:2px solid var(--ink); }
+  .lab .stage .wiper{ position:absolute; left:-14px; width:42px; height:20px; margin-top:-10px; background:var(--yellow); border:3px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink); cursor:grab; touch-action:none; display:flex; align-items:center; justify-content:center; }
+  .lab .stage .wiper:active{ cursor:grabbing; }
+  .lab .stage .wiper .wl{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:13px; color:var(--ink); }
+  .lab .stage .status{
+    position:absolute; left:22px; right:22px; bottom:18px; z-index:3;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:23px; letter-spacing:.02em;
+    background:var(--cream); color:var(--ink); border:3px solid var(--ink); padding:9px 14px;
+  }
+  .lab .stage .status[data-kind="good"]{ background:var(--yellow); }
+  .lab .stage .status[data-kind="bright"]{ background:var(--orange); color:var(--cream); }
+  .lab .stage .status[data-kind="mistake"],
+  .lab .stage .status[data-kind="burned"]{ background:var(--ink); color:var(--orange); }
+
+  /* mascot — 灯泡君 reacts to state */
+  .lab .stage .mascot{ position:absolute; right:20px; top:16px; width:92px; height:92px; z-index:3; }
+  .lab .mascot .mouth, .lab .mascot .eye-x, .lab .mascot .eye-dot, .lab .mascot .eye-star{ display:none; }
+  .lab .mascot[data-mood="idle"] .m-flat, .lab .mascot[data-mood="idle"] .eye-dot,
+  .lab .mascot[data-mood="dim"]  .m-flat, .lab .mascot[data-mood="dim"] .eye-dot,
+  .lab .mascot[data-mood="good"] .m-smile, .lab .mascot[data-mood="good"] .eye-dot,
+  .lab .mascot[data-mood="danger"] .m-worry, .lab .mascot[data-mood="danger"] .eye-dot,
+  .lab .mascot[data-mood="happy"] .m-grin, .lab .mascot[data-mood="happy"] .eye-star,
+  .lab .mascot[data-mood="burned"] .m-flat, .lab .mascot[data-mood="burned"] .eye-x{ display:block; }
+
+  /* meters */
+  .lab .instr{ left:1520px; top:372px; width:304px; height:548px; background:var(--cream-2); padding:22px 22px; }
+  .lab .meter{ margin-top:22px; }
+  .lab .meter .lbl{ display:flex; justify-content:space-between; align-items:baseline; }
+  .lab .meter .lbl .n{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:21px; letter-spacing:.06em; text-transform:uppercase; }
+  .lab .meter .lbl .v{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:40px; line-height:.85; }
+  .lab .meter .lbl .v .u{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:19px; margin-left:3px; }
+  .lab .meter .track{ position:relative; height:28px; border:3px solid var(--ink); background:var(--cream); overflow:hidden; margin-top:8px; }
+  .lab .meter .fill{ position:absolute; left:0; top:0; bottom:0; width:0; background:var(--green); transition:width .1s linear, background .1s linear; }
+  .lab .meter .danger{ position:absolute; top:0; bottom:0; right:0; left:71.4%; border-left:2px dashed var(--orange);
+    background:repeating-linear-gradient(45deg, transparent 0 5px, rgba(232,90,31,.4) 5px 10px); pointer-events:none; }
+  .lab .meter .band{ position:absolute; top:0; bottom:0; left:45%; width:10%; border-left:2px solid var(--ink); border-right:2px solid var(--ink);
+    background:rgba(245,197,24,.35); pointer-events:none; }
+  .lab .meter .scale{ display:flex; justify-content:space-between; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:17px; color:var(--ink-2); margin-top:5px; }
+  .lab .readouts{ position:absolute; left:22px; right:22px; bottom:22px; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; line-height:1.5; }
+  .lab .readouts .k{ color:var(--ink-2); }
+  .lab .readouts b{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; }
+  .lab .verdict{
+    position:absolute; left:22px; right:22px; bottom:150px;
+    border:3px solid var(--ink); background:var(--cream); padding:8px 12px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:20px; text-align:center;
+  }
+  .lab .verdict[data-kind="good"]{ background:var(--green); color:var(--cream); }
+  .lab .verdict[data-kind="bright"], .lab .verdict[data-kind="mistake"], .lab .verdict[data-kind="burned"]{ background:var(--orange); color:var(--cream); }
+
+  /* toast / mistake / win overlays (Creative Mode vocabulary) */
+  .lab .toast{
+    position:absolute; left:50%; bottom:44px; transform:translate(-50%,10px);
+    background:var(--ink); color:var(--cream); font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px;
+    padding:12px 22px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s cubic-bezier(.23,1,.32,1); z-index:20;
+  }
+  .lab .toast[data-show]{ opacity:1; transform:translate(-50%,0); }
+
+  .lab .oops{
+    position:absolute; left:732px; top:372px; width:756px; height:548px; z-index:15;
+    display:none; align-items:center; justify-content:center; flex-direction:column; gap:22px;
+    background:rgba(15,15,15,.86); color:var(--cream); text-align:center;
+  }
+  .lab .oops[data-show]{ display:flex; }
+  .lab .oops .big{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:74px; color:var(--orange); line-height:.95; text-transform:uppercase; }
+  .lab .oops .js-oops-msg{ font-family:"Space Grotesk","Noto Sans SC", sans-serif; font-size:26px; max-width:560px; line-height:1.4; }
+  .lab .oops .reset{
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:28px; text-transform:uppercase;
+    background:var(--yellow); color:var(--ink); border:4px solid var(--cream); padding:14px 28px; cursor:pointer;
+    box-shadow:8px 8px 0 var(--pink);
+  }
+
+  .lab .win{
+    position:absolute; left:732px; top:372px; width:756px; height:548px; z-index:16;
+    display:none; align-items:center; justify-content:center; flex-direction:column;
+    background:var(--green-dark); color:var(--cream); text-align:center; padding:0 60px; cursor:pointer;
+  }
+  .lab .win[data-show]{ display:flex; }
+  .lab .win .win-dismiss{ margin-top:22px; font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.06em; color:rgba(239,233,217,.75); }
+  /* persistent trophy that replaces the modal so the sim stays visible & playable */
+  .lab .stage .done-badge{ position:absolute; left:50%; top:12px; transform:translateX(-50%) rotate(-3deg); z-index:4; display:none;
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:20px; background:var(--pink); color:var(--ink);
+    border:3px solid var(--ink); padding:5px 14px; box-shadow:4px 4px 0 var(--ink); white-space:nowrap; }
+  .lab .stage.solved .done-badge{ display:block; }
+  .lab .win .stamp{
+    width:200px; height:200px; background:var(--pink); border:5px solid var(--cream);
+    display:flex; align-items:center; justify-content:center; transform:rotate(-6deg); margin-bottom:26px;
+  }
+  .lab .win .stamp .inner{
+    width:162px; height:162px; border:4px solid var(--cream); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900;
+  }
+  .lab .win .stamp .inner .big{ font-size:40px; line-height:.9; }
+  .lab .win .stamp .inner .sm{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:18px; letter-spacing:.1em; margin-top:8px; font-weight:400; }
+  .lab .win .headline{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:60px; text-transform:uppercase; line-height:.95; }
+  .lab .win .js-win-msg{ font-family:"Space Grotesk","Noto Sans SC", sans-serif; font-size:26px; max-width:560px; line-height:1.45; margin-top:16px; }
+
+  /* --- SLIDE 3: STAT GRID 2x2 --- */
+  .s3 .h{
+    position:absolute; left:96px; top:130px; right:96px;
+    font-size:72px; line-height:.95; color:var(--ink);
+  }
+  .s3 .grid{
+    position:absolute; left:96px; right:96px; top:380px;
+    display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap:28px; bottom:110px;
+  }
+  .s3 .cell{
+    border:4px solid var(--ink); padding:28px 32px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .s3 .cell .num-wrap{ padding-top:32px; }
+  .s3 .cell .num{ font-family:"Archivo Black"; font-size:96px; line-height:.9; }
+  .s3 .cell .num small{ font-family:"JetBrains Mono"; font-size:34px; letter-spacing:.02em; }
+  .s3 .cell .lbl{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.12em; text-transform:uppercase; }
+  .s3 .cell .desc{ font-size:24px; line-height:1.35; max-width:560px; color:var(--ink-2); margin-top:6px;}
+  .s3 .c1{ background:var(--green); color:var(--cream); }
+  .s3 .c1 .desc{ color:var(--cream); }
+  .s3 .c2{ background:var(--pink); }
+  .s3 .c3{ background:var(--cream); }
+  .s3 .c4{ background:var(--orange); color:var(--cream);}
+  .s3 .c4 .desc{ color:var(--cream); }
+  .s3 .cell .corner{ position:absolute; top:24px; right:28px; font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.1em; }
+
+  /* --- SLIDE 4: ISOMETRIC DIAGRAM --- */
+  .s4 .h{
+    position:absolute; left:96px; top:96px; right:900px; font-size:96px; color:var(--ink);
+  }
+  .s4 .sub{
+    position:absolute; left:96px; top:470px; right:1000px;
+    font-size:25px; line-height:1.5; color:var(--ink-2);
+  }
+  .s4 .legend{
+    position:absolute; left:96px; bottom:140px; display:flex; flex-direction:column; gap:18px;
+  }
+  .s4 .legend .row{ display:flex; align-items:center; gap:16px; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.04em; }
+  .s4 .legend .sw{ width:28px; height:28px; border:3px solid var(--ink); flex:0 0 auto; }
+  .s4 .iso{
+    position:absolute; right:80px; top:120px; width:920px; height:840px;
+    background:var(--green); border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s4 .stack{ position:relative; width:560px; height:560px; }
+  .s4 .blk{
+    position:absolute; width:300px; height:120px; border:4px solid var(--ink);
+    box-shadow: 18px 18px 0 var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s4 .b1{ background:var(--pink); top:60px; left:130px; }
+  .s4 .b2{ background:var(--yellow); top:200px; left:60px; width:380px; }
+  .s4 .b3{ background:var(--orange); top:340px; left:160px; }
+  .s4 .b4{ background:var(--cream); top:460px; left:80px; width:340px; }
+  .s4 .blk .tag{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:26px; letter-spacing:.06em; }
+  .s4 .b3 .tag, .s4 .b1 .tag{ color:var(--cream); }
+
+  /* --- SLIDE 5: BAR CHART --- */
+  .s5 .h{
+    position:absolute; left:96px; top:96px; right:600px; font-size:84px; color:var(--ink);
+  }
+  .s5 .axis-y{
+    position:absolute; left:96px; top:380px; width:64px; height:520px;
+    border-right:3px solid var(--ink);
+    display:flex; flex-direction:column-reverse; justify-content:space-between;
+    font-family:"JetBrains Mono"; font-size:24px;
+  }
+  .s5 .axis-y span{ transform:translate(-12px, 6px); text-align:right; width:60px; }
+  .s5 .chart{
+    position:absolute; left:160px; right:96px; top:380px; height:520px;
+    border-bottom:3px solid var(--ink);
+    display:flex; align-items:flex-end; justify-content:space-around; gap:36px;
+    padding:0 40px 0 40px; box-sizing:border-box;
+  }
+  .s5 .bar{
+    flex:1; border:3px solid var(--ink); position:relative; max-width:160px;
+  }
+  .s5 .bar .v{
+    position:absolute; left:0; right:0; top:-44px; text-align:center;
+    font-family:"Archivo Black"; font-size:30px;
+  }
+  .s5 .bar .x{
+    position:absolute; left:0; right:0; bottom:-50px; text-align:center;
+    font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.04em;
+  }
+  .s5 .legend2{
+    position:absolute; right:96px; top:130px; display:flex; flex-direction:column; gap:14px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.04em;
+  }
+  .s5 .legend2 .row{ display:flex; align-items:center; gap:10px; }
+  .s5 .legend2 .sw{ width:22px; height:22px; border:3px solid var(--ink); }
+  .s5 .note{
+    position:absolute; left:160px; right:520px; bottom:80px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:23px; letter-spacing:.02em; color:var(--ink-2);
+  }
+
+  /* --- SLIDE 6: PROCESS / FLOW --- */
+  .s6 .h{
+    position:absolute; left:96px; top:96px; right:96px; font-size:96px; color:var(--ink);
+  }
+  .s6 .flow{
+    position:absolute; left:96px; right:96px; top:380px;
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:28px;
+  }
+  .s6 .step{
+    border:4px solid var(--ink); padding:28px; height:440px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .s6 .step .n{ font-family:"Archivo Black"; font-size:140px; line-height:.85; }
+  .s6 .step .t{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:38px; margin-top:16px; line-height:1; }
+  .s6 .step .d{ font-size:24px; line-height:1.45; margin-top:14px; color:var(--ink-2); }
+  .s6 .step .arrow{
+    position:absolute; right:-22px; top:50%; transform:translateY(-50%);
+    width:0; height:0; border-top:18px solid transparent; border-bottom:18px solid transparent;
+    border-left:24px solid var(--ink); z-index:2;
+  }
+  .s6 .step:last-child .arrow{ display:none; }
+  .s6 .s-1{ background:var(--cream); }
+  .s6 .s-2{ background:var(--pink); }
+  .s6 .s-3{ background:var(--yellow); }
+  .s6 .s-4{ background:var(--green); color:var(--cream); }
+  .s6 .s-4 .d{ color:var(--cream); }
+  .s6 .header-line{
+    position:absolute; left:96px; right:96px; top:290px; height:0;
+    border-top:3px dashed var(--ink);
+  }
+
+  /* --- SLIDE 7: COMPARISON TABLE --- */
+  .s7 .h{
+    position:absolute; left:96px; top:130px; right:500px; font-size:84px; color:var(--ink);
+  }
+  .s7 .table{
+    position:absolute; left:96px; right:96px; top:380px; bottom:140px;
+    border:4px solid var(--ink);
+    display:grid; grid-template-rows: 110px repeat(4, 1fr);
+    background:var(--cream-2);
+  }
+  .s7 .table .row{
+    display:grid; grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    border-bottom:3px solid var(--ink);
+  }
+  .s7 .table .row:last-child{ border-bottom:0; }
+  .s7 .table .row > div{
+    padding:16px 24px; border-right:3px solid var(--ink); display:flex; align-items:center;
+    font-size:24px; line-height:1.25;
+  }
+  .s7 .table .row > div:last-child{ border-right:0; }
+  .s7 .table .head{ background:var(--ink); color:var(--cream); }
+  .s7 .table .head > div{
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:30px;
+    border-right:3px solid var(--cream);
+  }
+  .s7 .table .row .label{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:28px; background:var(--cream);}
+  .s7 .table .row .col-pink{ background:var(--pink); }
+  .s7 .table .row .col-green{ background:var(--green); color:var(--cream); }
+  .s7 .table .row .col-orange{ background:var(--orange); color:var(--cream); }
+  .s7 .badge{
+    position:absolute; right:120px; top:240px;
+    background:var(--yellow); border:4px solid var(--ink);
+    padding:14px 22px; font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:28px;
+    transform:rotate(-4deg);
+  }
+
+  /* --- SLIDE 8: CLOSING / BIG MARK --- */
+  .s8{ background:var(--green) !important; color:var(--cream); }
+  .s8 .topbar, .s8 .slide-meta{ color:var(--cream); }
+  .s8 .topbar .pill{ border-color:var(--cream); }
+  .s8 .slide-meta .dot{ background:var(--cream); }
+  .s8 .h{
+    position:absolute; left:96px; top:220px; right:700px;
+    font-size:200px; color:var(--cream);
+  }
+  .s8 .strap{
+    position:absolute; left:96px; top:720px; right:600px;
+    font-size:30px; line-height:1.5;
+  }
+  .s8 .stamp{
+    position:absolute; right:120px; bottom:160px;
+    width:360px; height:360px; background:var(--pink);
+    border:4px solid var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-6deg);
+  }
+  .s8 .stamp .inner{
+    width:300px; height:300px; border:4px solid var(--cream); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:20px; box-sizing:border-box;
+  }
+  .s8 .stamp .num{ font-family:"Archivo Black"; font-size:72px; line-height:.9; margin-bottom:10px; }
+  .s8 .stamp .lbl{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.12em; margin-top:6px;}
+
+  /* ============ INTERACTIVITY — shared vocabulary ============ */
+  .i-hint{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.05em; text-transform:uppercase;
+    border:3px solid var(--ink); background:var(--yellow); padding:6px 14px; display:inline-flex; align-items:center; gap:9px; }
+  .i-hint .k{ width:11px; height:11px; border-radius:50%; background:var(--ink); animation:pulseDot 1.1s ease-in-out infinite; flex:0 0 auto; }
+  .i-range{ -webkit-appearance:none; appearance:none; height:16px; background:var(--cream-2); border:3px solid var(--ink); cursor:pointer; }
+  .i-range::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:28px; height:36px; background:var(--pink); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); cursor:grab; }
+  .i-range::-moz-range-thumb{ width:28px; height:36px; background:var(--pink); border:3px solid var(--ink); border-radius:0; cursor:grab; }
+  .i-range.y::-webkit-slider-thumb{ background:var(--yellow); }
+  .i-range.y::-moz-range-thumb{ background:var(--yellow); }
+  .i-btn{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; text-transform:uppercase; border:4px solid var(--ink);
+    background:var(--yellow); color:var(--ink); padding:10px 18px; cursor:pointer; box-shadow:6px 6px 0 var(--ink); font-size:22px; }
+  .i-btn:active{ transform:translate(3px,3px); box-shadow:3px 3px 0 var(--ink); }
+
+  /* S1 — the poster switch actually flips the lamp on */
+  .s1 .poster .switch{ cursor:pointer; z-index:2; transition:background .2s cubic-bezier(.23,1,.32,1); }
+  .s1 .poster .lever{ transition:transform .22s cubic-bezier(.23,1,.32,1), background .22s; }
+  .s1 .poster .glow{ position:absolute; inset:0; background:radial-gradient(circle at 50% 46%, rgba(245,197,24,.9), rgba(245,197,24,0) 60%); opacity:0; transition:opacity .25s ease; pointer-events:none; z-index:1; }
+  .s1 .poster.lit .glow{ opacity:1; }
+  .s1 .poster.lit .switch{ background:var(--green); }
+  .s1 .poster.lit .lever{ background:var(--yellow); transform:skewY(-8deg) translate(70px,-6px); }
+  .s1 .poster.lit .label-on{ color:var(--orange); }
+  .s1 .poster .label-off{ transition:opacity .2s; }
+  .s1 .poster.lit .label-off{ opacity:.28; }
+  .s1 .switch-hint{ position:absolute; right:96px; top:78px; z-index:3; }
+
+  /* S3 — U & R are draggable; I & P recompute live across the grid */
+  .s3 .cell .num{ font-size:64px; }
+  .s3 .cell .num-wrap{ padding-top:4px; }
+  .s3 .cell .ctl{ margin:8px 0 6px; }
+  .s3 .cell .live{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:42px; line-height:.9; }
+  .s3 .cell .live .u2{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; margin-left:5px; }
+  .s3 .cell .ctl .i-range{ width:80%; margin-top:8px; }
+  .s3 .cell .tagx{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:18px; letter-spacing:.08em; border:2px solid currentColor; padding:2px 8px; margin-left:8px; vertical-align:middle; }
+  .s3 .cell .desc{ font-size:22px; }
+  .s3 .cell.flash{ animation:s3flash .5s ease; }
+  @keyframes s3flash{ 0%{ filter:brightness(1);} 40%{ filter:brightness(1.28);} 100%{ filter:brightness(1);} }
+
+  /* S4 — DRAG-AND-DROP: build the loop by dragging the four components in */
+  .s4 .lab4{ position:absolute; left:96px; top:558px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; max-width:800px; }
+  .s4 .lab4 .state4{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:32px; border:4px solid var(--ink); padding:8px 18px; background:var(--green); color:var(--cream); }
+  .s4 .lab4 .state4[data-open="1"]{ background:var(--orange); }
+  .s4 .tray4{ position:absolute; left:96px; top:646px; display:flex; flex-wrap:wrap; gap:14px; width:770px; }
+  .s4 .comp4{ display:inline-flex; align-items:center; gap:10px; font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:26px;
+    border:4px solid var(--ink); background:var(--cream); color:var(--ink); padding:10px 16px; cursor:grab; box-shadow:6px 6px 0 var(--ink); user-select:none; }
+  .s4 .comp4:active{ cursor:grabbing; }
+  .s4 .comp4.sel{ outline:4px solid var(--pink); outline-offset:3px; }
+  .s4 .comp4 .dot4{ width:20px; height:20px; border:3px solid var(--ink); flex:0 0 auto; }
+  .s4 .comp4.c-src .dot4{ background:var(--pink); }
+  .s4 .comp4.c-sw .dot4{ background:var(--yellow); }
+  .s4 .comp4.c-wire .dot4{ background:var(--orange); }
+  .s4 .comp4.c-bulb .dot4{ background:var(--cream-2); }
+  .s4 .iso.build4{ display:block; }               /* drop the flex-centering; keep iso box position/size */
+  .s4 .loop4{ position:absolute; inset:0; width:100%; height:100%; }
+  .s4 .slot4{ position:absolute; width:156px; height:92px; box-sizing:border-box; border:4px dashed var(--cream);
+    background:rgba(239,233,217,.12); display:flex; align-items:center; justify-content:center;
+    font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:24px; color:var(--cream); }
+  .s4 .slot4.over{ background:rgba(245,197,24,.32); border-color:var(--yellow); }
+  .s4 .slot4.filled{ border-style:solid; background:transparent; }
+  .s4 .slot4.filled .slot-lbl{ display:none; }
+  .s4 .slot4 .comp4{ box-shadow:4px 4px 0 var(--ink); font-size:24px; padding:8px 12px; }
+
+  /* S5 — drag the resistance; the whole I–V chart re-slopes */
+  .s5 .chart{ right:440px; }            /* narrow the plot to open a control sidebar */
+  .s5 .lab5{ position:absolute; right:96px; top:284px; width:320px; text-align:left; }
+  .s5 .lab5 .row1{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .s5 .lab5 .row1 .nm{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; letter-spacing:.06em; }
+  .s5 .lab5 .row1 .vv{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:40px; }
+  .s5 .lab5 .i-range{ width:100%; }
+  .s5 .legend2 .row.stat{ padding-left:32px; }
+  .s5 .bar .v.mono2{ font-family:"Archivo Black","Noto Sans SC"; }
+
+  /* S6 — set the problem; the value flows through the four steps */
+  .s6 .lab6{ position:absolute; right:96px; top:150px; width:560px; border:4px solid var(--ink); background:var(--cream-2); padding:16px 20px; box-sizing:border-box; }
+  .s6 .lab6 .cap6{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.08em; text-transform:uppercase; }
+  .s6 .lab6 .formula6{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:36px; display:flex; align-items:center; flex-wrap:wrap; margin:12px 0 14px; }
+  .s6 .fslot{ display:inline-flex; align-items:center; justify-content:center; min-width:74px; height:58px; border:4px dashed var(--ink); background:var(--cream); margin:0 4px; padding:0 6px; }
+  .s6 .fslot.over{ background:rgba(245,197,24,.4); }
+  .s6 .fslot.filled{ border-style:solid; }
+  .s6 .fslot .ph{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; color:var(--ink-2); }
+  .s6 .fslot.filled .ph{ display:none; }
+  .s6 .cards6{ display:flex; flex-wrap:wrap; gap:12px; }
+  .s6 .card6{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:30px; min-width:56px; text-align:center;
+    border:4px solid var(--ink); background:var(--yellow); color:var(--ink); padding:6px 12px; cursor:grab; box-shadow:5px 5px 0 var(--ink); user-select:none; }
+  .s6 .card6:active{ cursor:grabbing; }
+  .s6 .card6.sel{ outline:4px solid var(--pink); outline-offset:3px; }
+  .s6 .fslot .card6{ box-shadow:none; margin:0; }
+  .s6 .step .calc{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; margin-top:auto; line-height:1.4; }
+  .s6 .step .verdict6{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:30px; margin-top:auto; }
+  .s6 .s-4.danger{ background:var(--orange); }
+
+  /* S7 — switch series/parallel, then pull a bulb and watch what happens */
+  .s7 .lab7{ position:absolute; right:96px; top:246px; display:flex; align-items:center; gap:22px; z-index:4; }
+  .s7 .seg{ display:flex; border:4px solid var(--ink); }
+  .s7 .seg button{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:24px; border:0; background:var(--cream); color:var(--ink); padding:8px 20px; cursor:pointer; }
+  .s7 .seg button + button{ border-left:4px solid var(--ink); }
+  .s7 .seg button[aria-pressed="1"]{ background:var(--ink); color:var(--cream); }
+  .s7 .string7{ display:flex; align-items:center; gap:12px; border:4px solid var(--ink); background:rgba(15,15,15,.06); padding:10px 14px; }
+  .s7 .unplug7{ display:flex; align-items:center; justify-content:center; text-align:center; min-width:150px; min-height:66px; border:4px dashed var(--ink); padding:6px 14px; }
+  .s7 .unplug7 .uplbl{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:17px; line-height:1.25; color:var(--ink-2); }
+  .s7 .string7.over, .s7 .unplug7.over{ background:rgba(245,197,24,.32); }
+  .s7 .bulb7{ width:46px; height:46px; border:4px solid var(--ink); border-radius:50%; background:var(--yellow); cursor:grab; transition:background .2s; flex:0 0 auto; }
+  .s7 .bulb7:active{ cursor:grabbing; }
+  .s7 .bulb7.off{ background:#6b6b6b; }
+  .s7 .state7{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; border:3px solid var(--ink); padding:6px 12px; background:var(--cream); }
+  .s7 .table .hl{ box-shadow: inset 0 0 0 5px var(--ink); }
+
+  /* S8 — press the stamp to seal it; replay the lesson */
+  .s8 .stamp{ cursor:pointer; transition:transform .12s cubic-bezier(.23,1,.32,1); }
+  .s8 .stamp.pressed{ transform:rotate(-6deg) scale(.93); }
+  .s8 .restart{ position:absolute; left:96px; top:910px; z-index:3; }
+  .s8 .glow8{ position:absolute; inset:0; background:radial-gradient(circle at 22% 34%, rgba(245,197,24,.5), transparent 46%); opacity:0; transition:opacity .3s; pointer-events:none; }
+  .s8.lit8 .glow8{ opacity:1; }
+
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+  <!-- ============ 1: TITLE / POSTER ============ -->
+  <section class="s1" data-screen-label="01 封面">
+    <div class="tagline">
+      <span></span>VOL.&nbsp;01 &nbsp;/&nbsp; 电学微课&nbsp;·&nbsp;2026
+    </div>
+
+    <div class="title display">
+      <span class="row">欧姆</span>
+      <span class="row" style="color:var(--orange)">定律</span>
+    </div>
+
+    <div class="footnote">
+      一节电池、一个开关、一只灯泡——把它们连成回路,你就能亲手验证 <b>V = I × R</b>。本微课为教学演示,数据均为示意值。
+    </div>
+
+    <div class="poster">
+      <div class="glow"></div>
+      <div class="switch js-s1-switch" role="button" tabindex="0" aria-label="合闸开关">
+        <div class="lever"></div>
+        <div class="label-on">ON</div>
+        <div class="label-off">OFF</div>
+      </div>
+    </div>
+
+    <div class="switch-hint i-hint js-s1-hint"><span class="k"></span>点我合闸 →</div>
+
+    <div class="slide-meta">
+      <div>电学微课 · 教学演示</div>
+      <div>01<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 2: INTERACTIVE CIRCUIT LAB ============ -->
+  <section class="s2 lab" data-screen-label="02 动手实验">
+    <div class="topbar">
+      <div>动手实验</div>
+      <div class="pill">亲手调 · LAB</div>
+    </div>
+
+    <div class="lab-kicker mono">先动手 · 再看规律</div>
+    <h1 class="lab-h display">合上开关,<span class="accent">点亮它</span>。</h1>
+    <p class="lab-sub body">拖动电压与电阻滑块,合上开关让电流流动。让灯泡功率落进黄色的“舒适区”并稳住——但当心:电流一旦超过额定值,灯丝就会烧断。</p>
+
+    <!-- controls -->
+    <div class="panel controls">
+      <div class="cap"><span>控制台 / CONTROLS</span><span>①②③</span></div>
+
+      <div class="switch-row">
+        <button class="toggle js-switch" data-on="0" type="button" aria-label="总开关"><span class="knob"></span></button>
+        <div class="sw-meta">
+          <div class="t">总开关</div>
+          <span class="js-sw-state">OFF · 已断开</span>
+        </div>
+      </div>
+
+      <div class="slider u">
+        <div class="row1">
+          <span class="name">电源电压 U</span>
+          <span class="val"><span class="js-uv">6.0</span><span class="u">V</span></span>
+        </div>
+        <input class="js-u" type="range" min="0" max="12" step="0.1" value="6" aria-label="电源电压">
+        <div class="ticks"><span>0 V</span><span>额定 12 V</span></div>
+      </div>
+
+      <div class="slider r">
+        <div class="row1">
+          <span class="name">变阻器 R<sub>调</sub></span>
+          <span class="val"><span class="js-rv">8.0</span><span class="u">Ω</span></span>
+        </div>
+        <input class="js-r" type="range" min="0" max="20" step="0.1" value="8" aria-label="变阻器电阻">
+        <div class="ticks"><span>0 Ω</span><span>20 Ω</span></div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">灯泡 R<sub>灯</sub> = 6 Ω</span>
+        <span class="chip">额定 I<sub>max</sub> = 1.0 A</span>
+        <span class="chip target">目标功率 3.6–4.4 W</span>
+      </div>
+    </div>
+
+    <!-- stage: the live circuit world -->
+    <div class="panel stage">
+      <div class="cap"><span class="live"></span>电路 · LIVE</div>
+
+      <svg class="circuit" viewBox="0 0 700 452" aria-hidden="true">
+        <defs>
+          <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="12"/>
+          </filter>
+        </defs>
+
+        <!-- animated current (behind symbols) -->
+        <path class="js-dash" d="M70,80 H630 V372 H70 Z" fill="none" stroke="#F5C518"
+              stroke-width="9" stroke-linecap="round" stroke-dasharray="16 20" style="opacity:0"/>
+
+        <!-- conductor: top wire has a gap at the switch (300..400) -->
+        <path d="M70,80 H300" fill="none" stroke="#0F0F0F" stroke-width="6"/>
+        <path d="M400,80 H630 V372 H70 V80" fill="none" stroke="#0F0F0F" stroke-width="6"/>
+
+        <!-- switch nodes + lever -->
+        <circle cx="300" cy="80" r="9" fill="#0F0F0F"/>
+        <circle cx="400" cy="80" r="9" fill="#0F0F0F"/>
+        <line class="js-lever" x1="300" y1="80" x2="392" y2="80" stroke="#0F0F0F" stroke-width="8" stroke-linecap="round"
+              data-on="0" style="transform-box:fill-box; transform-origin:0 50%;"/>
+        <text x="350" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#EFE9D9">开关</text>
+
+        <!-- battery on left wire -->
+        <g stroke="#0F0F0F" stroke-width="6" stroke-linecap="round">
+          <line x1="46" y1="200" x2="94" y2="200"/>
+          <line x1="70" y1="176" x2="70" y2="224"/>
+          <line x1="42" y1="236" x2="98" y2="236"/>
+          <line x1="58" y1="212" x2="82" y2="212"/>
+        </g>
+        <text x="118" y="212" font-family="JetBrains Mono, monospace" font-size="24" fill="#EFE9D9">U</text>
+
+        <!-- rheostat on right wire -->
+        <rect x="596" y="176" width="68" height="96" fill="#EFE9D9" stroke="#0F0F0F" stroke-width="5"/>
+        <path d="M604,196 h52 M604,214 h52 M604,232 h52 M604,250 h52" stroke="#0F0F0F" stroke-width="4"/>
+        <path d="M630,150 v20 l14,-8" fill="none" stroke="#0F0F0F" stroke-width="5"/>
+        <text x="586" y="212" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" fill="#EFE9D9">R</text>
+
+        <!-- bulb on bottom wire -->
+        <line x1="300" y1="372" x2="330" y2="372" stroke="#0F0F0F" stroke-width="6"/>
+        <line x1="370" y1="372" x2="400" y2="372" stroke="#0F0F0F" stroke-width="6"/>
+        <circle class="js-glow" cx="350" cy="372" r="26" fill="#F5C518" filter="url(#glow)" style="opacity:0"/>
+        <circle class="js-bulb" cx="350" cy="372" r="26" fill="#3a2c00" stroke="#0F0F0F" stroke-width="5"/>
+        <path class="js-filament" d="M334,358 L366,386 M366,358 L334,386" stroke="#0F0F0F" stroke-width="4" fill="none"/>
+      </svg>
+
+      <!-- draggable rheostat wiper — drag up/down the resistor to change R -->
+      <div class="wtrack js-s2-wtrack"><div class="wiper js-s2-wiper" style="top:40%"><span class="wl">拖</span></div></div>
+
+      <!-- mascot: 灯泡君 -->
+      <svg class="mascot js-mascot" data-mood="idle" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="52" r="34" fill="#F5C518" stroke="#0F0F0F" stroke-width="5"/>
+        <rect x="40" y="84" width="20" height="10" fill="#0F0F0F"/>
+        <!-- eyes -->
+        <g class="eye-dot"><circle cx="40" cy="46" r="4.5" fill="#0F0F0F"/><circle cx="60" cy="46" r="4.5" fill="#0F0F0F"/></g>
+        <g class="eye-star" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round"><path d="M36,46 h8 M40,42 v8"/><path d="M56,46 h8 M60,42 v8"/></g>
+        <g class="eye-x" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round"><path d="M35,42 l8,8 M43,42 l-8,8"/><path d="M57,42 l8,8 M65,42 l-8,8"/></g>
+        <!-- mouths -->
+        <path class="mouth m-flat" d="M40,66 h20" stroke="#0F0F0F" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="mouth m-smile" d="M39,62 q11,12 22,0" stroke="#0F0F0F" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="mouth m-grin" d="M38,60 q12,16 24,0 z" stroke="#0F0F0F" stroke-width="3" fill="#E85A1F"/>
+        <path class="mouth m-worry" d="M39,68 q11,-12 22,0" stroke="#0F0F0F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <div class="done-badge js-done-badge">✓ 已完成</div>
+      <div class="status js-status" data-kind="idle">开关断开 · 无电流</div>
+    </div>
+
+    <!-- instruments -->
+    <div class="panel instr">
+      <div class="cap">仪表 / METERS</div>
+
+      <div class="meter">
+        <div class="lbl"><span class="n">电流 I</span><span class="v"><span class="js-i">0.00</span><span class="u">A</span></span></div>
+        <div class="track"><div class="fill js-i-fill"></div><div class="danger"></div></div>
+        <div class="scale"><span>0</span><span>1.0 额定</span><span>1.4</span></div>
+      </div>
+
+      <div class="meter">
+        <div class="lbl"><span class="n">功率 P</span><span class="v"><span class="js-p">0.00</span><span class="u">W</span></span></div>
+        <div class="track"><div class="fill js-p-fill" style="background:var(--orange)"></div><div class="band"></div></div>
+        <div class="scale"><span>0</span><span>舒适区</span><span>8 W</span></div>
+      </div>
+
+      <div class="verdict js-verdict" data-kind="idle">待合闸</div>
+
+      <div class="readouts">
+        <div><span class="k">电压 U =</span> <b class="js-u-out">6.0</b> V</div>
+        <div><span class="k">总电阻 R<sub>总</sub> =</span> <b class="js-r-out">14.0</b> Ω</div>
+        <div><span class="k">I = U / R<sub>总</sub></span></div>
+      </div>
+    </div>
+
+    <!-- overlays -->
+    <div class="toast js-toast"></div>
+
+    <div class="oops js-oops">
+      <div class="big">灯泡烧毁</div>
+      <div class="js-oops-msg"></div>
+      <button class="reset js-reset" type="button">换一只灯泡 · RESET</button>
+    </div>
+
+    <div class="win js-win">
+      <div class="stamp"><div class="inner"><span class="big">V=IR</span><span class="sm">DONE</span></div></div>
+      <div class="headline">刚刚好!</div>
+      <div class="js-win-msg"></div>
+      <div class="win-dismiss">轻点任意处 · 继续探索 →</div>
+    </div>
+
+    <div class="slide-meta">
+      <div>互动实验室</div>
+      <div>02<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 3: STAT GRID 2x2 ============ -->
+  <section class="s3" data-screen-label="03 四个量">
+    <div class="topbar">
+      <div>四个物理量</div>
+      <div class="pill">V · I · R · P</div>
+    </div>
+
+    <h1 class="h display">四个量,一个回路。</h1>
+
+    <div class="grid">
+      <div class="cell c1">
+        <div class="corner mono">/01</div>
+        <div class="num-wrap"><div class="num">U</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-u">6.0</span><span class="u2">V</span></div>
+          <input class="i-range js-s3-uc" type="range" min="1" max="12" step="0.1" value="6" aria-label="电压 U">
+        </div>
+        <div>
+          <div class="lbl">电压 · VOLT <span class="tagx">可调 ↔</span></div>
+          <div class="desc">电源提供的"推力"。拖一拖,看电流变大。</div>
+        </div>
+      </div>
+      <div class="cell c2">
+        <div class="corner mono">/02</div>
+        <div class="num-wrap"><div class="num">I</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-i">0.75</span><span class="u2">A</span></div>
+        </div>
+        <div>
+          <div class="lbl">电流 · AMPERE <span class="tagx">自动</span></div>
+          <div class="desc">I = U ÷ R。它随电压、电阻自动变化。</div>
+        </div>
+      </div>
+      <div class="cell c3">
+        <div class="corner mono">/03</div>
+        <div class="num-wrap"><div class="num">R</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-r">8.0</span><span class="u2">Ω</span></div>
+          <input class="i-range y js-s3-rc" type="range" min="2" max="20" step="0.1" value="8" aria-label="电阻 R">
+        </div>
+        <div>
+          <div class="lbl">电阻 · OHM <span class="tagx">可调 ↔</span></div>
+          <div class="desc">对电流的阻碍。拖大电阻,看电流和功率一起变小。</div>
+        </div>
+      </div>
+      <div class="cell c4">
+        <div class="corner mono">/04</div>
+        <div class="num-wrap"><div class="num">P</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-p">4.50</span><span class="u2">W</span></div>
+        </div>
+        <div>
+          <div class="lbl">功率 · WATT <span class="tagx">自动</span></div>
+          <div class="desc">P = U·I,决定亮度与发热。随电压、电阻联动。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>核心概念</div>
+      <div>03<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 4: ISOMETRIC DIAGRAM ============ -->
+  <section class="s4" data-screen-label="04 电路组成">
+    <div class="topbar">
+      <div>电路的组成</div>
+      <div class="pill">回路 · 四环节</div>
+    </div>
+
+    <h1 class="h display">回路的<br/>四个<br/>环节。</h1>
+
+    <p class="sub body">
+      把右边四个元件都拖进回路的空位——电流从电源出发,经过开关、导线、用电器再回到电源,首尾相连才通。缺一个,电流就断,灯泡就不亮。
+    </p>
+
+    <div class="legend">
+      <div class="row"><span class="sw" style="background:var(--pink)"></span> 电源 —— 提供电压 U</div>
+      <div class="row"><span class="sw" style="background:var(--yellow)"></span> 开关 —— 通断整条回路</div>
+      <div class="row"><span class="sw" style="background:var(--orange)"></span> 导线 —— 传导电流 I</div>
+      <div class="row"><span class="sw" style="background:var(--cream-2)"></span> 灯泡 —— 把电能变成光</div>
+    </div>
+
+    <div class="lab4">
+      <div class="i-hint"><span class="k"></span>拖动元件进回路(或点选后再点空位)</div>
+      <div class="state4 js-s4-state" data-open="1">回路断开 · 还差 4 个元件</div>
+    </div>
+
+    <div class="tray4 js-s4-tray">
+      <div class="comp4 c-src js-comp4"  id="c-src"  draggable="true" role="button" tabindex="0"><span class="dot4"></span>电源</div>
+      <div class="comp4 c-sw js-comp4"   id="c-sw"   draggable="true" role="button" tabindex="0"><span class="dot4"></span>开关</div>
+      <div class="comp4 c-wire js-comp4" id="c-wire" draggable="true" role="button" tabindex="0"><span class="dot4"></span>导线</div>
+      <div class="comp4 c-bulb js-comp4" id="c-bulb" draggable="true" role="button" tabindex="0"><span class="dot4"></span>灯泡</div>
+    </div>
+
+    <div class="iso build4">
+      <svg class="loop4" viewBox="0 0 920 840" aria-hidden="true">
+        <defs><filter id="glow4" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+        <path class="js-s4-loop" d="M160,150 H760 V690 H160 Z" fill="none" stroke="#0F0F0F" stroke-width="10" stroke-linejoin="round"/>
+        <circle class="js-s4-glow" cx="460" cy="420" r="60" fill="#F5C518" filter="url(#glow4)" style="opacity:0"/>
+        <circle class="js-s4-bulb" cx="460" cy="420" r="52" fill="#3a2c00" stroke="#0F0F0F" stroke-width="6"/>
+        <path d="M442,402 L478,438 M478,402 L442,438" stroke="#0F0F0F" stroke-width="5"/>
+      </svg>
+      <div class="slot4 js-slot4" data-slot="0" style="left:382px; top:104px;"><span class="slot-lbl">上</span></div>
+      <div class="slot4 js-slot4" data-slot="1" style="left:682px; top:374px;"><span class="slot-lbl">右</span></div>
+      <div class="slot4 js-slot4" data-slot="2" style="left:382px; top:644px;"><span class="slot-lbl">下</span></div>
+      <div class="slot4 js-slot4" data-slot="3" style="left:82px;  top:374px;"><span class="slot-lbl">左</span></div>
+    </div>
+
+    <div class="slide-meta">
+      <div>电路结构</div>
+      <div>04<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 5: BAR CHART ============ -->
+  <section class="s5" data-screen-label="05 I-V 测量">
+    <div class="topbar">
+      <div>实验测量</div>
+      <div class="pill">图表 · I–V</div>
+    </div>
+
+    <h1 class="h display">电压越高,电流越大。</h1>
+
+    <div class="legend2">
+      <div class="row"><span class="sw" style="background:var(--green)"></span> 电流 I(A) · 同一个量</div>
+      <div class="row stat">当前 R = <b class="js-s5-rleg">3.0</b> Ω</div>
+      <div class="row stat">斜率 1/R = <b class="js-s5-slope">0.33</b> A/V</div>
+    </div>
+
+    <div class="axis-y">
+      <span>0</span><span>1.5</span><span>3.0</span><span>4.5</span><span>6.0</span>
+    </div>
+
+    <div class="chart">
+      <div class="bar js-s5-bar" data-v="2"  style="height:11.1%; background:var(--green);"><span class="v mono2">0.67</span><span class="x">2 V</span></div>
+      <div class="bar js-s5-bar" data-v="4"  style="height:22.2%; background:var(--green);"><span class="v mono2">1.33</span><span class="x">4 V</span></div>
+      <div class="bar js-s5-bar" data-v="6"  style="height:33.3%; background:var(--green);"><span class="v mono2">2.00</span><span class="x">6 V</span></div>
+      <div class="bar js-s5-bar" data-v="8"  style="height:44.4%; background:var(--green);"><span class="v mono2">2.67</span><span class="x">8 V</span></div>
+      <div class="bar js-s5-bar" data-v="10" style="height:55.6%; background:var(--green);"><span class="v mono2">3.33</span><span class="x">10 V</span></div>
+      <div class="bar js-s5-bar" data-v="12" style="height:66.7%; background:var(--green);"><span class="v mono2">4.00</span><span class="x">12 V</span></div>
+    </div>
+
+    <div class="lab5">
+      <div class="row1"><span class="nm">电阻 R</span><span class="vv"><span class="js-s5-r">3.0</span> Ω</span></div>
+      <input class="i-range y js-s5-rc" type="range" min="2" max="12" step="0.5" value="3" aria-label="电阻 R">
+      <div class="i-hint" style="margin-top:14px;"><span class="k"></span>拖动电阻,看整体高低与斜率变化</div>
+    </div>
+
+    <div class="note mono">图一 — 六根柱子是同一个量:不同电压下的电流(示意值)。电压越高,电流按 I = U ÷ R 成正比增大;拖动电阻 R,整条阶梯随之升降,斜率 = 1/R。纵轴固定 0–6 A,柱高始终等于真实电流。</div>
+
+    <div class="slide-meta">
+      <div>数据读图</div>
+      <div>05<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 6: PROCESS / FLOW ============ -->
+  <section class="s6" data-screen-label="06 解题四步">
+    <div class="topbar">
+      <div>怎么算</div>
+      <div class="pill">解题 · 四步</div>
+    </div>
+
+    <h1 class="h display">解一道电路题,四步。</h1>
+
+    <div class="lab6">
+      <div class="cap6">把数值拖进公式(或点选后再点空位)</div>
+      <div class="formula6">I&nbsp;=&nbsp;<span class="fslot js-s6-uslot"><span class="ph">U?</span></span>&nbsp;V&nbsp;÷&nbsp;<span class="fslot js-s6-rslot"><span class="ph">R?</span></span>&nbsp;Ω</div>
+      <div class="cards6 js-s6-cards">
+        <span class="card6 js-card6" id="v6"  draggable="true" role="button" tabindex="0" data-val="6">6</span>
+        <span class="card6 js-card6" id="v9"  draggable="true" role="button" tabindex="0" data-val="9">9</span>
+        <span class="card6 js-card6" id="v10" draggable="true" role="button" tabindex="0" data-val="10">10</span>
+        <span class="card6 js-card6" id="v12" draggable="true" role="button" tabindex="0" data-val="12">12</span>
+        <span class="card6 js-card6" id="v14" draggable="true" role="button" tabindex="0" data-val="14">14</span>
+      </div>
+    </div>
+
+    <div class="header-line"></div>
+
+    <div class="flow">
+      <div class="step s-1">
+        <div class="n">01</div>
+        <div class="t">读电路</div>
+        <div class="d">看清元件如何连接,标出已知的电压、电流或电阻,以及要求的量。</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-2">
+        <div class="n">02</div>
+        <div class="t">列公式</div>
+        <div class="d">写下 U = I × R,按要求变形:求电流用 I = U/R,求电阻用 R = U/I。</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-3">
+        <div class="n">03</div>
+        <div class="t">代数据</div>
+        <div class="d">把左边拖来的 U、R 代入,注意单位对应。</div>
+        <div class="calc js-s6-calc">把 U、R<br>拖进公式</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-4 js-s6-card">
+        <div class="n">04</div>
+        <div class="t">验合理</div>
+        <div class="d">检查数量级和方向:电流会不会太大、烧坏用电器?</div>
+        <div class="verdict6 js-s6-verdict">等待代入</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>解题方法</div>
+      <div>06<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 7: COMPARISON TABLE ============ -->
+  <section class="s7" data-screen-label="07 串联并联">
+    <div class="topbar">
+      <div>连接方式</div>
+      <div class="pill">对比</div>
+    </div>
+
+    <h1 class="h display">串联、并联,怎么分?</h1>
+
+    <div class="lab7">
+      <div class="seg js-s7-seg">
+        <button data-mode="series" aria-pressed="1">串联</button>
+        <button data-mode="parallel" aria-pressed="0">并联</button>
+      </div>
+      <div class="string7 js-s7-string" aria-label="电路">
+        <span class="bulb7 js-s7-bulb" id="b7-0" draggable="true" role="button" tabindex="0"></span>
+        <span class="bulb7 js-s7-bulb" id="b7-1" draggable="true" role="button" tabindex="0"></span>
+        <span class="bulb7 js-s7-bulb" id="b7-2" draggable="true" role="button" tabindex="0"></span>
+      </div>
+      <div class="unplug7 js-s7-unplug"><span class="uplbl">拔下区 →<br>拖灯泡到这</span></div>
+      <div class="state7 js-s7-state">三只灯泡都亮</div>
+    </div>
+
+    <div class="table js-s7-table">
+      <div class="row head">
+        <div>对比项</div>
+        <div class="c-series">串联</div>
+        <div class="c-parallel">并联</div>
+        <div>短路(反例)</div>
+      </div>
+      <div class="row">
+        <div class="label">电流路径</div>
+        <div class="col-pink c-series">只有一条</div>
+        <div class="col-green c-parallel">有多条</div>
+        <div class="col-orange">绕过用电器</div>
+      </div>
+      <div class="row">
+        <div class="label">断开一处</div>
+        <div class="col-pink c-series">全部熄灭</div>
+        <div class="col-green c-parallel">其余照亮</div>
+        <div class="col-orange">—</div>
+      </div>
+      <div class="row">
+        <div class="label">总电阻</div>
+        <div class="col-pink c-series">各电阻相加</div>
+        <div class="col-green c-parallel">比最小的还小</div>
+        <div class="col-orange">接近 0</div>
+      </div>
+      <div class="row">
+        <div class="label">结果</div>
+        <div class="col-pink c-series">亮度偏暗</div>
+        <div class="col-green c-parallel">互不影响</div>
+        <div class="col-orange">电流暴增 · 危险</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>连接方式对比</div>
+      <div>07<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 8: CLOSING / BIG MARK ============ -->
+  <section class="s8" data-screen-label="08 小结">
+    <div class="glow8"></div>
+    <div class="topbar">
+      <div>小结</div>
+      <div class="pill">FIN.</div>
+    </div>
+
+    <h1 class="h display js-s8-h" role="button" tabindex="0" title="点我点亮">点亮<br/>它。</h1>
+
+    <p class="strap body">
+      记住一句话:电压是推力,电阻是阻力,电流是二者的比。<b>U = I × R</b> —— 把它记牢,再配上”电路是否闭合””电流有没有超限”两个直觉,任何简单电路你都能算、都能调。
+    </p>
+
+    <button class="i-btn restart js-s8-restart" type="button">▶ 从头再学一遍</button>
+
+    <div class="stamp js-s8-stamp" title="盖个章">
+      <div class="inner">
+        <div class="num">V=IR</div>
+        <div class="lbl js-s8-stamplbl">欧姆定律</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>课程结束</div>
+      <div>08<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Slide 2 — interactive circuit lab.
+ * Physics:  I = U / (R_bulb + R_var)   ·   P = I² · R_bulb
+ * Operate the system (switch + two sliders); learn from cause → effect.
+ * The win/fail POLICY lives in SPEC + classify() — tune those to change
+ * difficulty (band width) and how punishing overcurrent is (I_MAX).
+ * ------------------------------------------------------------------ */
+(function () {
+  "use strict";
+
+  // ---- difficulty / pedagogy policy (safe to tune) --------------------
+  var SPEC = {
+    R_BULB:  6,          // Ω — fixed lamp resistance
+    I_MAX:   1.0,        // A — filament burns out above this
+    TARGET:  [3.6, 4.4], // W — comfortable-brightness band (the win state)
+    HOLD_MS: 800         // must stay in the band this long to "lock it in"
+  };
+  var I_BAR_MAX = 1.4;   // A — ammeter full scale
+  var P_BAR_MAX = 8.0;   // W — power-bar full scale
+
+  function initSlide2() {
+    var root = document.querySelector(".lab");
+    if (!root || root.__wired) return;
+    root.__wired = true;
+    var $ = function (s) { return root.querySelector(s); };
+
+    var el = {
+      sw: $(".js-switch"), swState: $(".js-sw-state"),
+      u: $(".js-u"), uv: $(".js-uv"),
+      r: $(".js-r"), rv: $(".js-rv"),
+      iVal: $(".js-i"), iFill: $(".js-i-fill"),
+      pVal: $(".js-p"), pFill: $(".js-p-fill"),
+      uOut: $(".js-u-out"), rOut: $(".js-r-out"),
+      status: $(".js-status"), verdict: $(".js-verdict"),
+      dash: $(".js-dash"), lever: $(".js-lever"),
+      bulb: $(".js-bulb"), glow: $(".js-glow"), filament: $(".js-filament"),
+      mascot: $(".js-mascot"),
+      toast: $(".js-toast"),
+      oops: $(".js-oops"), oopsMsg: $(".js-oops-msg"), reset: $(".js-reset"),
+      win: $(".js-win"), winMsg: $(".js-win-msg")
+    };
+
+    var state = { on: false, U: +el.u.value, Rvar: +el.r.value, burned: false, cur: { I: 0, P: 0, kind: "idle" } };
+    var solved = false, inBandSince = null, dashOffset = 0, toastTimer = null, winTimer = null;
+
+    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    function mix(a, b, t) {
+      return "rgb(" + a.map(function (v, i) { return Math.round(lerp(v, b[i], t)); }).join(",") + ")";
+    }
+    function setMood(m) { el.mascot.setAttribute("data-mood", m); }
+
+    function compute() {
+      var total = SPEC.R_BULB + state.Rvar;
+      var I = (state.on && !state.burned) ? state.U / total : 0;
+      var P = I * I * SPEC.R_BULB;
+      return { I: I, P: P, total: total };
+    }
+
+    // ---- the ctx feedback contract (success / mistake / toast) ---------
+    var ctx = {
+      toast: function (msg) {
+        el.toast.textContent = msg;
+        el.toast.setAttribute("data-show", "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.toast.removeAttribute("data-show"); }, 2000);
+      },
+      mistake: function (msg) {
+        if (state.burned) return;
+        state.burned = true;
+        el.oopsMsg.textContent = msg;
+        el.oops.setAttribute("data-show", "");
+        setMood("burned");
+        render();
+      },
+      success: function (msg, characterKey) {
+        if (solved) return;
+        solved = true;
+        el.winMsg.textContent = msg;
+        el.win.setAttribute("data-show", "");
+        setMood(characterKey || "happy");
+        clearTimeout(winTimer);
+        winTimer = setTimeout(dismissWin, 2600);
+      }
+    };
+    // The win is a brief celebration, not a persistent modal: after a moment
+    // (or a click) it steps aside to a small "已完成" badge so the live sim stays
+    // visible and playable — no stale banner contradicting the live meters.
+    function dismissWin() {
+      clearTimeout(winTimer);
+      el.win.removeAttribute("data-show");
+      var st = root.querySelector(".stage");
+      if (st) st.classList.add("solved");
+    }
+    el.win.addEventListener("click", dismissWin);
+
+    // ---- win / fail classification (cause → effect, not answer-key) ----
+    function classify(s) {
+      if (!s.on) return { kind: "idle" };
+      if (state.burned) return { kind: "burned" };
+      if (s.I > SPEC.I_MAX) return { kind: "mistake", msg: "电流 " + s.I.toFixed(2) + " A 超过额定 1.0 A —— 灯丝烧断了。降低电压或增大电阻再试。" };
+      if (s.P >= SPEC.TARGET[0] && s.P <= SPEC.TARGET[1]) return { kind: "good" };
+      if (s.P < SPEC.TARGET[0]) return { kind: "dim" };
+      return { kind: "bright" };
+    }
+
+    function render() {
+      var c = compute();
+      var I = c.I, P = c.P;
+
+      el.uv.textContent = state.U.toFixed(1);
+      el.rv.textContent = state.Rvar.toFixed(1);
+      el.uOut.textContent = state.U.toFixed(1);
+      el.rOut.textContent = (SPEC.R_BULB + state.Rvar).toFixed(1);
+      el.iVal.textContent = I.toFixed(2);
+      el.pVal.textContent = P.toFixed(2);
+
+      el.iFill.style.width = clamp(I / I_BAR_MAX * 100, 0, 100) + "%";
+      el.iFill.style.background = I > SPEC.I_MAX ? "var(--orange)"
+        : (I > 0.9 * SPEC.I_MAX ? "var(--yellow)" : "var(--green)");
+      el.pFill.style.width = clamp(P / P_BAR_MAX * 100, 0, 100) + "%";
+      el.pFill.style.background = (P >= SPEC.TARGET[0] && P <= SPEC.TARGET[1]) ? "var(--green)" : "var(--orange)";
+
+      el.sw.setAttribute("data-on", state.on ? "1" : "0");
+      el.swState.textContent = state.on ? "ON · 已合上" : "OFF · 已断开";
+      // lever swings shut when closed, lifts open when off
+      el.lever.style.transform = state.on ? "rotate(0deg)" : "rotate(-34deg)";
+
+      // bulb glow + filament
+      var b = clamp(P / 4.2, 0, 1.3);
+      if (state.burned) {
+        el.bulb.setAttribute("fill", "#6b6b6b");
+        el.glow.style.opacity = 0;
+        el.filament.setAttribute("d", "M334,358 L344,372 M356,372 L366,386"); // broken
+        el.filament.setAttribute("stroke", "#6b6b6b");
+      } else {
+        el.bulb.setAttribute("fill", mix([0x3a, 0x2c, 0x00], [0xFF, 0xE5, 0x66], clamp(b, 0, 1)));
+        el.glow.style.opacity = clamp(b, 0, 1);
+        el.glow.setAttribute("r", 26 + b * 22);
+        el.filament.setAttribute("d", "M334,358 L366,386 M366,358 L334,386");
+        el.filament.setAttribute("stroke", "#0F0F0F");
+      }
+
+      el.dash.style.opacity = (state.on && !state.burned && I > 0.02) ? 1 : 0;
+
+      // status + verdict + mood, and fire ctx on causal outcomes
+      var cl = classify({ on: state.on, I: I, P: P });
+      el.status.setAttribute("data-kind", cl.kind);
+      el.verdict.setAttribute("data-kind", cl.kind);
+      if (cl.kind === "idle") { el.status.textContent = "开关断开 · 无电流"; el.verdict.textContent = "待合闸"; setMood("idle"); inBandSince = null; }
+      else if (cl.kind === "burned") { el.status.textContent = "灯泡已烧毁 · 请更换"; el.verdict.textContent = "已烧毁"; }
+      else if (cl.kind === "mistake") { el.status.textContent = "⚠ 电流过大"; el.verdict.textContent = "过载!"; ctx.mistake(cl.msg); return; }
+      else if (cl.kind === "dim") { el.status.textContent = "偏暗 · 提高电压或减小电阻"; el.verdict.textContent = "偏暗"; setMood(I > 0.7 * SPEC.I_MAX ? "good" : "dim"); inBandSince = null; }
+      else if (cl.kind === "bright") { el.status.textContent = "偏亮 · 降低电压或增大电阻(当心烧灯)"; el.verdict.textContent = "偏亮 · 危险"; setMood("danger"); inBandSince = null; }
+      else if (cl.kind === "good") { el.status.textContent = "✓ 舒适亮度 · 电流安全"; el.verdict.textContent = "✓ 舒适区"; setMood("good"); }
+
+      state.cur = { I: I, P: P, kind: cl.kind };
+    }
+
+    // ---- events --------------------------------------------------------
+    el.sw.addEventListener("click", function () {
+      if (state.burned) return;
+      state.on = !state.on;
+      render();
+      if (state.on) ctx.toast("开关合上 —— 电流开始流动");
+    });
+    el.u.addEventListener("input", function () { state.U = +el.u.value; render(); });
+    el.r.addEventListener("input", function () { state.Rvar = +el.r.value; render(); });
+    el.reset.addEventListener("click", function () {
+      state.burned = false; state.on = false;
+      el.oops.removeAttribute("data-show");
+      setMood("idle");
+      render();
+      ctx.toast("已更换灯泡 —— 记得先降电压或加电阻,再合闸");
+    });
+
+    // Draggable rheostat wiper on the circuit — an in-world drag that mirrors the R
+    // slider. Maps pointer-Y along the track's on-screen rect (getBoundingClientRect
+    // is already post-scale, so no scale math), then feeds the same render() path.
+    var wtrack = $(".js-s2-wtrack"), wiper = $(".js-s2-wiper");
+    if (wtrack && wiper) {
+      var wdrag = false;
+      function wiperTo(clientY) {
+        var rr = wtrack.getBoundingClientRect();
+        var f = clamp((clientY - rr.top) / rr.height, 0, 1);
+        state.Rvar = +(f * 20).toFixed(1);
+        el.r.value = state.Rvar;
+        wiper.style.top = (f * 100) + "%";
+        render();
+      }
+      wiper.addEventListener("pointerdown", function (e) { wdrag = true; try { wiper.setPointerCapture(e.pointerId); } catch (x) {} if (e.preventDefault) e.preventDefault(); });
+      wiper.addEventListener("pointermove", function (e) { if (wdrag) wiperTo(e.clientY); });
+      window.addEventListener("pointerup", function () { wdrag = false; });
+      // keep the wiper in sync when the slider drives R
+      el.r.addEventListener("input", function () { wiper.style.top = (state.Rvar / 20 * 100) + "%"; });
+    }
+
+    // ---- animation loop: current flow + success-hold -------------------
+    function tick(ts) {
+      var cur = state.cur;
+      dashOffset -= (cur.I || 0) * 4;
+      el.dash.setAttribute("stroke-dashoffset", dashOffset.toFixed(1));
+
+      if (cur.kind === "good" && !solved && !state.burned) {
+        if (inBandSince == null) inBandSince = ts;
+        else if (ts - inBandSince >= SPEC.HOLD_MS) {
+          ctx.success("你把电流稳住在既明亮又安全的区间——同一个目标,调电压或调电阻都能到达。这就是欧姆定律的用处。", "happy");
+        }
+      } else if (cur.kind !== "good") {
+        inBandSince = null;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  /* ---- slide 1: the poster switch actually flips the lamp on ---- */
+  function initSlide1() {
+    var s = document.querySelector(".s1"); if (!s) return;
+    var poster = s.querySelector(".poster"), sw = s.querySelector(".js-s1-switch"), hint = s.querySelector(".js-s1-hint");
+    if (!poster || !sw) return;
+    function toggle() {
+      var lit = poster.classList.toggle("lit");
+      if (hint) hint.innerHTML = '<span class="k"></span>' + (lit ? "已合闸 · 灯亮了" : "点我合闸 →");
+    }
+    sw.addEventListener("click", toggle);
+    sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  }
+
+  /* ---- slide 3: drag U & R, watch I & P recompute across the grid ---- */
+  function initSlide3() {
+    var s = document.querySelector(".s3"); if (!s) return;
+    var uc = s.querySelector(".js-s3-uc"), rc = s.querySelector(".js-s3-rc");
+    if (!uc || !rc) return;
+    var uEl = s.querySelector(".js-s3-u"), rEl = s.querySelector(".js-s3-r"), iEl = s.querySelector(".js-s3-i"), pEl = s.querySelector(".js-s3-p");
+    function upd() {
+      var U = +uc.value, R = +rc.value, I = U / R, P = U * I;
+      uEl.textContent = U.toFixed(1); rEl.textContent = R.toFixed(1);
+      iEl.textContent = I.toFixed(2); pEl.textContent = P.toFixed(2);
+    }
+    uc.addEventListener("input", upd); rc.addEventListener("input", upd); upd();
+  }
+
+  /* ---- slide 4: DRAG-AND-DROP build — drag the four components into the loop.
+     Native HTML5 drag-and-drop is the primary UX; a click-to-place path is kept
+     for accessibility (and is what the headless test drives). Any component fits
+     any slot (it is a closed-loop lesson, not a matching quiz): all four in → the
+     current flows and the bulb lights; pull one out → the loop breaks. ---- */
+  function initSlide4() {
+    var s = document.querySelector(".s4"); if (!s) return;
+    var tray = s.querySelector(".js-s4-tray"), state = s.querySelector(".js-s4-state");
+    var slots = [].slice.call(s.querySelectorAll(".js-slot4"));
+    var comps = [].slice.call(s.querySelectorAll(".js-comp4"));
+    var bulb = s.querySelector(".js-s4-bulb"), glow = s.querySelector(".js-s4-glow"), loop = s.querySelector(".js-s4-loop");
+    if (!tray || !slots.length) return;
+    var dragged = null, selected = null;
+
+    function isSlot(node) { return node && node.classList && node.classList.contains("js-slot4"); }
+    function refresh() {
+      var filled = 0;
+      slots.forEach(function (sl) { var f = !!sl.querySelector(".js-comp4"); sl.classList.toggle("filled", f); if (f) filled++; });
+      var done = filled === slots.length;
+      if (state) {
+        state.setAttribute("data-open", done ? "0" : "1");
+        state.textContent = done ? "回路导通 · 灯泡亮" : ("回路断开 · 还差 " + (slots.length - filled) + " 个元件");
+      }
+      if (bulb) bulb.setAttribute("fill", done ? "#FFE566" : "#3a2c00");
+      if (glow) glow.style.opacity = done ? 1 : 0;
+      if (loop) { loop.setAttribute("stroke", done ? "#F5C518" : "#0F0F0F"); loop.setAttribute("stroke-width", done ? "12" : "10"); }
+    }
+    function place(comp, slot) {
+      if (!comp || !slot || slot.querySelector(".js-comp4")) return;
+      slot.appendChild(comp); comp.classList.remove("sel"); selected = null; refresh();
+    }
+    function toTray(comp) { if (comp) { tray.appendChild(comp); comp.classList.remove("sel"); selected = null; refresh(); } }
+
+    comps.forEach(function (comp) {
+      comp.addEventListener("dragstart", function (e) { dragged = comp; try { e.dataTransfer.setData("text/plain", comp.id); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+      comp.addEventListener("dragend", function () { dragged = null; slots.forEach(function (sl) { sl.classList.remove("over"); }); });
+      comp.addEventListener("click", function () {
+        if (isSlot(comp.parentNode)) { toTray(comp); return; }          // placed → return to tray
+        if (selected === comp) { comp.classList.remove("sel"); selected = null; }
+        else { if (selected) selected.classList.remove("sel"); selected = comp; comp.classList.add("sel"); }
+      });
+      comp.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); comp.click(); } });
+    });
+    slots.forEach(function (slot) {
+      slot.addEventListener("dragenter", function (e) { e.preventDefault(); if (!slot.querySelector(".js-comp4")) slot.classList.add("over"); });
+      slot.addEventListener("dragover", function (e) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (x) {} });
+      slot.addEventListener("dragleave", function () { slot.classList.remove("over"); });
+      slot.addEventListener("drop", function (e) { e.preventDefault(); slot.classList.remove("over"); place(dragged, slot); dragged = null; });
+      slot.addEventListener("click", function () { if (selected && !slot.querySelector(".js-comp4")) place(selected, slot); });
+    });
+    tray.addEventListener("dragover", function (e) { e.preventDefault(); });
+    tray.addEventListener("drop", function (e) { e.preventDefault(); toTray(dragged); dragged = null; });
+    refresh();
+  }
+
+  /* ---- slide 5: drag the resistance → the whole I–V chart re-slopes ---- */
+  function initSlide5() {
+    var s = document.querySelector(".s5"); if (!s) return;
+    var rc = s.querySelector(".js-s5-rc"), rEl = s.querySelector(".js-s5-r"), rLeg = s.querySelector(".js-s5-rleg"), slopeEl = s.querySelector(".js-s5-slope");
+    var bars = s.querySelectorAll(".js-s5-bar"); if (!rc || !bars.length) return;
+    // Fixed axis at the true maximum current: V_max(12) / R_min(2) = 6.0 A.
+    // R never drops below 2, so no bar ever exceeds the axis — every bar's
+    // height equals its real current, and dragging R raises/lowers the whole ramp.
+    var YMAX = 6.0;
+    function upd() {
+      var R = +rc.value;
+      if (rEl) rEl.textContent = R.toFixed(1);
+      if (rLeg) rLeg.textContent = R.toFixed(1);
+      if (slopeEl) slopeEl.textContent = (1 / R).toFixed(2);
+      bars.forEach(function (bar) {
+        var V = +bar.getAttribute("data-v"), I = V / R;
+        bar.style.height = Math.min(I / YMAX * 100, 100).toFixed(1) + "%";
+        var v = bar.querySelector(".v"); if (v) v.textContent = I.toFixed(2);
+      });
+    }
+    rc.addEventListener("input", upd); upd();
+  }
+
+  /* ---- slide 6: DRAG the value cards into the formula's U and R slots →
+     the calculation flows through the four steps and the 验合理 verdict flips
+     safe/overload. Native DnD + click-to-place fallback. Any number fits either
+     slot (you are exploring U/R combinations, not matching a right answer). ---- */
+  function initSlide6() {
+    var s = document.querySelector(".s6"); if (!s) return;
+    var cards = [].slice.call(s.querySelectorAll(".js-card6"));
+    var uslot = s.querySelector(".js-s6-uslot"), rslot = s.querySelector(".js-s6-rslot"), tray = s.querySelector(".js-s6-cards");
+    var calc = s.querySelector(".js-s6-calc"), verdict = s.querySelector(".js-s6-verdict"), card4 = s.querySelector(".js-s6-card");
+    if (!cards.length || !uslot || !rslot || !tray) return;
+    var IMAX = 1.0, dragged = null, selected = null;
+
+    function cardIn(slot) { return slot.querySelector(".js-card6"); }
+    function num(slot) { var c = cardIn(slot); return c ? +c.getAttribute("data-val") : null; }
+    function refresh() {
+      uslot.classList.toggle("filled", !!cardIn(uslot));
+      rslot.classList.toggle("filled", !!cardIn(rslot));
+      var U = num(uslot), R = num(rslot);
+      if (U != null && R != null) {
+        var I = U / R;
+        if (calc) calc.innerHTML = "I = " + U + " ÷ " + R + "<br>= " + I.toFixed(2) + " A";
+        var safe = I <= IMAX;
+        if (verdict) verdict.innerHTML = I.toFixed(2) + " A " + (safe ? "&lt; 1.0 ✓ 安全" : "&gt; 1.0 ✗ 过载");
+        if (card4) card4.classList.toggle("danger", !safe);
+      } else {
+        if (calc) calc.innerHTML = "把 U、R<br>拖进公式";
+        if (verdict) verdict.innerHTML = "等待代入";
+        if (card4) card4.classList.remove("danger");
+      }
+    }
+    function place(card, slot) {
+      if (!card || !slot) return;
+      var existing = cardIn(slot); if (existing && existing !== card) tray.appendChild(existing);
+      slot.appendChild(card); card.classList.remove("sel"); selected = null; refresh();
+    }
+    function toTray(card) { if (card) { tray.appendChild(card); card.classList.remove("sel"); selected = null; refresh(); } }
+
+    cards.forEach(function (card) {
+      card.addEventListener("dragstart", function (e) { dragged = card; try { e.dataTransfer.setData("text/plain", card.getAttribute("data-val")); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+      card.addEventListener("dragend", function () { dragged = null; uslot.classList.remove("over"); rslot.classList.remove("over"); });
+      card.addEventListener("click", function () {
+        if (card.parentNode === uslot || card.parentNode === rslot) { toTray(card); return; }
+        if (selected === card) { card.classList.remove("sel"); selected = null; }
+        else { if (selected) selected.classList.remove("sel"); selected = card; card.classList.add("sel"); }
+      });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } });
+    });
+    [uslot, rslot].forEach(function (slot) {
+      slot.addEventListener("dragenter", function (e) { e.preventDefault(); slot.classList.add("over"); });
+      slot.addEventListener("dragover", function (e) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (x) {} });
+      slot.addEventListener("dragleave", function () { slot.classList.remove("over"); });
+      slot.addEventListener("drop", function (e) { e.preventDefault(); slot.classList.remove("over"); place(dragged, slot); dragged = null; });
+      slot.addEventListener("click", function () { if (selected) place(selected, slot); });
+    });
+    tray.addEventListener("dragover", function (e) { e.preventDefault(); });
+    tray.addEventListener("drop", function (e) { e.preventDefault(); toTray(dragged); dragged = null; });
+    refresh();
+  }
+
+  /* ---- slide 7: DRAG a bulb out of the string to unplug it, watch the outcome.
+     Native DnD (bulb ↔ 拔下区) + click-to-toggle fallback. Series: any bulb out →
+     all dark; parallel: only the unplugged bulb goes dark. ---- */
+  function initSlide7() {
+    var s = document.querySelector(".s7"); if (!s) return;
+    var seg = s.querySelector(".js-s7-seg"), state = s.querySelector(".js-s7-state"), table = s.querySelector(".js-s7-table");
+    var string = s.querySelector(".js-s7-string"), unplug = s.querySelector(".js-s7-unplug");
+    if (!seg || !string || !unplug) return;
+    var bulbs = [].slice.call(s.querySelectorAll(".js-s7-bulb"));
+    var mode = "series", dragged = null;
+
+    function isOut(b) { return b.parentNode === unplug; }
+    function highlight() {
+      if (!table) return;
+      table.querySelectorAll(".c-series,.c-parallel").forEach(function (c) { c.classList.remove("hl"); });
+      table.querySelectorAll(mode === "series" ? ".c-series" : ".c-parallel").forEach(function (c) { c.classList.add("hl"); });
+    }
+    function render() {
+      var anyOut = bulbs.some(isOut);
+      bulbs.forEach(function (b) { b.classList.toggle("off", mode === "series" ? anyOut : isOut(b)); });
+      if (state) state.textContent = !anyOut ? "三只灯泡都亮" : (mode === "series" ? "串联:一只被拔,全部熄灭" : "并联:拔下的灭,其余照亮");
+      highlight();
+    }
+    seg.querySelectorAll("button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mode = btn.getAttribute("data-mode");
+        seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "1" : "0"); });
+        render();
+      });
+    });
+    bulbs.forEach(function (b) {
+      b.addEventListener("dragstart", function (e) { dragged = b; try { e.dataTransfer.setData("text/plain", b.id); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+      b.addEventListener("dragend", function () { dragged = null; string.classList.remove("over"); unplug.classList.remove("over"); });
+      b.addEventListener("click", function () { (isOut(b) ? string : unplug).appendChild(b); render(); }); // fallback: toggle plugged/unplugged
+      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } });
+    });
+    [string, unplug].forEach(function (zone) {
+      zone.addEventListener("dragenter", function (e) { e.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragover", function (e) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (x) {} });
+      zone.addEventListener("dragleave", function () { zone.classList.remove("over"); });
+      zone.addEventListener("drop", function (e) { e.preventDefault(); zone.classList.remove("over"); if (dragged) { zone.appendChild(dragged); dragged = null; render(); } });
+    });
+    render();
+  }
+
+  /* ---- slide 8: light the closing lamp, seal the stamp, replay ---- */
+  function initSlide8() {
+    var s = document.querySelector(".s8"); if (!s) return;
+    var h = s.querySelector(".js-s8-h"), stamp = s.querySelector(".js-s8-stamp"), stamplbl = s.querySelector(".js-s8-stamplbl"), restart = s.querySelector(".js-s8-restart");
+    if (h) h.addEventListener("click", function () { s.classList.toggle("lit8"); });
+    if (stamp) stamp.addEventListener("click", function () {
+      stamp.classList.add("pressed");
+      setTimeout(function () { stamp.classList.remove("pressed"); }, 160);
+      if (stamplbl) stamplbl.textContent = "已完成 ✓";
+    });
+    if (restart) restart.addEventListener("click", function () {
+      s.classList.remove("lit8");
+      var ds = document.querySelector("deck-stage"); if (ds && ds.goTo) ds.goTo(0);
+    });
+  }
+
+  function boot() {
+    [initSlide1, initSlide2, initSlide3, initSlide4, initSlide5, initSlide6, initSlide7, initSlide8]
+      .forEach(function (fn) { try { fn(); } catch (e) { console.warn("[lesson]", e); } });
+  }
+  if (document.readyState !== "loading") boot();
+  else document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
+
+</body>
+</html>

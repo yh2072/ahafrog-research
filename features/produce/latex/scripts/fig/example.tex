@@ -1,0 +1,20 @@
+% Source of templates/_shared/figures/example.pdf -- a placeholder chart
+% every template includes, so a fresh paper shows how a figure is placed.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\definecolor{sky}{HTML}{7FB9E6}
+\definecolor{pink}{HTML}{F98BA9}
+\definecolor{matcha}{HTML}{B7C96A}
+\definecolor{ink}{HTML}{1E2430}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small, x=1cm, y=0.6cm]
+	\draw[ink!40] (0,0) -- (6.4,0);
+	\draw[ink!40] (0,0) -- (0,5.4);
+	\foreach \y in {1,...,5} \draw[ink!12] (0,\y) -- (6.4,\y);
+	\foreach \x/\h/\c/\l in {0.5/2.2/sky/A, 1.7/3.6/pink/B, 2.9/4.8/matcha/C, 4.1/3.1/sky/D, 5.3/4.2/pink/E} {
+		\fill[\c, rounded corners=1.5pt] (\x,0) rectangle ++(0.8,\h);
+		\node[below, ink!70] at (\x+0.4,0) {\l};
+	}
+	\node[rotate=90, ink!70] at (-0.55,2.7) {Score};
+\end{tikzpicture}
+\end{document}

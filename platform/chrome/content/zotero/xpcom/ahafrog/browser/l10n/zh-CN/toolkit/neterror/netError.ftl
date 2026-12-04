@@ -1,0 +1,1 @@
+../../../../../../../../../../../features/capture/browser/l10n/zh-CN/toolkit/neterror/netError.ftl

@@ -1,0 +1,9 @@
+{
+  "name": "happy",
+  "frames": 40,
+  "fps": 30,
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "seconds": 1.333,
+  "lottie": "reference/lottie/happy.json"
+}

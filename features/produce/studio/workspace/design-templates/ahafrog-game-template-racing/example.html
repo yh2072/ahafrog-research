@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>欧姆定律 · 赛车模式 — AhaFrog 互动微课</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="assets/deck-stage.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/excalibur@0.30.3/build/dist/excalibur.min.js"></script>
+<style>
+  :root{
+    --cream:#EFE9D9;
+    --cream-2:#E4DCC4;
+    --green:#1F8A4C;
+    --green-dark:#136636;
+    --pink:#F06CA8;
+    --pink-dark:#D14E8B;
+    --orange:#E85A1F;
+    --yellow:#F5C518;
+    --ink:#0F0F0F;
+    --ink-2:#2A2A2A;
+    --rule:#0F0F0F;
+  }
+  html, body { margin:0; padding:0; background:#000; }
+  body { font-family:"Space Grotesk","Noto Sans SC", system-ui, sans-serif; color:var(--ink); }
+
+  deck-stage > section{
+    width:1920px; height:1080px;
+    background:var(--cream);
+    color:var(--ink);
+    position:relative;
+    overflow:hidden;
+    box-sizing:border-box;
+  }
+
+  /* shared */
+  .display { font-family:"Archivo Black","Noto Sans SC", sans-serif; font-weight:900; letter-spacing:-.01em; line-height:.92; text-transform:uppercase; }
+  .mono { font-family:"JetBrains Mono","Noto Sans SC", monospace; }
+  .body { font-family:"Space Grotesk","Noto Sans SC", sans-serif; }
+
+  .slide-meta{
+    position:absolute; left:64px; right:64px; bottom:40px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink);
+  }
+  .slide-meta .dot{ width:10px; height:10px; background:var(--ink); border-radius:50%; display:inline-block; margin:0 14px; transform:translateY(-2px); }
+
+  .topbar{
+    position:absolute; left:64px; right:64px; top:48px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .topbar .pill{
+    border:2px solid var(--ink); padding:6px 14px; border-radius:999px;
+  }
+
+  /* --- SLIDE 1: TITLE / POSTER --- */
+  .s1 .title{
+    position:absolute; left:96px; top:50%; transform:translateY(-50%);
+    font-size:200px; color:var(--ink); width:900px;
+  }
+  .s1 .title .row{ display:block; }
+  .s1 .poster{
+    position:absolute; right:96px; top:140px; bottom:140px;
+    width:760px;
+    background:var(--green);
+    border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s1 .poster .switch{
+    position:relative; width:380px; height:380px;
+    background:var(--pink); border:4px solid var(--ink);
+    box-shadow: 24px 24px 0 var(--orange), 24px 24px 0 4px var(--ink);
+  }
+  .s1 .poster .switch .lever{
+    position:absolute; top:64px; left:64px; width:240px; height:170px;
+    background:#FBD0E3; border:4px solid var(--ink);
+    transform: skewY(-8deg);
+  }
+  .s1 .poster .switch .lever:after{
+    content:""; position:absolute; left:0; right:0; bottom:-30px; height:30px;
+    background:var(--pink-dark); border:4px solid var(--ink); border-top:0;
+  }
+  .s1 .poster .switch .label-on{
+    position:absolute; top:78px; right:60px; font-family:"Archivo Black"; font-size:32px; color:var(--ink);
+  }
+  .s1 .poster .switch .label-off{
+    position:absolute; bottom:48px; left:0; right:0; text-align:center;
+    font-family:"Archivo Black"; font-size:32px; color:var(--ink);
+  }
+  .s1 .tagline{
+    position:absolute; left:96px; top:160px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink);
+  }
+  .s1 .tagline span{ display:inline-block; width:60px; height:3px; background:var(--ink); vertical-align:middle; margin-right:18px; transform:translateY(-3px);}
+  .s1 .footnote{
+    position:absolute; left:96px; bottom:140px;
+    font-family:"Space Grotesk","Noto Sans SC", sans-serif; font-size:26px; color:var(--ink-2); max-width:760px; line-height:1.5;
+  }
+
+  /* --- SLIDE 2: INTERACTIVE CIRCUIT LAB (rebuilt interior) --- */
+  .lab .lab-kicker{
+    position:absolute; left:96px; top:118px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.14em;
+    background:var(--ink); color:var(--cream); padding:8px 16px; display:inline-block; white-space:nowrap;
+  }
+  .lab .lab-h{
+    position:absolute; margin:0; left:92px; top:166px; font-size:100px; line-height:.9; color:var(--ink);
+  }
+  .lab .lab-h .accent{ color:var(--orange); }
+  .lab .lab-sub{
+    position:absolute; margin:0; left:96px; top:280px; right:96px;
+    font-size:24px; line-height:1.35; color:var(--ink-2); max-width:1300px;
+  }
+
+  .lab .panel{ position:absolute; border:4px solid var(--ink); box-sizing:border-box; }
+  .lab .panel .cap{
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; letter-spacing:.1em; text-transform:uppercase;
+  }
+
+  /* controls */
+  .lab .controls{ left:96px; top:372px; width:604px; height:548px; background:var(--cream); padding:26px 30px; }
+  .lab .controls .cap{ display:flex; justify-content:space-between; align-items:center; }
+  .lab .switch-row{ display:flex; align-items:center; gap:22px; margin-top:22px; }
+  .lab .toggle{
+    appearance:none; border:4px solid var(--ink); background:var(--cream-2);
+    width:150px; height:104px; position:relative; cursor:pointer; padding:0; flex:0 0 auto;
+    box-shadow: 10px 10px 0 var(--ink);
+    transition: background .18s cubic-bezier(.23,1,.32,1), box-shadow .18s;
+  }
+  .lab .toggle[data-on="1"]{ background:var(--green); box-shadow: 10px 10px 0 var(--ink); }
+  .lab .toggle .knob{
+    position:absolute; left:10px; top:10px; width:64px; height:66px;
+    background:#FBD0E3; border:4px solid var(--ink);
+    transform: translateY(18px) skewY(-8deg);
+    transition: transform .18s cubic-bezier(.23,1,.32,1), background .18s;
+  }
+  .lab .toggle[data-on="1"] .knob{ background:var(--yellow); transform: translateX(66px) translateY(-2px) skewY(-8deg); }
+  .lab .sw-meta{ line-height:1.2; }
+  .lab .sw-meta .t{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:36px; }
+  .lab .sw-meta .js-sw-state{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; color:var(--ink-2); display:block; margin-top:6px; }
+
+  .lab .slider{ margin-top:24px; }
+  .lab .slider .row1{ display:flex; justify-content:space-between; align-items:baseline; }
+  .lab .slider .name{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:23px; letter-spacing:.06em; text-transform:uppercase; }
+  .lab .slider .val{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:44px; line-height:.9; }
+  .lab .slider .val .u{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; margin-left:4px; }
+  .lab input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:16px; margin:12px 0 4px;
+    background:var(--cream-2); border:3px solid var(--ink); cursor:pointer;
+  }
+  .lab input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:30px; height:38px; background:var(--pink);
+    border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); cursor:grab;
+  }
+  .lab input[type=range]::-moz-range-thumb{
+    width:30px; height:38px; background:var(--pink); border:3px solid var(--ink); cursor:grab; border-radius:0;
+  }
+  .lab .slider.r input[type=range]::-webkit-slider-thumb{ background:var(--yellow); }
+  .lab .slider.r input[type=range]::-moz-range-thumb{ background:var(--yellow); }
+  .lab .ticks{ display:flex; justify-content:space-between; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:18px; color:var(--ink-2); }
+  .lab .chips{ position:absolute; left:30px; right:30px; bottom:24px; display:flex; gap:10px; flex-wrap:wrap; }
+  .lab .chip{
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:19px; letter-spacing:.02em;
+    border:3px solid var(--ink); padding:7px 12px; background:var(--cream-2);
+  }
+  .lab .chip.target{ background:var(--yellow); }
+
+  /* stage — the circuit world */
+  .lab .stage{ left:732px; top:372px; width:756px; height:548px; background:var(--green); overflow:hidden; }
+  .lab .stage .cap{ position:absolute; left:22px; top:18px; color:var(--cream); z-index:3; }
+  .lab .stage .cap .live{ display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--yellow); margin-right:8px; transform:translateY(1px); animation:pulseDot 1.1s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .lab .stage svg.circuit{ position:absolute; left:28px; top:52px; width:700px; height:452px; }
+  .lab .stage .wtrack{ position:absolute; left:648px; top:208px; width:16px; height:150px; z-index:5; background:rgba(15,15,15,.28); border:2px solid var(--ink); }
+  .lab .stage .wiper{ position:absolute; left:-14px; width:42px; height:20px; margin-top:-10px; background:var(--yellow); border:3px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink); cursor:grab; touch-action:none; display:flex; align-items:center; justify-content:center; }
+  .lab .stage .wiper:active{ cursor:grabbing; }
+  .lab .stage .wiper .wl{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:13px; color:var(--ink); }
+  .lab .stage .status{
+    position:absolute; left:22px; right:22px; bottom:18px; z-index:3;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:23px; letter-spacing:.02em;
+    background:var(--cream); color:var(--ink); border:3px solid var(--ink); padding:9px 14px;
+  }
+  .lab .stage .status[data-kind="good"]{ background:var(--yellow); }
+  .lab .stage .status[data-kind="bright"]{ background:var(--orange); color:var(--cream); }
+  .lab .stage .status[data-kind="mistake"],
+  .lab .stage .status[data-kind="burned"]{ background:var(--ink); color:var(--orange); }
+
+  /* mascot — 灯泡君 reacts to state */
+  .lab .stage .mascot{ position:absolute; right:20px; top:16px; width:92px; height:92px; z-index:3; }
+  .lab .mascot .mouth, .lab .mascot .eye-x, .lab .mascot .eye-dot, .lab .mascot .eye-star{ display:none; }
+  .lab .mascot[data-mood="idle"] .m-flat, .lab .mascot[data-mood="idle"] .eye-dot,
+  .lab .mascot[data-mood="dim"]  .m-flat, .lab .mascot[data-mood="dim"] .eye-dot,
+  .lab .mascot[data-mood="good"] .m-smile, .lab .mascot[data-mood="good"] .eye-dot,
+  .lab .mascot[data-mood="danger"] .m-worry, .lab .mascot[data-mood="danger"] .eye-dot,
+  .lab .mascot[data-mood="happy"] .m-grin, .lab .mascot[data-mood="happy"] .eye-star,
+  .lab .mascot[data-mood="burned"] .m-flat, .lab .mascot[data-mood="burned"] .eye-x{ display:block; }
+
+  /* meters */
+  .lab .instr{ left:1520px; top:372px; width:304px; height:548px; background:var(--cream-2); padding:22px 22px; }
+  .lab .meter{ margin-top:22px; }
+  .lab .meter .lbl{ display:flex; justify-content:space-between; align-items:baseline; }
+  .lab .meter .lbl .n{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:21px; letter-spacing:.06em; text-transform:uppercase; }
+  .lab .meter .lbl .v{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:40px; line-height:.85; }
+  .lab .meter .lbl .v .u{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:19px; margin-left:3px; }
+  .lab .meter .track{ position:relative; height:28px; border:3px solid var(--ink); background:var(--cream); overflow:hidden; margin-top:8px; }
+  .lab .meter .fill{ position:absolute; left:0; top:0; bottom:0; width:0; background:var(--green); transition:width .1s linear, background .1s linear; }
+  .lab .meter .danger{ position:absolute; top:0; bottom:0; right:0; left:71.4%; border-left:2px dashed var(--orange);
+    background:repeating-linear-gradient(45deg, transparent 0 5px, rgba(232,90,31,.4) 5px 10px); pointer-events:none; }
+  .lab .meter .band{ position:absolute; top:0; bottom:0; left:45%; width:10%; border-left:2px solid var(--ink); border-right:2px solid var(--ink);
+    background:rgba(245,197,24,.35); pointer-events:none; }
+  .lab .meter .scale{ display:flex; justify-content:space-between; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:17px; color:var(--ink-2); margin-top:5px; }
+  .lab .readouts{ position:absolute; left:22px; right:22px; bottom:22px; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px; line-height:1.5; }
+  .lab .readouts .k{ color:var(--ink-2); }
+  .lab .readouts b{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; }
+  .lab .verdict{
+    position:absolute; left:22px; right:22px; bottom:150px;
+    border:3px solid var(--ink); background:var(--cream); padding:8px 12px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:20px; text-align:center;
+  }
+  .lab .verdict[data-kind="good"]{ background:var(--green); color:var(--cream); }
+  .lab .verdict[data-kind="bright"], .lab .verdict[data-kind="mistake"], .lab .verdict[data-kind="burned"]{ background:var(--orange); color:var(--cream); }
+
+  /* toast / mistake / win overlays (Creative Mode vocabulary) */
+  .lab .toast{
+    position:absolute; left:50%; bottom:44px; transform:translate(-50%,10px);
+    background:var(--ink); color:var(--cream); font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:22px;
+    padding:12px 22px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s cubic-bezier(.23,1,.32,1); z-index:20;
+  }
+  .lab .toast[data-show]{ opacity:1; transform:translate(-50%,0); }
+
+  .lab .oops{
+    position:absolute; left:732px; top:372px; width:756px; height:548px; z-index:15;
+    display:none; align-items:center; justify-content:center; flex-direction:column; gap:22px;
+    background:rgba(15,15,15,.86); color:var(--cream); text-align:center;
+  }
+  .lab .oops[data-show]{ display:flex; }
+  .lab .oops .big{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:74px; color:var(--orange); line-height:.95; text-transform:uppercase; }
+  .lab .oops .js-oops-msg{ font-family:"Space Grotesk","Noto Sans SC", sans-serif; font-size:26px; max-width:560px; line-height:1.4; }
+  .lab .oops .reset{
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:28px; text-transform:uppercase;
+    background:var(--yellow); color:var(--ink); border:4px solid var(--cream); padding:14px 28px; cursor:pointer;
+    box-shadow:8px 8px 0 var(--pink);
+  }
+
+  .lab .win{
+    position:absolute; left:732px; top:372px; width:756px; height:548px; z-index:16;
+    display:none; align-items:center; justify-content:center; flex-direction:column;
+    background:var(--green-dark); color:var(--cream); text-align:center; padding:0 60px; cursor:pointer;
+  }
+  .lab .win[data-show]{ display:flex; }
+  .lab .win .win-dismiss{ margin-top:22px; font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.06em; color:rgba(239,233,217,.75); }
+  /* persistent trophy that replaces the modal so the sim stays visible & playable */
+  .lab .stage .done-badge{ position:absolute; left:50%; top:12px; transform:translateX(-50%) rotate(-3deg); z-index:4; display:none;
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:20px; background:var(--pink); color:var(--ink);
+    border:3px solid var(--ink); padding:5px 14px; box-shadow:4px 4px 0 var(--ink); white-space:nowrap; }
+  .lab .stage.solved .done-badge{ display:block; }
+  .lab .win .stamp{
+    width:200px; height:200px; background:var(--pink); border:5px solid var(--cream);
+    display:flex; align-items:center; justify-content:center; transform:rotate(-6deg); margin-bottom:26px;
+  }
+  .lab .win .stamp .inner{
+    width:162px; height:162px; border:4px solid var(--cream); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900;
+  }
+  .lab .win .stamp .inner .big{ font-size:40px; line-height:.9; }
+  .lab .win .stamp .inner .sm{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:18px; letter-spacing:.1em; margin-top:8px; font-weight:400; }
+  .lab .win .headline{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:60px; text-transform:uppercase; line-height:.95; }
+  .lab .win .js-win-msg{ font-family:"Space Grotesk","Noto Sans SC", sans-serif; font-size:26px; max-width:560px; line-height:1.45; margin-top:16px; }
+
+  /* --- SLIDE 3: STAT GRID 2x2 --- */
+  .s3 .h{
+    position:absolute; left:96px; top:130px; right:96px;
+    font-size:72px; line-height:.95; color:var(--ink);
+  }
+  .s3 .grid{
+    position:absolute; left:96px; right:96px; top:380px;
+    display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap:28px; bottom:110px;
+  }
+  .s3 .cell{
+    border:4px solid var(--ink); padding:28px 32px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .s3 .cell .num-wrap{ padding-top:32px; }
+  .s3 .cell .num{ font-family:"Archivo Black"; font-size:96px; line-height:.9; }
+  .s3 .cell .num small{ font-family:"JetBrains Mono"; font-size:34px; letter-spacing:.02em; }
+  .s3 .cell .lbl{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.12em; text-transform:uppercase; }
+  .s3 .cell .desc{ font-size:24px; line-height:1.35; max-width:560px; color:var(--ink-2); margin-top:6px;}
+  .s3 .c1{ background:var(--green); color:var(--cream); }
+  .s3 .c1 .desc{ color:var(--cream); }
+  .s3 .c2{ background:var(--pink); }
+  .s3 .c3{ background:var(--cream); }
+  .s3 .c4{ background:var(--orange); color:var(--cream);}
+  .s3 .c4 .desc{ color:var(--cream); }
+  .s3 .cell .corner{ position:absolute; top:24px; right:28px; font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.1em; }
+
+  /* --- SLIDE 4: ISOMETRIC DIAGRAM --- */
+  .s4 .h{
+    position:absolute; left:96px; top:96px; right:900px; font-size:96px; color:var(--ink);
+  }
+  .s4 .sub{
+    position:absolute; left:96px; top:470px; right:1000px;
+    font-size:25px; line-height:1.5; color:var(--ink-2);
+  }
+  .s4 .legend{
+    position:absolute; left:96px; bottom:140px; display:flex; flex-direction:column; gap:18px;
+  }
+  .s4 .legend .row{ display:flex; align-items:center; gap:16px; font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.04em; }
+  .s4 .legend .sw{ width:28px; height:28px; border:3px solid var(--ink); flex:0 0 auto; }
+  .s4 .iso{
+    position:absolute; right:80px; top:120px; width:920px; height:840px;
+    background:var(--green); border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s4 .stack{ position:relative; width:560px; height:560px; }
+  .s4 .blk{
+    position:absolute; width:300px; height:120px; border:4px solid var(--ink);
+    box-shadow: 18px 18px 0 var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s4 .b1{ background:var(--pink); top:60px; left:130px; }
+  .s4 .b2{ background:var(--yellow); top:200px; left:60px; width:380px; }
+  .s4 .b3{ background:var(--orange); top:340px; left:160px; }
+  .s4 .b4{ background:var(--cream); top:460px; left:80px; width:340px; }
+  .s4 .blk .tag{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:26px; letter-spacing:.06em; }
+  .s4 .b3 .tag, .s4 .b1 .tag{ color:var(--cream); }
+
+  /* --- SLIDE 5: BAR CHART --- */
+  .s5 .h{
+    position:absolute; left:96px; top:96px; right:600px; font-size:84px; color:var(--ink);
+  }
+  .s5 .axis-y{
+    position:absolute; left:96px; top:380px; width:64px; height:520px;
+    border-right:3px solid var(--ink);
+    display:flex; flex-direction:column-reverse; justify-content:space-between;
+    font-family:"JetBrains Mono"; font-size:24px;
+  }
+  .s5 .axis-y span{ transform:translate(-12px, 6px); text-align:right; width:60px; }
+  .s5 .chart{
+    position:absolute; left:160px; right:96px; top:380px; height:520px;
+    border-bottom:3px solid var(--ink);
+    display:flex; align-items:flex-end; justify-content:space-around; gap:36px;
+    padding:0 40px 0 40px; box-sizing:border-box;
+  }
+  .s5 .bar{
+    flex:1; border:3px solid var(--ink); position:relative; max-width:160px;
+  }
+  .s5 .bar .v{
+    position:absolute; left:0; right:0; top:-44px; text-align:center;
+    font-family:"Archivo Black"; font-size:30px;
+  }
+  .s5 .bar .x{
+    position:absolute; left:0; right:0; bottom:-50px; text-align:center;
+    font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.04em;
+  }
+  .s5 .legend2{
+    position:absolute; right:96px; top:130px; display:flex; flex-direction:column; gap:14px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.04em;
+  }
+  .s5 .legend2 .row{ display:flex; align-items:center; gap:10px; }
+  .s5 .legend2 .sw{ width:22px; height:22px; border:3px solid var(--ink); }
+  .s5 .note{
+    position:absolute; left:160px; right:520px; bottom:80px;
+    font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:23px; letter-spacing:.02em; color:var(--ink-2);
+  }
+
+  /* --- SLIDE 6: PROCESS / FLOW --- */
+  .s6 .h{
+    position:absolute; left:96px; top:96px; right:96px; font-size:96px; color:var(--ink);
+  }
+  .s6 .flow{
+    position:absolute; left:96px; right:96px; top:380px;
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:28px;
+  }
+  .s6 .step{
+    border:4px solid var(--ink); padding:28px; height:440px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .s6 .step .n{ font-family:"Archivo Black"; font-size:140px; line-height:.85; }
+  .s6 .step .t{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:38px; margin-top:16px; line-height:1; }
+  .s6 .step .d{ font-size:24px; line-height:1.45; margin-top:14px; color:var(--ink-2); }
+  .s6 .step .arrow{
+    position:absolute; right:-22px; top:50%; transform:translateY(-50%);
+    width:0; height:0; border-top:18px solid transparent; border-bottom:18px solid transparent;
+    border-left:24px solid var(--ink); z-index:2;
+  }
+  .s6 .step:last-child .arrow{ display:none; }
+  .s6 .s-1{ background:var(--cream); }
+  .s6 .s-2{ background:var(--pink); }
+  .s6 .s-3{ background:var(--yellow); }
+  .s6 .s-4{ background:var(--green); color:var(--cream); }
+  .s6 .s-4 .d{ color:var(--cream); }
+  .s6 .header-line{
+    position:absolute; left:96px; right:96px; top:290px; height:0;
+    border-top:3px dashed var(--ink);
+  }
+
+  /* --- SLIDE 7: COMPARISON TABLE --- */
+  .s7 .h{
+    position:absolute; left:96px; top:130px; right:500px; font-size:84px; color:var(--ink);
+  }
+  .s7 .table{
+    position:absolute; left:96px; right:96px; top:380px; bottom:140px;
+    border:4px solid var(--ink);
+    display:grid; grid-template-rows: 110px repeat(4, 1fr);
+    background:var(--cream-2);
+  }
+  .s7 .table .row{
+    display:grid; grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    border-bottom:3px solid var(--ink);
+  }
+  .s7 .table .row:last-child{ border-bottom:0; }
+  .s7 .table .row > div{
+    padding:16px 24px; border-right:3px solid var(--ink); display:flex; align-items:center;
+    font-size:24px; line-height:1.25;
+  }
+  .s7 .table .row > div:last-child{ border-right:0; }
+  .s7 .table .head{ background:var(--ink); color:var(--cream); }
+  .s7 .table .head > div{
+    font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:30px;
+    border-right:3px solid var(--cream);
+  }
+  .s7 .table .row .label{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:28px; background:var(--cream);}
+  .s7 .table .row .col-pink{ background:var(--pink); }
+  .s7 .table .row .col-green{ background:var(--green); color:var(--cream); }
+  .s7 .table .row .col-orange{ background:var(--orange); color:var(--cream); }
+  .s7 .badge{
+    position:absolute; right:120px; top:240px;
+    background:var(--yellow); border:4px solid var(--ink);
+    padding:14px 22px; font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:28px;
+    transform:rotate(-4deg);
+  }
+
+  /* --- SLIDE 8: CLOSING / BIG MARK --- */
+  .s8{ background:var(--green) !important; color:var(--cream); }
+  .s8 .topbar, .s8 .slide-meta{ color:var(--cream); }
+  .s8 .topbar .pill{ border-color:var(--cream); }
+  .s8 .slide-meta .dot{ background:var(--cream); }
+  .s8 .h{
+    position:absolute; left:96px; top:220px; right:700px;
+    font-size:200px; color:var(--cream);
+  }
+  .s8 .strap{
+    position:absolute; left:96px; top:720px; right:600px;
+    font-size:30px; line-height:1.5;
+  }
+  .s8 .stamp{
+    position:absolute; right:120px; bottom:160px;
+    width:360px; height:360px; background:var(--pink);
+    border:4px solid var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-6deg);
+  }
+  .s8 .stamp .inner{
+    width:300px; height:300px; border:4px solid var(--cream); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:20px; box-sizing:border-box;
+  }
+  .s8 .stamp .num{ font-family:"Archivo Black"; font-size:72px; line-height:.9; margin-bottom:10px; }
+  .s8 .stamp .lbl{ font-family:"JetBrains Mono","Noto Sans SC", monospace; font-size:24px; letter-spacing:.12em; margin-top:6px;}
+
+  /* ============ INTERACTIVITY — shared vocabulary ============ */
+  .i-hint{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.05em; text-transform:uppercase;
+    border:3px solid var(--ink); background:var(--yellow); padding:6px 14px; display:inline-flex; align-items:center; gap:9px; }
+  .i-hint .k{ width:11px; height:11px; border-radius:50%; background:var(--ink); animation:pulseDot 1.1s ease-in-out infinite; flex:0 0 auto; }
+  .i-range{ -webkit-appearance:none; appearance:none; height:16px; background:var(--cream-2); border:3px solid var(--ink); cursor:pointer; }
+  .i-range::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:28px; height:36px; background:var(--pink); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); cursor:grab; }
+  .i-range::-moz-range-thumb{ width:28px; height:36px; background:var(--pink); border:3px solid var(--ink); border-radius:0; cursor:grab; }
+  .i-range.y::-webkit-slider-thumb{ background:var(--yellow); }
+  .i-range.y::-moz-range-thumb{ background:var(--yellow); }
+  .i-btn{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; text-transform:uppercase; border:4px solid var(--ink);
+    background:var(--yellow); color:var(--ink); padding:10px 18px; cursor:pointer; box-shadow:6px 6px 0 var(--ink); font-size:22px; }
+  .i-btn:active{ transform:translate(3px,3px); box-shadow:3px 3px 0 var(--ink); }
+
+  /* S1 — the poster switch actually flips the lamp on */
+  .s1 .poster .switch{ cursor:pointer; z-index:2; transition:background .2s cubic-bezier(.23,1,.32,1); }
+  .s1 .poster .lever{ transition:transform .22s cubic-bezier(.23,1,.32,1), background .22s; }
+  .s1 .poster .glow{ position:absolute; inset:0; background:radial-gradient(circle at 50% 46%, rgba(245,197,24,.9), rgba(245,197,24,0) 60%); opacity:0; transition:opacity .25s ease; pointer-events:none; z-index:1; }
+  .s1 .poster.lit .glow{ opacity:1; }
+  .s1 .poster.lit .switch{ background:var(--green); }
+  .s1 .poster.lit .lever{ background:var(--yellow); transform:skewY(-8deg) translate(70px,-6px); }
+  .s1 .poster.lit .label-on{ color:var(--orange); }
+  .s1 .poster .label-off{ transition:opacity .2s; }
+  .s1 .poster.lit .label-off{ opacity:.28; }
+  .s1 .switch-hint{ position:absolute; right:96px; top:78px; z-index:3; }
+
+  /* S3 — U & R are draggable; I & P recompute live across the grid */
+  .s3 .cell .num{ font-size:64px; }
+  .s3 .cell .num-wrap{ padding-top:4px; }
+  .s3 .cell .ctl{ margin:8px 0 6px; }
+  .s3 .cell .live{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:42px; line-height:.9; }
+  .s3 .cell .live .u2{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; margin-left:5px; }
+  .s3 .cell .ctl .i-range{ width:80%; margin-top:8px; }
+  .s3 .cell .tagx{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:18px; letter-spacing:.08em; border:2px solid currentColor; padding:2px 8px; margin-left:8px; vertical-align:middle; }
+  .s3 .cell .desc{ font-size:22px; }
+  .s3 .cell.flash{ animation:s3flash .5s ease; }
+  @keyframes s3flash{ 0%{ filter:brightness(1);} 40%{ filter:brightness(1.28);} 100%{ filter:brightness(1);} }
+
+  /* S4 — DRAG-AND-DROP: build the loop by dragging the four components in */
+  .s4 .lab4{ position:absolute; left:96px; top:558px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; max-width:800px; }
+  .s4 .lab4 .state4{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:32px; border:4px solid var(--ink); padding:8px 18px; background:var(--green); color:var(--cream); }
+  .s4 .lab4 .state4[data-open="1"]{ background:var(--orange); }
+  .s4 .tray4{ position:absolute; left:96px; top:646px; display:flex; flex-wrap:wrap; gap:14px; width:770px; }
+  .s4 .comp4{ display:inline-flex; align-items:center; gap:10px; font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:26px;
+    border:4px solid var(--ink); background:var(--cream); color:var(--ink); padding:10px 16px; cursor:grab; box-shadow:6px 6px 0 var(--ink); user-select:none; }
+  .s4 .comp4:active{ cursor:grabbing; }
+  .s4 .comp4.sel{ outline:4px solid var(--pink); outline-offset:3px; }
+  .s4 .comp4 .dot4{ width:20px; height:20px; border:3px solid var(--ink); flex:0 0 auto; }
+  .s4 .comp4.c-src .dot4{ background:var(--pink); }
+  .s4 .comp4.c-sw .dot4{ background:var(--yellow); }
+  .s4 .comp4.c-wire .dot4{ background:var(--orange); }
+  .s4 .comp4.c-bulb .dot4{ background:var(--cream-2); }
+  .s4 .iso.build4{ display:block; }               /* drop the flex-centering; keep iso box position/size */
+  .s4 .loop4{ position:absolute; inset:0; width:100%; height:100%; }
+  .s4 .slot4{ position:absolute; width:156px; height:92px; box-sizing:border-box; border:4px dashed var(--cream);
+    background:rgba(239,233,217,.12); display:flex; align-items:center; justify-content:center;
+    font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:24px; color:var(--cream); }
+  .s4 .slot4.over{ background:rgba(245,197,24,.32); border-color:var(--yellow); }
+  .s4 .slot4.filled{ border-style:solid; background:transparent; }
+  .s4 .slot4.filled .slot-lbl{ display:none; }
+  .s4 .slot4 .comp4{ box-shadow:4px 4px 0 var(--ink); font-size:24px; padding:8px 12px; }
+
+  /* S5 — drag the resistance; the whole I–V chart re-slopes */
+  .s5 .chart{ right:440px; }            /* narrow the plot to open a control sidebar */
+  .s5 .lab5{ position:absolute; right:96px; top:284px; width:320px; text-align:left; }
+  .s5 .lab5 .row1{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .s5 .lab5 .row1 .nm{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; letter-spacing:.06em; }
+  .s5 .lab5 .row1 .vv{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:40px; }
+  .s5 .lab5 .i-range{ width:100%; }
+  .s5 .legend2 .row.stat{ padding-left:32px; }
+  .s5 .bar .v.mono2{ font-family:"Archivo Black","Noto Sans SC"; }
+
+  /* S6 — set the problem; the value flows through the four steps */
+  .s6 .lab6{ position:absolute; right:96px; top:150px; width:560px; border:4px solid var(--ink); background:var(--cream-2); padding:16px 20px; box-sizing:border-box; }
+  .s6 .lab6 .cap6{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.08em; text-transform:uppercase; }
+  .s6 .lab6 .formula6{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:36px; display:flex; align-items:center; flex-wrap:wrap; margin:12px 0 14px; }
+  .s6 .fslot{ display:inline-flex; align-items:center; justify-content:center; min-width:74px; height:58px; border:4px dashed var(--ink); background:var(--cream); margin:0 4px; padding:0 6px; }
+  .s6 .fslot.over{ background:rgba(245,197,24,.4); }
+  .s6 .fslot.filled{ border-style:solid; }
+  .s6 .fslot .ph{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; color:var(--ink-2); }
+  .s6 .fslot.filled .ph{ display:none; }
+  .s6 .cards6{ display:flex; flex-wrap:wrap; gap:12px; }
+  .s6 .card6{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:30px; min-width:56px; text-align:center;
+    border:4px solid var(--ink); background:var(--yellow); color:var(--ink); padding:6px 12px; cursor:grab; box-shadow:5px 5px 0 var(--ink); user-select:none; }
+  .s6 .card6:active{ cursor:grabbing; }
+  .s6 .card6.sel{ outline:4px solid var(--pink); outline-offset:3px; }
+  .s6 .fslot .card6{ box-shadow:none; margin:0; }
+  .s6 .step .calc{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:22px; margin-top:auto; line-height:1.4; }
+  .s6 .step .verdict6{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:30px; margin-top:auto; }
+  .s6 .s-4.danger{ background:var(--orange); }
+
+  /* S7 — switch series/parallel, then pull a bulb and watch what happens */
+  .s7 .lab7{ position:absolute; right:96px; top:246px; display:flex; align-items:center; gap:22px; z-index:4; }
+  .s7 .seg{ display:flex; border:4px solid var(--ink); }
+  .s7 .seg button{ font-family:"Archivo Black","Noto Sans SC"; font-weight:900; font-size:24px; border:0; background:var(--cream); color:var(--ink); padding:8px 20px; cursor:pointer; }
+  .s7 .seg button + button{ border-left:4px solid var(--ink); }
+  .s7 .seg button[aria-pressed="1"]{ background:var(--ink); color:var(--cream); }
+  .s7 .string7{ display:flex; align-items:center; gap:12px; border:4px solid var(--ink); background:rgba(15,15,15,.06); padding:10px 14px; }
+  .s7 .unplug7{ display:flex; align-items:center; justify-content:center; text-align:center; min-width:150px; min-height:66px; border:4px dashed var(--ink); padding:6px 14px; }
+  .s7 .unplug7 .uplbl{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:17px; line-height:1.25; color:var(--ink-2); }
+  .s7 .string7.over, .s7 .unplug7.over{ background:rgba(245,197,24,.32); }
+  .s7 .bulb7{ width:46px; height:46px; border:4px solid var(--ink); border-radius:50%; background:var(--yellow); cursor:grab; transition:background .2s; flex:0 0 auto; }
+  .s7 .bulb7:active{ cursor:grabbing; }
+  .s7 .bulb7.off{ background:#6b6b6b; }
+  .s7 .state7{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; border:3px solid var(--ink); padding:6px 12px; background:var(--cream); }
+  .s7 .table .hl{ box-shadow: inset 0 0 0 5px var(--ink); }
+
+  /* S8 — press the stamp to seal it; replay the lesson */
+  .s8 .stamp{ cursor:pointer; transition:transform .12s cubic-bezier(.23,1,.32,1); }
+  .s8 .stamp.pressed{ transform:rotate(-6deg) scale(.93); }
+  .s8 .restart{ position:absolute; left:96px; top:910px; z-index:3; }
+  .s8 .glow8{ position:absolute; inset:0; background:radial-gradient(circle at 22% 34%, rgba(245,197,24,.5), transparent 46%); opacity:0; transition:opacity .3s; pointer-events:none; }
+  .s8.lit8 .glow8{ opacity:1; }
+
+  /* ============ SLIDE 2 — FULL-BLEED RACING GAME ============ */
+  .s2.race{ background:#0F0F0F !important; overflow:hidden; }
+  .s2.race canvas.js-race{ position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:auto; }
+  .s2.race .hud{ position:absolute; z-index:6; font-family:"JetBrains Mono","Noto Sans SC",monospace; color:var(--ink); }
+  .s2.race .hud.lapbox{ left:56px; top:52px; background:var(--cream); border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:14px 22px; }
+  .s2.race .lapbox .lap-l{ font-size:26px; letter-spacing:.06em; }
+  .s2.race .lapbox .lap-l b{ font-family:"Archivo Black","Noto Sans SC"; font-size:40px; }
+  .s2.race .lapbox .lap-l .sub{ color:var(--ink-2); margin-left:4px; }
+  .s2.race .lapbox .time-l{ margin-top:2px; }
+  .s2.race .lapbox .time-l b{ font-family:"Archivo Black","Noto Sans SC"; font-size:52px; line-height:1; }
+  .s2.race .lapbox .time-l .u{ font-size:22px; margin-left:6px; }
+  .s2.race .lapbox .best-l{ font-size:20px; color:var(--ink-2); margin-top:4px; }
+
+  .s2.race .hud.speedo{ right:56px; top:52px; width:280px; background:var(--cream); border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:14px 16px 10px; text-align:center; }
+  .s2.race .speedo .gauge{ width:230px; height:144px; }
+  .s2.race .speedo .spd-num b{ font-family:"Archivo Black","Noto Sans SC"; font-size:64px; line-height:.9; }
+  .s2.race .speedo .spd-num .u{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; letter-spacing:.1em; margin-left:6px; }
+  .s2.race .speedo .spd-amp{ font-size:20px; margin-top:6px; border-top:2px solid var(--ink); padding-top:8px; }
+  .s2.race .speedo .spd-amp b{ font-family:"Archivo Black","Noto Sans SC"; font-size:24px; }
+
+  .s2.race .hud.minimap{ right:56px; top:372px; width:224px; background:var(--cream-2); border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:12px; }
+  .s2.race .minimap svg{ width:100%; height:auto; display:block; }
+
+  .s2.race .hud.tune{ left:56px; bottom:110px; width:520px; background:var(--cream); border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:18px 24px; }
+  .s2.race .tune-h{ font-size:22px; letter-spacing:.12em; background:var(--ink); color:var(--cream); display:inline-block; padding:5px 12px; margin-bottom:12px; }
+  .s2.race .tune .trow{ display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; }
+  .s2.race .tune .tl{ font-size:22px; letter-spacing:.04em; }
+  .s2.race .tune .tv b{ font-family:"Archivo Black","Noto Sans SC"; font-size:34px; }
+  .s2.race .tune .i-range{ width:100%; margin:8px 0 4px; }
+  .s2.race .tune .tnote{ font-size:18px; color:var(--ink-2); margin-top:12px; }
+
+  .s2.race .hud.hint{ left:50%; bottom:44px; transform:translateX(-50%); background:var(--ink); color:var(--cream); padding:12px 24px; border-radius:999px; font-size:22px; letter-spacing:.02em; }
+  .s2.race .hud.hint b{ color:var(--yellow); }
+
+  .s2.race .startcard{ position:absolute; z-index:14; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; text-align:center;
+    background:rgba(15,15,15,.72); color:var(--cream); }
+  .s2.race .startcard[data-hide]{ display:none; }
+  .s2.race .startcard .sc-k{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:24px; letter-spacing:.16em; }
+  .s2.race .startcard .sc-title{ font-size:150px; line-height:.9; color:var(--cream); }
+  .s2.race .startcard .sc-sub{ font-family:"Space Grotesk","Noto Sans SC",sans-serif; font-size:26px; max-width:900px; line-height:1.5; }
+  .s2.race .startcard .i-btn{ font-size:34px; padding:16px 40px; box-shadow:8px 8px 0 var(--pink); margin-top:8px; }
+
+  .s2.race .countdown{ position:absolute; z-index:15; inset:0; display:none; align-items:center; justify-content:center;
+    font-family:"Archivo Black","Noto Sans SC"; font-size:280px; color:var(--yellow); text-shadow:0 0 40px rgba(0,0,0,.6); pointer-events:none; }
+  .s2.race .countdown[data-show]{ display:flex; }
+
+  .s2.race .toast{ position:absolute; left:50%; top:120px; bottom:auto; transform:translate(-50%,-8px); }
+  .s2.race .toast[data-show]{ transform:translate(-50%,0); }
+  .s2.race .win{ z-index:16; }
+
+  /* --- slide-2 racer: fun HUD additions --- */
+  .s2.race canvas.js-fx{ position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; }
+  .s2.race .hud.place{ left:50%; top:44px; transform:translateX(-50%); background:var(--pink); border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:6px 22px; display:flex; align-items:baseline; gap:8px; }
+  .s2.race .place b{ font-family:"Archivo Black","Noto Sans SC"; font-size:52px; line-height:1; }
+  .s2.race .place .pl-sub{ font-size:24px; }
+  .s2.race .speedo .nitro{ display:flex; align-items:center; gap:8px; margin:8px 2px 4px; }
+  .s2.race .speedo .nitro .nk{ font-size:16px; letter-spacing:.1em; }
+  .s2.race .speedo .nbar{ flex:1; height:16px; border:3px solid var(--ink); background:var(--cream-2); overflow:hidden; }
+  .s2.race .speedo .nfill{ height:100%; width:50%; background:var(--green); transition:width .08s linear, background .12s; }
+  .s2.race .tune .presets{ display:flex; gap:8px; margin-bottom:10px; }
+  .s2.race .tune .pre{ flex:1; font-family:"Archivo Black","Noto Sans SC"; font-size:20px; border:3px solid var(--ink); background:var(--cream-2); color:var(--ink); padding:8px 4px; cursor:pointer; box-shadow:4px 4px 0 var(--ink); }
+  .s2.race .tune .pre:active,.s2.race .tune .pre.on{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); background:var(--yellow); }
+  .s2.race .tune .tv{ display:inline-flex; align-items:baseline; gap:8px; }
+  .s2.race .tune .tv .tu{ font-family:"JetBrains Mono","Noto Sans SC",monospace; font-size:20px; }
+  .s2.race .tune .step{ font-family:"Archivo Black"; font-size:26px; line-height:1; width:40px; height:40px; border:3px solid var(--ink); background:var(--yellow); color:var(--ink); cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+  .s2.race .tune .step:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+  .s2.race .tune .js-vmax{ font-family:"Archivo Black","Noto Sans SC"; font-size:24px; }
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+  <!-- ============ 1: TITLE / POSTER ============ -->
+  <section class="s1" data-screen-label="01 封面">
+    <div class="tagline">
+      <span></span>VOL.&nbsp;01 &nbsp;/&nbsp; 电学微课&nbsp;·&nbsp;赛车模式&nbsp;·&nbsp;2026
+    </div>
+
+    <div class="title display">
+      <span class="row">欧姆</span>
+      <span class="row" style="color:var(--orange)">定律</span>
+    </div>
+
+    <div class="footnote">
+      把电路当赛车来调:电压是油门,电阻是刹车,电流就是车速。踩到红线就爆缸——用 <b>V = I × R</b> 找到最快又不失控的那条线。数据均为教学示意值。
+    </div>
+
+    <div class="poster">
+      <div class="glow"></div>
+      <div class="switch js-s1-switch" role="button" tabindex="0" aria-label="点火开关">
+        <div class="lever"></div>
+        <div class="label-on">ON</div>
+        <div class="label-off">OFF</div>
+      </div>
+    </div>
+
+    <div class="switch-hint i-hint js-s1-hint"><span class="k"></span>点我点火 →</div>
+
+    <div class="slide-meta">
+      <div>电学微课 · 赛车模式</div>
+      <div>01<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 2: INTERACTIVE CIRCUIT LAB ============ -->
+  <section class="s2 race" data-screen-label="02 赛道">
+    <canvas class="js-race" width="1920" height="1080" tabindex="0"></canvas>
+    <canvas class="js-fx fx" width="1920" height="1080"></canvas>
+
+    <!-- lap + timer (top-left) -->
+    <div class="hud lapbox">
+      <div class="lap-l"><span class="k">LAP</span> <b class="js-lap">1</b><span class="sub">/ 3</span></div>
+      <div class="time-l"><b class="js-time">0.00</b><span class="u">s</span></div>
+      <div class="best-l"><span class="k">BEST</span> <span class="js-best">—</span></div>
+    </div>
+
+    <!-- placement (top-center) -->
+    <div class="hud place"><b class="js-place">P1</b><span class="pl-sub">/ 4</span></div>
+
+    <!-- speedo + nitro (top-right) -->
+    <div class="hud speedo">
+      <svg viewBox="0 0 240 150" class="gauge">
+        <path d="M24 132 A100 100 0 0 1 216 132" fill="none" stroke="#0F0F0F" stroke-width="10"/>
+        <path d="M170 44 A100 100 0 0 1 216 132" fill="none" stroke="#E85A1F" stroke-width="10"/>
+        <g stroke="#0F0F0F" stroke-width="3">
+          <line x1="24" y1="132" x2="38" y2="126"/><line x1="34" y1="86" x2="47" y2="94"/>
+          <line x1="70" y1="56" x2="79" y2="67"/><line x1="120" y1="46" x2="120" y2="60"/>
+          <line x1="170" y1="56" x2="161" y2="67"/><line x1="206" y1="86" x2="193" y2="94"/>
+        </g>
+        <g class="js-needle" style="transform-box:fill-box; transform-origin:120px 132px;">
+          <line x1="120" y1="132" x2="120" y2="58" stroke="#F5C518" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <circle cx="120" cy="132" r="10" fill="#0F0F0F"/>
+      </svg>
+      <div class="spd-num"><b class="js-kmh">0</b><span class="u">KM/H</span></div>
+      <div class="nitro"><span class="nk">NITRO</span><div class="nbar"><div class="nfill js-nitro"></div></div></div>
+      <div class="spd-amp">I = U ÷ R = <b class="js-i">0.00</b> A</div>
+    </div>
+
+    <!-- minimap -->
+    <div class="hud minimap"><svg viewBox="0 0 200 132" class="js-mm">
+      <polyline class="js-mm-line" points="" fill="none" stroke="#0F0F0F" stroke-width="6"/>
+      <circle class="js-mm-r0" cx="0" cy="0" r="5" fill="#1F8A4C" stroke="#0F0F0F" stroke-width="2"/>
+      <circle class="js-mm-r1" cx="0" cy="0" r="5" fill="#E85A1F" stroke="#0F0F0F" stroke-width="2"/>
+      <circle class="js-mm-r2" cx="0" cy="0" r="5" fill="#F5C518" stroke="#0F0F0F" stroke-width="2"/>
+      <circle class="js-mm-car" cx="0" cy="0" r="7" fill="#F06CA8" stroke="#0F0F0F" stroke-width="3"/>
+    </svg></div>
+
+    <!-- TUNE (bottom-left) — one-click presets + steppers + live 极速 -->
+    <div class="hud tune">
+      <div class="tune-h">调校 · TUNE</div>
+      <div class="presets">
+        <button class="pre js-pre" data-u="7" data-r="6">均衡</button>
+        <button class="pre js-pre" data-u="11.5" data-r="4">极速</button>
+        <button class="pre js-pre" data-u="6" data-r="12">抓地</button>
+      </div>
+      <div class="trow"><span class="tl">电压 U · 油门</span>
+        <span class="tv"><button class="step js-u-dn" type="button">−</button><b class="js-uv">7.0</b><span class="tu">V</span><button class="step js-u-up" type="button">+</button></span></div>
+      <input class="i-range js-u" type="range" min="2" max="12" step="0.5" value="7" aria-label="电压 U">
+      <div class="trow"><span class="tl">电阻 R · 抓地</span>
+        <span class="tv"><button class="step js-r-dn" type="button">−</button><b class="js-rv">6.0</b><span class="tu">Ω</span><button class="step js-r-up" type="button">+</button></span></div>
+      <input class="i-range y js-r" type="range" min="2" max="16" step="0.5" value="6" aria-label="电阻 R">
+      <div class="tnote">按 <b>Z/X</b> 调电阻 R(弯道加 R 抓地、直道减 R 提速)·预计极速 <b class="js-vmax">—</b> km/h · 车速 = I = U ÷ R</div>
+    </div>
+
+    <!-- controls hint -->
+    <div class="hud hint"><b>↑↓←→</b> 移动&nbsp;·&nbsp;<b>Z/X</b> 电阻 R&nbsp;·&nbsp;<b>1/2/3</b> 调校&nbsp;·&nbsp;<b>SHIFT</b> 氮气&nbsp;·&nbsp;<b>R</b> 重来</div>
+
+    <!-- start card -->
+    <div class="startcard js-start">
+      <div class="sc-k">VOL.01 · 电学微课 · 赛车模式</div>
+      <div class="sc-title display">欧姆 <span style="color:var(--orange)">赛道</span></div>
+      <div class="sc-sub">和 3 台对手抢 <b>P1</b>,跑完 3 圈。左下角先选个调校——<b>电压 U</b> 是油门、<b>电阻 R</b> 是抓地,车速就是 <b>I = U ÷ R</b>。漂移攒氮气,<b>SHIFT</b> 一波超车。</div>
+      <button class="i-btn js-go" type="button">▶ 发车</button>
+    </div>
+    <div class="countdown js-count"></div>
+
+    <div class="toast js-toast"></div>
+    <div class="win js-win" style="left:0; top:0; width:100%; height:100%;">
+      <div class="stamp"><div class="inner"><span class="big js-place2">P1</span><span class="sm">FINISH</span></div></div>
+      <div class="headline js-win-h">完赛!</div>
+      <div class="js-win-msg"></div>
+      <div class="win-dismiss">轻点任意处 · 再跑一次 →</div>
+    </div>
+
+    <div class="slide-meta">
+      <div>赛道 · 3 LAPS</div>
+      <div>02<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 3: STAT GRID 2x2 ============ -->
+  <section class="s3" data-screen-label="03 四个量">
+    <div class="topbar">
+      <div>四个物理量</div>
+      <div class="pill">V · I · R · P</div>
+    </div>
+
+    <h1 class="h display">四个量,一台赛车。</h1>
+
+    <div class="grid">
+      <div class="cell c1">
+        <div class="corner mono">/01</div>
+        <div class="num-wrap"><div class="num">U</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-u">6.0</span><span class="u2">V</span></div>
+          <input class="i-range js-s3-uc" type="range" min="1" max="12" step="0.1" value="6" aria-label="电压 U">
+        </div>
+        <div>
+          <div class="lbl">电压 · VOLT <span class="tagx">可调 ↔</span></div>
+          <div class="desc">电源的“油门”。拖一拖,看车速(电流)变大。</div>
+        </div>
+      </div>
+      <div class="cell c2">
+        <div class="corner mono">/02</div>
+        <div class="num-wrap"><div class="num">I</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-i">0.75</span><span class="u2">A</span></div>
+        </div>
+        <div>
+          <div class="lbl">电流 · AMPERE <span class="tagx">自动</span></div>
+          <div class="desc">车速表:I = U ÷ R,随油门与刹车自动变化。</div>
+        </div>
+      </div>
+      <div class="cell c3">
+        <div class="corner mono">/03</div>
+        <div class="num-wrap"><div class="num">R</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-r">8.0</span><span class="u2">Ω</span></div>
+          <input class="i-range y js-s3-rc" type="range" min="2" max="20" step="0.1" value="8" aria-label="电阻 R">
+        </div>
+        <div>
+          <div class="lbl">电阻 · OHM <span class="tagx">可调 ↔</span></div>
+          <div class="desc">刹车般的阻碍。拖大电阻,车速和圈速一起变小。</div>
+        </div>
+      </div>
+      <div class="cell c4">
+        <div class="corner mono">/04</div>
+        <div class="num-wrap"><div class="num">P</div></div>
+        <div class="ctl">
+          <div class="live"><span class="js-s3-p">4.50</span><span class="u2">W</span></div>
+        </div>
+        <div>
+          <div class="lbl">功率 · WATT <span class="tagx">自动</span></div>
+          <div class="desc">圈速 P = U·I,决定快慢与发热。随电压、电阻联动。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>核心概念</div>
+      <div>03<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 4: ISOMETRIC DIAGRAM ============ -->
+  <section class="s4" data-screen-label="04 电路组成">
+    <div class="topbar">
+      <div>电路的组成</div>
+      <div class="pill">赛车电路 · 四环节</div>
+    </div>
+
+    <h1 class="h display">回路的<br/>四个<br/>环节。</h1>
+
+    <p class="sub body">
+      把右边四个元件都拖进回路的空位——电流从电源出发,经过开关、导线、用电器再回到电源,首尾相连才通。缺一个,电流就断,灯泡就不亮。
+    </p>
+
+    <div class="legend">
+      <div class="row"><span class="sw" style="background:var(--pink)"></span> 电源 —— 提供电压 U</div>
+      <div class="row"><span class="sw" style="background:var(--yellow)"></span> 开关 —— 通断整条回路</div>
+      <div class="row"><span class="sw" style="background:var(--orange)"></span> 导线 —— 传导电流 I</div>
+      <div class="row"><span class="sw" style="background:var(--cream-2)"></span> 灯泡 —— 把电能变成光</div>
+    </div>
+
+    <div class="lab4">
+      <div class="i-hint"><span class="k"></span>拖动元件进回路(或点选后再点空位)</div>
+      <div class="state4 js-s4-state" data-open="1">电路断开 · 还差 4 个元件</div>
+    </div>
+
+    <div class="tray4 js-s4-tray">
+      <div class="comp4 c-src js-comp4"  id="c-src"  draggable="true" role="button" tabindex="0"><span class="dot4"></span>电源</div>
+      <div class="comp4 c-sw js-comp4"   id="c-sw"   draggable="true" role="button" tabindex="0"><span class="dot4"></span>开关</div>
+      <div class="comp4 c-wire js-comp4" id="c-wire" draggable="true" role="button" tabindex="0"><span class="dot4"></span>导线</div>
+      <div class="comp4 c-bulb js-comp4" id="c-bulb" draggable="true" role="button" tabindex="0"><span class="dot4"></span>灯泡</div>
+    </div>
+
+    <div class="iso build4">
+      <svg class="loop4" viewBox="0 0 920 840" aria-hidden="true">
+        <defs><filter id="glow4" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+        <path class="js-s4-loop" d="M160,150 H760 V690 H160 Z" fill="none" stroke="#0F0F0F" stroke-width="10" stroke-linejoin="round"/>
+        <circle class="js-s4-glow" cx="460" cy="420" r="60" fill="#F5C518" filter="url(#glow4)" style="opacity:0"/>
+        <circle class="js-s4-bulb" cx="460" cy="420" r="52" fill="#3a2c00" stroke="#0F0F0F" stroke-width="6"/>
+        <path d="M442,402 L478,438 M478,402 L442,438" stroke="#0F0F0F" stroke-width="5"/>
+      </svg>
+      <div class="slot4 js-slot4" data-slot="0" style="left:382px; top:104px;"><span class="slot-lbl">上</span></div>
+      <div class="slot4 js-slot4" data-slot="1" style="left:682px; top:374px;"><span class="slot-lbl">右</span></div>
+      <div class="slot4 js-slot4" data-slot="2" style="left:382px; top:644px;"><span class="slot-lbl">下</span></div>
+      <div class="slot4 js-slot4" data-slot="3" style="left:82px;  top:374px;"><span class="slot-lbl">左</span></div>
+    </div>
+
+    <div class="slide-meta">
+      <div>电路结构</div>
+      <div>04<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 5: BAR CHART ============ -->
+  <section class="s5" data-screen-label="05 I-V 测量">
+    <div class="topbar">
+      <div>实验测量</div>
+      <div class="pill">图表 · I–V</div>
+    </div>
+
+    <h1 class="h display">电压越高,电流越大。</h1>
+
+    <div class="legend2">
+      <div class="row"><span class="sw" style="background:var(--green)"></span> 电流 I(A) · 同一个量</div>
+      <div class="row stat">当前 R = <b class="js-s5-rleg">3.0</b> Ω</div>
+      <div class="row stat">斜率 1/R = <b class="js-s5-slope">0.33</b> A/V</div>
+    </div>
+
+    <div class="axis-y">
+      <span>0</span><span>1.5</span><span>3.0</span><span>4.5</span><span>6.0</span>
+    </div>
+
+    <div class="chart">
+      <div class="bar js-s5-bar" data-v="2"  style="height:11.1%; background:var(--green);"><span class="v mono2">0.67</span><span class="x">2 V</span></div>
+      <div class="bar js-s5-bar" data-v="4"  style="height:22.2%; background:var(--green);"><span class="v mono2">1.33</span><span class="x">4 V</span></div>
+      <div class="bar js-s5-bar" data-v="6"  style="height:33.3%; background:var(--green);"><span class="v mono2">2.00</span><span class="x">6 V</span></div>
+      <div class="bar js-s5-bar" data-v="8"  style="height:44.4%; background:var(--green);"><span class="v mono2">2.67</span><span class="x">8 V</span></div>
+      <div class="bar js-s5-bar" data-v="10" style="height:55.6%; background:var(--green);"><span class="v mono2">3.33</span><span class="x">10 V</span></div>
+      <div class="bar js-s5-bar" data-v="12" style="height:66.7%; background:var(--green);"><span class="v mono2">4.00</span><span class="x">12 V</span></div>
+    </div>
+
+    <div class="lab5">
+      <div class="row1"><span class="nm">电阻 R</span><span class="vv"><span class="js-s5-r">3.0</span> Ω</span></div>
+      <input class="i-range y js-s5-rc" type="range" min="2" max="12" step="0.5" value="3" aria-label="电阻 R">
+      <div class="i-hint" style="margin-top:14px;"><span class="k"></span>拖动电阻,看整体高低与斜率变化</div>
+    </div>
+
+    <div class="note mono">图一 — 六根柱子是同一个量:不同电压下的电流(示意值)。电压越高,电流按 I = U ÷ R 成正比增大;拖动电阻 R,整条阶梯随之升降,斜率 = 1/R。纵轴固定 0–6 A,柱高始终等于真实电流。</div>
+
+    <div class="slide-meta">
+      <div>数据读图</div>
+      <div>05<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 6: PROCESS / FLOW ============ -->
+  <section class="s6" data-screen-label="06 解题四步">
+    <div class="topbar">
+      <div>怎么算</div>
+      <div class="pill">解题 · 四步</div>
+    </div>
+
+    <h1 class="h display">解一道电路题,四步。</h1>
+
+    <div class="lab6">
+      <div class="cap6">把数值拖进公式(或点选后再点空位)</div>
+      <div class="formula6">I&nbsp;=&nbsp;<span class="fslot js-s6-uslot"><span class="ph">U?</span></span>&nbsp;V&nbsp;÷&nbsp;<span class="fslot js-s6-rslot"><span class="ph">R?</span></span>&nbsp;Ω</div>
+      <div class="cards6 js-s6-cards">
+        <span class="card6 js-card6" id="v6"  draggable="true" role="button" tabindex="0" data-val="6">6</span>
+        <span class="card6 js-card6" id="v9"  draggable="true" role="button" tabindex="0" data-val="9">9</span>
+        <span class="card6 js-card6" id="v10" draggable="true" role="button" tabindex="0" data-val="10">10</span>
+        <span class="card6 js-card6" id="v12" draggable="true" role="button" tabindex="0" data-val="12">12</span>
+        <span class="card6 js-card6" id="v14" draggable="true" role="button" tabindex="0" data-val="14">14</span>
+      </div>
+    </div>
+
+    <div class="header-line"></div>
+
+    <div class="flow">
+      <div class="step s-1">
+        <div class="n">01</div>
+        <div class="t">读电路</div>
+        <div class="d">看清元件如何连接,标出已知的电压、电流或电阻,以及要求的量。</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-2">
+        <div class="n">02</div>
+        <div class="t">列公式</div>
+        <div class="d">写下 U = I × R,按要求变形:求电流用 I = U/R,求电阻用 R = U/I。</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-3">
+        <div class="n">03</div>
+        <div class="t">代数据</div>
+        <div class="d">把左边拖来的 U、R 代入,注意单位对应。</div>
+        <div class="calc js-s6-calc">把 U、R<br>拖进公式</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-4 js-s6-card">
+        <div class="n">04</div>
+        <div class="t">验合理</div>
+        <div class="d">检查数量级和方向:电流会不会太大、烧坏用电器?</div>
+        <div class="verdict6 js-s6-verdict">等待代入</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>解题方法</div>
+      <div>06<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 7: COMPARISON TABLE ============ -->
+  <section class="s7" data-screen-label="07 串联并联">
+    <div class="topbar">
+      <div>连接方式</div>
+      <div class="pill">对比</div>
+    </div>
+
+    <h1 class="h display">串联、并联,怎么分?</h1>
+
+    <div class="lab7">
+      <div class="seg js-s7-seg">
+        <button data-mode="series" aria-pressed="1">串联</button>
+        <button data-mode="parallel" aria-pressed="0">并联</button>
+      </div>
+      <div class="string7 js-s7-string" aria-label="电路">
+        <span class="bulb7 js-s7-bulb" id="b7-0" draggable="true" role="button" tabindex="0"></span>
+        <span class="bulb7 js-s7-bulb" id="b7-1" draggable="true" role="button" tabindex="0"></span>
+        <span class="bulb7 js-s7-bulb" id="b7-2" draggable="true" role="button" tabindex="0"></span>
+      </div>
+      <div class="unplug7 js-s7-unplug"><span class="uplbl">拔下区 →<br>拖灯泡到这</span></div>
+      <div class="state7 js-s7-state">三只灯泡都亮</div>
+    </div>
+
+    <div class="table js-s7-table">
+      <div class="row head">
+        <div>对比项</div>
+        <div class="c-series">串联</div>
+        <div class="c-parallel">并联</div>
+        <div>短路(反例)</div>
+      </div>
+      <div class="row">
+        <div class="label">电流路径</div>
+        <div class="col-pink c-series">只有一条</div>
+        <div class="col-green c-parallel">有多条</div>
+        <div class="col-orange">绕过用电器</div>
+      </div>
+      <div class="row">
+        <div class="label">断开一处</div>
+        <div class="col-pink c-series">全部熄灭</div>
+        <div class="col-green c-parallel">其余照亮</div>
+        <div class="col-orange">—</div>
+      </div>
+      <div class="row">
+        <div class="label">总电阻</div>
+        <div class="col-pink c-series">各电阻相加</div>
+        <div class="col-green c-parallel">比最小的还小</div>
+        <div class="col-orange">接近 0</div>
+      </div>
+      <div class="row">
+        <div class="label">结果</div>
+        <div class="col-pink c-series">亮度偏暗</div>
+        <div class="col-green c-parallel">互不影响</div>
+        <div class="col-orange">电流暴增 · 危险</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>连接方式对比</div>
+      <div>07<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+  <!-- ============ 8: CLOSING / BIG MARK ============ -->
+  <section class="s8" data-screen-label="08 小结">
+    <div class="glow8"></div>
+    <div class="topbar">
+      <div>小结</div>
+      <div class="pill">FIN.</div>
+    </div>
+
+    <h1 class="h display js-s8-h" role="button" tabindex="0" title="点我点亮">冲过<br/>终点。</h1>
+
+    <p class="strap body">
+      记住一句话:电压是推力,电阻是阻力,电流是二者的比。<b>U = I × R</b> —— 把它记牢,再配上”电路是否闭合””电流有没有超限”两个直觉,任何简单电路你都能算、都能调。
+    </p>
+
+    <button class="i-btn restart js-s8-restart" type="button">▶ 从头再学一遍</button>
+
+    <div class="stamp js-s8-stamp" title="盖个章">
+      <div class="inner">
+        <div class="num">V=IR</div>
+        <div class="lbl js-s8-stamplbl">欧姆定律</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>课程结束</div>
+      <div>08<span class="dot"></span>08</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Slide 2 — interactive circuit lab.
+ * Physics:  I = U / (R_bulb + R_var)   ·   P = I² · R_bulb
+ * Operate the system (switch + two sliders); learn from cause → effect.
+ * The win/fail POLICY lives in SPEC + classify() — tune those to change
+ * difficulty (band width) and how punishing overcurrent is (I_MAX).
+ * ------------------------------------------------------------------ */
+(function () {
+  "use strict";
+
+  // ---- Ohm's-law tune (woven into a real racing game) ----
+  //   R_total = R_BULB + R_var(抓地);  top speed grows with  I = U / R_total.
+  //   The speedo doubles as the ammeter. Redline is a soft limiter, never a blow-up.
+  var SPEC = { R_BULB: 4, I_SWEET: 1.0, I_RED: 1.6, LAPS: 3 };
+  var KMH_PER_PXS = 0.62, AMP_PER_PXS = 1 / 360;
+
+  function initSlide2() {
+    var root = document.querySelector(".s2.race");
+    if (!root || root.__wired) return; root.__wired = true;
+    var $ = function (q) { return root.querySelector(q); };
+    var el = { canvas:$(".js-race"), fx:$(".js-fx"), lap:$(".js-lap"), time:$(".js-time"), best:$(".js-best"),
+      place:$(".js-place"), place2:$(".js-place2"), winH:$(".js-win-h"),
+      needle:$(".js-needle"), kmh:$(".js-kmh"), i:$(".js-i"), nitro:$(".js-nitro"),
+      u:$(".js-u"), uv:$(".js-uv"), r:$(".js-r"), rv:$(".js-rv"), vmax:$(".js-vmax"),
+      mmLine:$(".js-mm-line"), mmCar:$(".js-mm-car"), mmR:[$(".js-mm-r0"),$(".js-mm-r1"),$(".js-mm-r2")],
+      start:$(".js-start"), go:$(".js-go"), count:$(".js-count"), toast:$(".js-toast"),
+      win:$(".js-win"), winMsg:$(".js-win-msg") };
+    var C={cream:"#EFE9D9",cream2:"#E4DCC4",green:"#1F8A4C",greenDk:"#136636",pink:"#F06CA8",orange:"#E85A1F",yellow:"#F5C518",ink:"#0F0F0F",asphalt:"#2A2A2A"};
+    var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+    var st={ U:+el.u.value, Rvar:+el.r.value, racing:false, lap:0, cp:0, armed:false, heat:0,
+             nitro:0.5, lapT:0, best:null, done:false, place:1 };
+    var down={}, toastTimer=null;
+    function toast(m){ el.toast.textContent=m; el.toast.setAttribute("data-show",""); clearTimeout(toastTimer);
+      toastTimer=setTimeout(function(){el.toast.removeAttribute("data-show");},1500); }
+
+    // ---- track ----
+    var RW=76, WORLD_W=1400, WORLD_H=900;
+    function centerline(){ var pts=[], M=150, cx=700, cy=450, rx=460, ry=290;
+      for(var k=0;k<M;k++){ var th=k/M*2*Math.PI;
+        var wob=1 + 0.24*Math.sin(3*th) + 0.14*Math.sin(5*th+0.9) - 0.06*Math.cos(2*th);
+        pts.push({x:cx+rx*Math.cos(th)*wob, y:cy+ry*Math.sin(th)*wob}); }
+      return pts; }
+    var CL=centerline(), N=CL.length, START=CL[0];
+    function normalAt(i){var a=CL[(i-1+N)%N],b=CL[(i+1)%N];var dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;return{x:-dy/L,y:dx/L};}
+    (function(){var a=CL[N-1],b=CL[1];START.h=Math.atan2(b.y-a.y,b.x-a.x);})();
+    function clPt(t){ var i=((Math.floor(t)%N)+N)%N, j=(i+1)%N, f=t-Math.floor(t);
+      return {x:CL[i].x+(CL[j].x-CL[i].x)*f, y:CL[i].y+(CL[j].y-CL[i].y)*f, a:Math.atan2(CL[j].y-CL[i].y,CL[j].x-CL[i].x)}; }
+    // minimap
+    var mmW=200,mmH=132,pad=12;
+    function mmMap(px,py){ return {x:pad+(px/WORLD_W)*(mmW-2*pad), y:pad+(py/WORLD_H)*(mmH-2*pad)}; }
+    (function(){var s="";for(var i=0;i<=N;i++){var m=mmMap(CL[i%N].x,CL[i%N].y);s+=m.x.toFixed(1)+","+m.y.toFixed(1)+" ";} if(el.mmLine)el.mmLine.setAttribute("points",s);})();
+
+    var hasEx=!!window.ex, Ex=window.ex, game=null, car=null, cam=null, rivals=[];
+    var nCp=6;
+
+    // ---- tune math (shared by driving + the live readout) ----
+    function vMaxPx(){ var I=st.U/(SPEC.R_BULB+st.Rvar); return 240+I*380; }
+    function refreshTune(){ el.uv.textContent=st.U.toFixed(1); el.rv.textContent=st.Rvar.toFixed(1);
+      el.vmax.textContent=Math.round(vMaxPx()*KMH_PER_PXS); }
+
+    if(hasEx){
+      game=new Ex.Engine({canvasElement:el.canvas,width:1920,height:1080,backgroundColor:Ex.Color.fromHex(C.green),
+        antialiasing:true,pixelRatio:1,suppressPlayButton:true,suppressConsoleBootMessage:true,displayMode:Ex.DisplayMode.Fixed});
+      var bg=new Ex.Actor({pos:Ex.vec(0,0),anchor:Ex.vec(0,0),z:-10});
+      bg.graphics.use(new Ex.Canvas({width:WORLD_W,height:WORLD_H,cache:true,draw:function(g){
+        g.clearRect(0,0,WORLD_W,WORLD_H);
+        // mowed-grass stripes fill the whole ground (no flat void)
+        for(var gy=0;gy<WORLD_H;gy+=46){ g.fillStyle=(((gy/46)|0)%2)?"#1E874A":"#1A7640"; g.fillRect(0,gy,WORLD_W,46); }
+        function ring(off){g.beginPath();for(var i=0;i<=N;i++){var pt=CL[i%N],n=normalAt(i%N);var x=pt.x+n.x*off,y=pt.y+n.y*off;if(i===0)g.moveTo(x,y);else g.lineTo(x,y);}g.closePath();}
+        // infield props so the centre is scenery, not emptiness
+        function box(x,y,w,h,fill){ g.fillStyle=fill; g.strokeStyle=C.ink; g.lineWidth=4; g.beginPath(); g.rect(x-w/2,y-h/2,w,h); g.fill(); g.stroke(); }
+        function tree(x,y){ g.fillStyle="#136636"; g.strokeStyle=C.ink; g.lineWidth=4; g.beginPath(); g.arc(x,y,22,0,6.29); g.fill(); g.stroke(); g.fillStyle=C.ink; g.fillRect(x-4,y+16,8,16); }
+        // grandstand (roof + seat lines)
+        box(560,360,300,90,C.cream); g.strokeStyle=C.ink; g.lineWidth=3;
+        for(var sl=0;sl<4;sl++){ g.beginPath(); g.moveTo(560-146,326+sl*17); g.lineTo(560+146,326+sl*17); g.stroke(); }
+        box(560,308,308,22,C.pink);
+        // billboard
+        box(720,470,240,74,C.orange);
+        try{ g.fillStyle=C.cream; g.font="900 46px 'Archivo Black', sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText("AHAFROG",720,472);}catch(e){}
+        tree(430,300); tree(880,330); tree(430,520); tree(900,520);
+        // asphalt ribbon
+        ring(RW);ring(-RW);g.fillStyle=C.asphalt;g.fill("evenodd");
+        // red/cream rumble strips just inside each kerb
+        function rumble(off){ g.lineWidth=11; g.setLineDash([22,22]);
+          g.strokeStyle="#E85A1F"; g.lineDashOffset=0; ring(off); g.stroke();
+          g.strokeStyle=C.cream; g.lineDashOffset=22; ring(off); g.stroke(); g.setLineDash([]); g.lineDashOffset=0; }
+        rumble(RW-8); rumble(-RW+8);
+        // ink kerbs
+        g.lineWidth=6;g.strokeStyle=C.ink; ring(RW);g.stroke(); ring(-RW);g.stroke();
+        // racing line
+        g.setLineDash([26,26]);g.lineWidth=4;g.strokeStyle=C.yellow;g.beginPath();
+        for(var j=0;j<=N;j++){var q=CL[j%N];if(j===0)g.moveTo(q.x,q.y);else g.lineTo(q.x,q.y);}g.closePath();g.stroke();g.setLineDash([]);
+        // checkered start / finish bar
+        var s0=CL[0],nn=normalAt(0), ax=s0.x+nn.x*RW,ay=s0.y+nn.y*RW,bx=s0.x-nn.x*RW,by=s0.y-nn.y*RW, cells=10;
+        g.lineWidth=18;g.strokeStyle=C.cream;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();
+        for(var ck=0;ck<cells;ck++){ if(ck%2){ g.strokeStyle=C.ink;g.lineWidth=18;g.beginPath();
+          g.moveTo(ax+(bx-ax)*ck/cells,ay+(by-ay)*ck/cells); g.lineTo(ax+(bx-ax)*(ck+1)/cells,ay+(by-ay)*(ck+1)/cells); g.stroke(); } }
+        // tyre barriers dotted along the outer edge
+        for(var tb=0;tb<N;tb+=2){ var pt=CL[tb],n=normalAt(tb); var x=pt.x+n.x*(RW+17),y=pt.y+n.y*(RW+17);
+          g.fillStyle=C.ink;g.beginPath();g.arc(x,y,7,0,6.29);g.fill(); g.fillStyle=C.cream;g.beginPath();g.arc(x,y,3,0,6.29);g.fill(); }
+      }}));
+      game.add(bg);
+      function addWalls(off){for(var i=0;i<N;i++){var pt=CL[i],q=CL[(i+1)%N];var n1=normalAt(i),n2=normalAt((i+1)%N);
+        var a={x:pt.x+n1.x*off,y:pt.y+n1.y*off},b={x:q.x+n2.x*off,y:q.y+n2.y*off};
+        var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,len=Math.hypot(b.x-a.x,b.y-a.y)+6,ang=Math.atan2(b.y-a.y,b.x-a.x);
+        var w=new Ex.Actor({pos:Ex.vec(mx,my),width:len,height:12,rotation:ang,collisionType:Ex.CollisionType.Fixed});
+        w.graphics.visible=false;w.__wall=true;game.add(w);}}
+      addWalls(RW);addWalls(-RW);
+      var CP=[];
+      for(var ci=0;ci<nCp;ci++){var idx=Math.floor(ci/nCp*N);var cp=CL[idx];
+        var spc=new Ex.Actor({pos:Ex.vec(cp.x,cp.y),width:2*RW,height:2*RW,collisionType:Ex.CollisionType.Passive});
+        spc.graphics.visible=false;spc.__cp=ci;game.add(spc);CP.push(spc);}
+      function mkCar(fill,front){ return new Ex.Canvas({width:44,height:26,cache:true,draw:function(g){
+        g.clearRect(0,0,44,26);g.fillStyle=fill;g.strokeStyle=C.ink;g.lineWidth=3;g.beginPath();g.rect(5,5,34,16);g.fill();g.stroke();
+        g.fillStyle=front;g.fillRect(29,8,7,10);g.fillStyle=C.ink;g.fillRect(11,8,5,10);}}); }
+      car=new Ex.Actor({pos:Ex.vec(START.x,START.y),width:36,height:18,rotation:START.h,collisionType:Ex.CollisionType.Active});
+      car.graphics.use(mkCar(C.pink,C.yellow)); car.body.bounciness=0.12; game.add(car);
+      car.on("collisionstart",function(ev){
+        if(ev.other&&ev.other.__wall){ var sp=Math.hypot(car.vel.x,car.vel.y); car.vel=car.vel.scale(0.5); if(sp>430){ toast("擦墙 · 收油稳住"); cam&&cam.shake&&cam.shake(9,9,180); } }
+        else if(ev.other&&typeof ev.other.__cp==="number"){ var c=ev.other.__cp;
+          if(c===st.cp){ st.cp=(st.cp+1)%nCp;
+            if(c===0&&st.armed){ st.lap++; var lt=st.lapT; st.lapT=0;
+              if(st.best==null||lt<st.best){st.best=lt;el.best.textContent=(lt/1000).toFixed(2)+"s";}
+              if(st.lap>=SPEC.LAPS){ finish(); } else { el.lap.textContent=st.lap+1; toast("第 "+st.lap+" 圈 · "+(lt/1000).toFixed(2)+"s"); } }
+            if(c===0) st.armed=true; } }
+      });
+      var rc=[C.green,C.orange,C.yellow], rf=[C.cream,C.ink,C.ink];
+      for(var ai=0;ai<3;ai++){ var a=new Ex.Actor({pos:Ex.vec(START.x,START.y),width:36,height:18,collisionType:Ex.CollisionType.Passive});
+        a.graphics.use(mkCar(rc[ai],rf[ai])); game.add(a);
+        rivals.push({act:a, t:(N- (ai+1)*2), lap:0, spd:9.4+ai*0.5+ (ai*0.13), base:9.4+ai*0.5}); }
+      cam=game.currentScene.camera; cam.strategy.lockToActor(car); cam.zoom=2.35;
+
+      var DRAG=0.34;
+      game.on("preupdate",function(evt){
+        var dt=Math.min(0.033,(evt.delta||16)/1000);
+        var vMax=vMaxPx();
+        var vx=car.vel.x,vy=car.vel.y, spd=Math.hypot(vx,vy);
+        if(st.racing){
+          var up=down["ArrowUp"]||down["KeyW"], dn=down["ArrowDown"]||down["KeyS"];
+          var lft=down["ArrowLeft"]||down["KeyA"], rgt=down["ArrowRight"]||down["KeyD"];
+          var wantBoost=(down["ShiftLeft"]||down["ShiftRight"])&&st.nitro>0.02;
+          var Inow=spd*AMP_PER_PXS;
+          if(Inow>SPEC.I_RED) st.heat=clamp(st.heat+(Inow-SPEC.I_RED)*dt*1.1,0,1.2); else st.heat=clamp(st.heat-dt*0.7,0,1.2);
+          var boosting=false, cap=vMax*(st.heat>=1?0.72:1);
+          if(wantBoost){ boosting=true; cap*=1.6; st.nitro=clamp(st.nitro-dt*0.45,0,1); }
+          var acc=boosting?900:660;
+          var dx=(rgt?1:0)-(lft?1:0), dy=(dn?1:0)-(up?1:0);
+          if(dx||dy){ var target=Math.atan2(dy,dx); var da=target-car.rotation; while(da>Math.PI)da-=2*Math.PI; while(da<-Math.PI)da+=2*Math.PI;
+            car.rotation+=clamp(da,-8.5*dt,8.5*dt); var hx=Math.cos(car.rotation),hy=Math.sin(car.rotation);
+            if(spd<cap){ vx+=hx*acc*dt; vy+=hy*acc*dt; } }
+          // drift: bleed sideways velocity; a big slide earns nitro
+          var nx=-Math.sin(car.rotation),ny=Math.cos(car.rotation), lat=vx*nx+vy*ny;
+          if(Math.abs(lat)>60 && spd>140) st.nitro=clamp(st.nitro+Math.min(Math.abs(lat),260)/260*dt*0.5,0,1);
+          var grip=clamp((6.4+st.Rvar*0.3)*dt,0,1); vx-=nx*lat*grip; vy-=ny*lat*grip;
+          if(Math.abs(lat)>200 && spd>240){ if((st.__slipCd|0)<=0){ toast("弯道打滑!电流(车速)太大 → 松油门 或 按 X 加大电阻 R"); st.__slipCd=100; } }
+          if(st.__slipCd>0) st.__slipCd--;
+          var sp2=Math.hypot(vx,vy); if(sp2>cap){vx*=cap/sp2;vy*=cap/sp2;}
+          if(boosting) cam&&cam.shake&&cam.shake(3,3,60);
+          if(st.heat>=1) toast("引擎发烫 · 已限速(加大 R / 松 SHIFT)");
+          st.lapT+=dt*1000; st.__boost=boosting;
+          // ---- AI rivals ----
+          for(var ri=0;ri<rivals.length;ri++){ var rv=rivals[ri];
+            rv.t+=rv.spd*dt; if(rv.t>=N){ rv.t-=N; rv.lap++; }
+            var pp=clPt(rv.t); rv.act.pos=Ex.vec(pp.x,pp.y); rv.act.rotation=pp.a; }
+          // ---- placement ----
+          var pne=0,bd=1e9; for(var pi=0;pi<N;pi++){var d2=(CL[pi].x-car.pos.x)*(CL[pi].x-car.pos.x)+(CL[pi].y-car.pos.y)*(CL[pi].y-car.pos.y); if(d2<bd){bd=d2;pne=pi;}}
+          var myProg=st.lap+pne/N, rank=1;
+          for(var rj=0;rj<rivals.length;rj++){ if(rivals[rj].lap+ (rivals[rj].t/N) > myProg) rank++; }
+          st.place=rank;
+        } else {
+          // idle: keep rivals staged on the line
+        }
+        var d=Math.max(0,1-DRAG*dt); vx*=d; vy*=d; car.vel=Ex.vec(vx,vy);
+        // dynamic camera: pull back a touch at speed
+        if(cam){ var frac=clamp(spd/vMaxPx(),0,1); cam.zoom=2.35-0.45*frac; }
+      });
+      game.start();
+    }
+
+    // ---- FX speed lines ----
+    var g2=el.fx?el.fx.getContext("2d"):null;
+    function fxDraw(frac,boost){ if(!g2) return; var w=el.fx.width,h=el.fx.height,cx=w/2,cy=h/2;
+      g2.clearRect(0,0,w,h); if(frac<0.18&&!boost) return;
+      var n=boost?54:30, r0=Math.min(w,h)*0.30, maxLen=(boost?300:150)*frac+(boost?150:0);
+      g2.strokeStyle="rgba(239,233,217,"+(boost?0.55:0.26)+")"; g2.lineWidth=boost?4:2;
+      for(var i=0;i<n;i++){ var a=(i/n)*Math.PI*2+(i%3)*0.21; var len=maxLen*(0.55+((i*37)%10)/10);
+        g2.beginPath(); g2.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0); g2.lineTo(cx+Math.cos(a)*(r0+len),cy+Math.sin(a)*(r0+len)); g2.stroke(); } }
+
+    // ---- HUD loop ----
+    var VMAX_DISP=900;
+    function hud(){
+      var spd=(hasEx&&car&&st.racing)?Math.hypot(car.vel.x,car.vel.y):0;
+      var kmh=Math.round(spd*KMH_PER_PXS), I=+(spd*AMP_PER_PXS).toFixed(2);
+      el.kmh.textContent=kmh; el.i.textContent=I.toFixed(2);
+      var frac=clamp(spd/VMAX_DISP,0,1); if(el.needle) el.needle.style.transform="rotate("+(-120+frac*240)+"deg)";
+      el.i.style.color=I>=SPEC.I_RED?"var(--orange)":(I>=SPEC.I_SWEET?"var(--green)":"var(--ink)");
+      if(el.nitro){ el.nitro.style.width=(st.nitro*100).toFixed(0)+"%"; el.nitro.style.background=st.__boost?"var(--orange)":(st.nitro>0.5?"var(--green)":"var(--yellow)"); }
+      if(st.racing) el.time.textContent=(st.lapT/1000).toFixed(2);
+      el.place.textContent="P"+st.place;
+      if(hasEx&&car){ var m=mmMap(car.pos.x,car.pos.y); el.mmCar.setAttribute("cx",m.x.toFixed(1)); el.mmCar.setAttribute("cy",m.y.toFixed(1));
+        for(var ri=0;ri<rivals.length;ri++){ var pp=clPt(rivals[ri].t); var mm=mmMap(pp.x,pp.y); el.mmR[ri].setAttribute("cx",mm.x.toFixed(1)); el.mmR[ri].setAttribute("cy",mm.y.toFixed(1)); } }
+      fxDraw(clamp(spd/VMAX_DISP,0,1), !!st.__boost);
+      requestAnimationFrame(hud);
+    }
+    requestAnimationFrame(hud);
+
+    // ---- flow ----
+    function beginCountdown(){ el.start.setAttribute("data-hide",""); var n=3; el.count.setAttribute("data-show",""); el.count.textContent=n;
+      var iv=setInterval(function(){ n--; if(n>0)el.count.textContent=n; else if(n===0)el.count.textContent="GO";
+        else { clearInterval(iv); el.count.removeAttribute("data-show"); st.racing=true; st.armed=false; st.cp=0; st.lap=0; st.lapT=0; st.nitro=0.5; el.lap.textContent="1"; toast("发车!↑↓←→ 或 WASD 驾驶"); } },700); }
+    function finish(){ st.racing=false; st.done=true;
+      el.place2.textContent="P"+st.place; el.winH.textContent = st.place===1?"冠军!":("第 "+st.place+" 名");
+      el.winMsg.textContent="最快单圈 "+((st.best||0)/1000).toFixed(2)+"s。电压(油门)高、电阻(抓地)配得好,车速 I=U÷R 就又快又稳——这就是欧姆定律。";
+      el.win.setAttribute("data-show",""); }
+    function resetRace(){ st.racing=false; st.done=false; st.heat=0; st.cp=0; st.lap=0; st.lapT=0; st.armed=false; st.nitro=0.5; st.place=1;
+      el.win.removeAttribute("data-show"); el.count.removeAttribute("data-show"); el.start.removeAttribute("data-hide");
+      el.lap.textContent="1"; el.time.textContent="0.00";
+      if(hasEx&&car){ car.vel=Ex.vec(0,0); car.pos=Ex.vec(START.x,START.y); car.rotation=START.h; }
+      for(var ri=0;ri<rivals.length;ri++){ rivals[ri].t=(N-(ri+1)*2); rivals[ri].lap=0; } }
+
+    // ---- tune controls (easy!) ----
+    function setTune(u,r){ st.U=clamp(u,+el.u.min,+el.u.max); st.Rvar=clamp(r,+el.r.min,+el.r.max);
+      el.u.value=st.U; el.r.value=st.Rvar; refreshTune(); }
+    el.u.addEventListener("input",function(){ st.U=+el.u.value; refreshTune(); });
+    el.r.addEventListener("input",function(){ st.Rvar=+el.r.value; refreshTune(); });
+    $(".js-u-dn").addEventListener("click",function(){ setTune(st.U-0.5,st.Rvar); });
+    $(".js-u-up").addEventListener("click",function(){ setTune(st.U+0.5,st.Rvar); });
+    $(".js-r-dn").addEventListener("click",function(){ setTune(st.U,st.Rvar-0.5); });
+    $(".js-r-up").addEventListener("click",function(){ setTune(st.U,st.Rvar+0.5); });
+    [].forEach.call(root.querySelectorAll(".js-pre"),function(b){ b.addEventListener("click",function(){
+      root.querySelectorAll(".js-pre").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
+      setTune(+b.getAttribute("data-u"),+b.getAttribute("data-r")); toast("已切换调校"); }); });
+    refreshTune();
+
+    el.go.addEventListener("click",function(){ try{window.focus();el.canvas.focus();}catch(x){} beginCountdown(); });
+    el.win.addEventListener("click",function(){ resetRace(); });
+
+    // ---- OWN keyboard (capture-phase; can't be swallowed) ----
+    var DRIVE={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ShiftLeft:1,ShiftRight:1,Space:1,KeyZ:1,KeyX:1};
+    function applyPreset(i){ var b=root.querySelectorAll(".js-pre")[i]; if(b) b.click(); }
+    window.addEventListener("keydown",function(e){
+      if(e.code==="KeyR"){ if(st.racing||st.done){ resetRace(); beginCountdown(); } return; }
+      if(e.code==="Digit1"){ applyPreset(0); if(st.racing){e.preventDefault();e.stopPropagation();} return; }
+      if(e.code==="Digit2"){ applyPreset(1); if(st.racing){e.preventDefault();e.stopPropagation();} return; }
+      if(e.code==="Digit3"){ applyPreset(2); if(st.racing){e.preventDefault();e.stopPropagation();} return; }
+      if(e.code==="KeyZ"){ setTune(st.U, st.Rvar-0.5); if(st.racing){e.preventDefault();e.stopPropagation();} return; }
+      if(e.code==="KeyX"){ setTune(st.U, st.Rvar+0.5); if(st.racing){e.preventDefault();e.stopPropagation();} return; }
+      if(DRIVE[e.code]){ down[e.code]=true; if(st.racing){ e.preventDefault(); e.stopPropagation(); } }
+    },true);
+    window.addEventListener("keyup",function(e){ if(DRIVE[e.code]){ down[e.code]=false; if(st.racing){ e.preventDefault(); e.stopPropagation(); } } },true);
+    window.addEventListener("blur",function(){ down={}; });
+  }
+
+  /* ---- slide 1: the poster switch actually flips the lamp on ---- */
+  function initSlide1() {
+    var s = document.querySelector(".s1"); if (!s) return;
+    var poster = s.querySelector(".poster"), sw = s.querySelector(".js-s1-switch"), hint = s.querySelector(".js-s1-hint");
+    if (!poster || !sw) return;
+    function toggle() {
+      var lit = poster.classList.toggle("lit");
+      if (hint) hint.innerHTML = '<span class="k"></span>' + (lit ? "已点火 · 引擎轰鸣" : "点我点火 →");
+    }
+    sw.addEventListener("click", toggle);
+    sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  }
+
+  /* ---- slide 3: drag U & R, watch I & P recompute across the grid ---- */
+  function initSlide3() {
+    var s = document.querySelector(".s3"); if (!s) return;
+    var uc = s.querySelector(".js-s3-uc"), rc = s.querySelector(".js-s3-rc");
+    if (!uc || !rc) return;
+    var uEl = s.querySelector(".js-s3-u"), rEl = s.querySelector(".js-s3-r"), iEl = s.querySelector(".js-s3-i"), pEl = s.querySelector(".js-s3-p");
+    function upd() {
+      var U = +uc.value, R = +rc.value, I = U / R, P = U * I;
+      uEl.textContent = U.toFixed(1); rEl.textContent = R.toFixed(1);
+      iEl.textContent = I.toFixed(2); pEl.textContent = P.toFixed(2);
+    }
+    uc.addEventListener("input", upd); rc.addEventListener("input", upd); upd();
+  }
+
+  /* ---- slide 4: DRAG-AND-DROP build — drag the four components into the loop.
+     Native HTML5 drag-and-drop is the primary UX; a click-to-place path is kept
+     for accessibility (and is what the headless test drives). Any component fits
+     any slot (it is a closed-loop lesson, not a matching quiz): all four in → the
+     current flows and the bulb lights; pull one out → the loop breaks. ---- */
+  function initSlide4() {
+    var s = document.querySelector(".s4"); if (!s) return;
+    var tray = s.querySelector(".js-s4-tray"), state = s.querySelector(".js-s4-state");
+    var slots = [].slice.call(s.querySelectorAll(".js-slot4"));
+    var comps = [].slice.call(s.querySelectorAll(".js-comp4"));
+    var bulb = s.querySelector(".js-s4-bulb"), glow = s.querySelector(".js-s4-glow"), loop = s.querySelector(".js-s4-loop");
+    if (!tray || !slots.length) return;
+    var dragged = null, selected = null;
+
+    function isSlot(node) { return node && node.classList && node.classList.contains("js-slot4"); }
+    function refresh() {
+      var filled = 0;
+      slots.forEach(function (sl) { var f = !!sl.querySelector(".js-comp4"); sl.classList.toggle("filled", f); if (f) filled++; });
+      var done = filled === slots.length;
+      if (state) {
+        state.setAttribute("data-open", done ? "0" : "1");
+        state.textContent = done ? "电路接通 · 引擎点火" : ("电路断开 · 还差 " + (slots.length - filled) + " 个元件");
+      }
+      if (bulb) bulb.setAttribute("fill", done ? "#FFE566" : "#3a2c00");
+      if (glow) glow.style.opacity = done ? 1 : 0;
+      if (loop) { loop.setAttribute("stroke", done ? "#F5C518" : "#0F0F0F"); loop.setAttribute("stroke-width", done ? "12" : "10"); }
+    }
+    function place(comp, slot) {
+      if (!comp || !slot || slot.querySelector(".js-comp4")) return;
+      slot.appendChild(comp); comp.classList.remove("sel"); selected = null; refresh();
+    }
+    function toTray(comp) { if (comp) { tray.appendChild(comp); comp.classList.remove("sel"); selected = null; refresh(); } }
+
+    comps.forEach(function (comp) {
+      comp.addEventListener("dragstart", function (e) { dragged = comp; try { e.dataTransfer.setData("text/plain", comp.id); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+      comp.addEventListener("dragend", function () { dragged = null; slots.forEach(function (sl) { sl.classList.remove("over"); }); });
+      comp.addEventListener("click", function () {
+        if (isSlot(comp.parentNode)) { toTray(comp); return; }          // placed → return to tray
+        if (selected === comp) { comp.classList.remove("sel"); selected = null; }
+        else { if (selected) selected.classList.remove("sel"); selected = comp; comp.classList.add("sel"); }
+      });
+      comp.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); comp.click(); } });
+    });
+    slots.forEach(function (slot) {
+      slot.addEventListener("dragenter", function (e) { e.preventDefault(); if (!slot.querySelector(".js-comp4")) slot.classList.add("over"); });
+      slot.addEventListener("dragover", function (e) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (x) {} });
+      slot.addEventListener("dragleave", function () { slot.classList.remove("over"); });
+      slot.addEventListener("drop", function (e) { e.preventDefault(); slot.classList.remove("over"); place(dragged, slot); dragged = null; });
+      slot.addEventListener("click", function () { if (selected && !slot.querySelector(".js-comp4")) place(selected, slot); });
+    });
+    tray.addEventListener("dragover", function (e) { e.preventDefault(); });
+    tray.addEventListener("drop", function (e) { e.preventDefault(); toTray(dragged); dragged = null; });
+    refresh();
+  }
+
+  /* ---- slide 5: drag the resistance → the whole I–V chart re-slopes ---- */
+  function initSlide5() {
+    var s = document.querySelector(".s5"); if (!s) return;
+    var rc = s.querySelector(".js-s5-rc"), rEl = s.querySelector(".js-s5-r"), rLeg = s.querySelector(".js-s5-rleg"), slopeEl = s.querySelector(".js-s5-slope");
+    var bars = s.querySelectorAll(".js-s5-bar"); if (!rc || !bars.length) return;
+    // Fixed axis at the true maximum current: V_max(12) / R_min(2) = 6.0 A.
+    // R never drops below 2, so no bar ever exceeds the axis — every bar's
+    // height equals its real current, and dragging R raises/lowers the whole ramp.
+    var YMAX = 6.0;
+    function upd() {
+      var R = +rc.value;
+      if (rEl) rEl.textContent = R.toFixed(1);
+      if (rLeg) rLeg.textContent = R.toFixed(1);
+      if (slopeEl) slopeEl.textContent = (1 / R).toFixed(2);
+      bars.forEach(function (bar) {
+        var V = +bar.getAttribute("data-v"), I = V / R;
+        bar.style.height = Math.min(I / YMAX * 100, 100).toFixed(1) + "%";
+        var v = bar.querySelector(".v"); if (v) v.textContent = I.toFixed(2);
+      });
+    }
+    rc.addEventListener("input", upd); upd();
+  }
+
+  /* ---- slide 6: DRAG the value cards into the formula's U and R slots →
+     the calculation flows through the four steps and the 验合理 verdict flips
+     safe/overload. Native DnD + click-to-place fallback. Any number fits either
+     slot (you are exploring U/R combinations, not matching a right answer). ---- */
+  function initSlide6() {
+    var s = document.querySelector(".s6"); if (!s) return;
+    var cards = [].slice.call(s.querySelectorAll(".js-card6"));
+    var uslot = s.querySelector(".js-s6-uslot"), rslot = s.querySelector(".js-s6-rslot"), tray = s.querySelector(".js-s6-cards");
+    var calc = s.querySelector(".js-s6-calc"), verdict = s.querySelector(".js-s6-verdict"), card4 = s.querySelector(".js-s6-card");
+    if (!cards.length || !uslot || !rslot || !tray) return;
+    var IMAX = 1.0, dragged = null, selected = null;
+
+    function cardIn(slot) { return slot.querySelector(".js-card6"); }
+    function num(slot) { var c = cardIn(slot); return c ? +c.getAttribute("data-val") : null; }
+    function refresh() {
+      uslot.classList.toggle("filled", !!cardIn(uslot));
+      rslot.classList.toggle("filled", !!cardIn(rslot));
+      var U = num(uslot), R = num(rslot);
+      if (U != null && R != null) {
+        var I = U / R;
+        if (calc) calc.innerHTML = "I = " + U + " ÷ " + R + "<br>= " + I.toFixed(2) + " A";
+        var safe = I <= IMAX;
+        if (verdict) verdict.innerHTML = I.toFixed(2) + " A " + (safe ? "&lt; 1.0 ✓ 稳" : "&gt; 1.0 ✗ 爆缸");
+        if (card4) card4.classList.toggle("danger", !safe);
+      } else {
+        if (calc) calc.innerHTML = "把 U、R<br>拖进公式";
+        if (verdict) verdict.innerHTML = "等待代入";
+        if (card4) card4.classList.remove("danger");
+      }
+    }
+    function place(card, slot) {
+      if (!card || !slot) return;
+      var existing = cardIn(slot); if (existing && existing !== card) tray.appendChild(existing);
+      slot.appendChild(card); card.classList.remove("sel"); selected = null; refresh();
+    }
+    function toTray(card) { if (card) { tray.appendChild(card); card.classList.remove("sel"); selected = null; refresh(); } }
+
+    cards.forEach(function (card) {
+      card.addEventListener("dragstart", function (e) { dragged = card; try { e.dataTransfer.setData("text/plain", card.getAttribute("data-val")); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+      card.addEventListener("dragend", function () { dragged = null; uslot.classList.remove("over"); rslot.classList.remove("over"); });
+      card.addEventListener("click", function () {
+        if (card.parentNode === uslot || card.parentNode === rslot) { toTray(card); return; }
+        if (selected === card) { card.classList.remove("sel"); selected = null; }
+        else { if (selected) selected.classList.remove("sel"); selected = card; card.classList.add("sel"); }
+      });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } });
+    });
+    [uslot, rslot].forEach(function (slot) {
+      slot.addEventListener("dragenter", function (e) { e.preventDefault(); slot.classList.add("over"); });
+      slot.addEventListener("dragover", function (e) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (x) {} });
+      slot.addEventListener("dragleave", function () { slot.classList.remove("over"); });
+      slot.addEventListener("drop", function (e) { e.preventDefault(); slot.classList.remove("over"); place(dragged, slot); dragged = null; });
+      slot.addEventListener("click", function () { if (selected) place(selected, slot); });
+    });
+    tray.addEventListener("dragover", function (e) { e.preventDefault(); });
+    tray.addEventListener("drop", function (e) { e.preventDefault(); toTray(dragged); dragged = null; });
+    refresh();
+  }
+
+  /* ---- slide 7: DRAG a bulb out of the string to unplug it, watch the outcome.
+     Native DnD (bulb ↔ 拔下区) + click-to-toggle fallback. Series: any bulb out →
+     all dark; parallel: only the unplugged bulb goes dark. ---- */
+  function initSlide7() {
+    var s = document.querySelector(".s7"); if (!s) return;
+    var seg = s.querySelector(".js-s7-seg"), state = s.querySelector(".js-s7-state"), table = s.querySelector(".js-s7-table");
+    var string = s.querySelector(".js-s7-string"), unplug = s.querySelector(".js-s7-unplug");
+    if (!seg || !string || !unplug) return;
+    var bulbs = [].slice.call(s.querySelectorAll(".js-s7-bulb"));
+    var mode = "series", dragged = null;
+
+    function isOut(b) { return b.parentNode === unplug; }
+    function highlight() {
+      if (!table) return;
+      table.querySelectorAll(".c-series,.c-parallel").forEach(function (c) { c.classList.remove("hl"); });
+      table.querySelectorAll(mode === "series" ? ".c-series" : ".c-parallel").forEach(function (c) { c.classList.add("hl"); });
+    }
+    function render() {
+      var anyOut = bulbs.some(isOut);
+      bulbs.forEach(function (b) { b.classList.toggle("off", mode === "series" ? anyOut : isOut(b)); });
+      if (state) state.textContent = !anyOut ? "三只灯泡都亮" : (mode === "series" ? "串联:一只被拔,全部熄灭" : "并联:拔下的灭,其余照亮");
+      highlight();
+    }
+    seg.querySelectorAll("button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mode = btn.getAttribute("data-mode");
+        seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "1" : "0"); });
+        render();
+      });
+    });
+    bulbs.forEach(function (b) {
+      b.addEventListener("dragstart", function (e) { dragged = b; try { e.dataTransfer.setData("text/plain", b.id); e.dataTransfer.effectAllowed = "move"; } catch (x) {} });
+      b.addEventListener("dragend", function () { dragged = null; string.classList.remove("over"); unplug.classList.remove("over"); });
+      b.addEventListener("click", function () { (isOut(b) ? string : unplug).appendChild(b); render(); }); // fallback: toggle plugged/unplugged
+      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } });
+    });
+    [string, unplug].forEach(function (zone) {
+      zone.addEventListener("dragenter", function (e) { e.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragover", function (e) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (x) {} });
+      zone.addEventListener("dragleave", function () { zone.classList.remove("over"); });
+      zone.addEventListener("drop", function (e) { e.preventDefault(); zone.classList.remove("over"); if (dragged) { zone.appendChild(dragged); dragged = null; render(); } });
+    });
+    render();
+  }
+
+  /* ---- slide 8: light the closing lamp, seal the stamp, replay ---- */
+  function initSlide8() {
+    var s = document.querySelector(".s8"); if (!s) return;
+    var h = s.querySelector(".js-s8-h"), stamp = s.querySelector(".js-s8-stamp"), stamplbl = s.querySelector(".js-s8-stamplbl"), restart = s.querySelector(".js-s8-restart");
+    if (h) h.addEventListener("click", function () { s.classList.toggle("lit8"); });
+    if (stamp) stamp.addEventListener("click", function () {
+      stamp.classList.add("pressed");
+      setTimeout(function () { stamp.classList.remove("pressed"); }, 160);
+      if (stamplbl) stamplbl.textContent = "已完成 ✓";
+    });
+    if (restart) restart.addEventListener("click", function () {
+      s.classList.remove("lit8");
+      var ds = document.querySelector("deck-stage"); if (ds && ds.goTo) ds.goTo(0);
+    });
+  }
+
+  function boot() {
+    [initSlide1, initSlide2, initSlide3, initSlide4, initSlide5, initSlide6, initSlide7, initSlide8]
+      .forEach(function (fn) { try { fn(); } catch (e) { console.warn("[lesson]", e); } });
+  }
+  if (document.readyState !== "loading") boot();
+  else document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
+
+</body>
+</html>

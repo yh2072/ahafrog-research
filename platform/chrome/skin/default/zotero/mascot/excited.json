@@ -1,0 +1,9 @@
+{
+  "name": "excited",
+  "frames": 50,
+  "fps": 30,
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "seconds": 1.667,
+  "lottie": "reference/lottie/excited.json"
+}

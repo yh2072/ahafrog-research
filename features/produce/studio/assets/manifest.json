@@ -1,0 +1,3169 @@
+{
+	"generatedAt": "2026-07-21T10:18:55.513Z",
+	"source": "references/open-design-content/",
+	"modes": [
+		"audio",
+		"deck",
+		"design",
+		"design-system",
+		"image",
+		"prototype",
+		"template",
+		"utility",
+		"video"
+	],
+	"skills": [
+		{
+			"id": "8-bit-orbit-video-template",
+			"name": "8-bit-orbit-video-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "ad-creative",
+			"name": "ad-creative",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "after-hours-editorial-template",
+			"name": "after-hours-editorial-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "agent-browser",
+			"name": "agent-browser",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "ai-music-album",
+			"name": "ai-music-album",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "audio",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "algorithmic-art",
+			"name": "algorithmic-art",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "apple-hig",
+			"name": "apple-hig",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "article-magazine",
+			"name": "article-magazine",
+			"zhName": "杂志文章",
+			"enName": "Magazine Article",
+			"description": "Huashu / huashu-md-html-inspired magazine article layout for turning Markdown or notes into a polished long-form HTML essay.",
+			"category": "article",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "artifacts-builder",
+			"name": "artifacts-builder",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "brainstorming",
+			"name": "brainstorming",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "brand-extract",
+			"name": "brand-extract",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "brand-guidelines",
+			"name": "brand-guidelines",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "brandkit",
+			"name": "brandkit",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "brutalist-skill",
+			"name": "industrial-brutalist-ui",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "canvas-design",
+			"name": "canvas-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "card-twitter",
+			"name": "card-twitter",
+			"zhName": "Twitter 分享卡",
+			"enName": "Twitter Share Card",
+			"description": "Twitter quote or data card designed to pair with a post.",
+			"category": "card",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "card-xiaohongshu",
+			"name": "card-xiaohongshu",
+			"zhName": "小红书图文卡片",
+			"enName": "Xiaohongshu Card",
+			"description": "Xiaohongshu-style knowledge cards, arranged as a swipeable multi-card carousel.",
+			"category": "card",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "color-expert",
+			"name": "color-expert",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "competitive-ads-extractor",
+			"name": "competitive-ads-extractor",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "conference-poster",
+			"name": "conference-poster",
+			"zhName": "学术海报",
+			"enName": "Conference Poster",
+			"description": "A conference poster, paper key art or graphical abstract, as one image.",
+			"category": "poster",
+			"mode": "image",
+			"featured": true,
+			"tags": [
+				"poster",
+				"science",
+				"figure"
+			]
+		},
+		{
+			"id": "copywriting",
+			"name": "copywriting",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "creative-director",
+			"name": "creative-director",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "d3-visualization",
+			"name": "d3-visualization",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "data-report",
+			"name": "data-report",
+			"zhName": "数据可视化报告",
+			"enName": "Data Visualization Report",
+			"description": "Turns CSV, Excel, or JSON data into a polished visual report page.",
+			"category": "data",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "deck-guizang-editorial",
+			"name": "deck-guizang-editorial",
+			"zhName": "归藏编辑墨水 Deck",
+			"enName": "Guizang Editorial E-Ink Deck",
+			"description": "Editorial magazine meets e-ink: 10 layouts and 5 palettes (Ink, Indigo Porcelain, Forest Ink, Kraft Paper, Dune).",
+			"category": "slides",
+			"mode": "deck",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "deck-open-slide-canvas",
+			"name": "deck-open-slide-canvas",
+			"zhName": "1920 画布自由 Deck",
+			"enName": "Open-Slide 1920 Canvas Deck",
+			"description": "Locked 1920x1080 canvas deck with React component-level free composition, not bound to a fixed template.",
+			"category": "slides",
+			"mode": "deck",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "deck-swiss-international",
+			"name": "deck-swiss-international",
+			"zhName": "瑞士国际主义 Deck",
+			"enName": "Swiss International Deck",
+			"description": "16-column grid, one saturated accent, and 22 locked layouts (Klein Blue, Lemon, Mint, Safety Orange).",
+			"category": "slides",
+			"mode": "deck",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "design-brief",
+			"name": "design-brief",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "design-consultation",
+			"name": "design-consultation",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "design-md",
+			"name": "design-md",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "design-review",
+			"name": "design-review",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "digits-fintech-swiss-template",
+			"name": "digits-fintech-swiss-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "doc",
+			"name": "doc",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "doc-kami-parchment",
+			"name": "doc-kami-parchment",
+			"zhName": "Kami 羊皮纸文档",
+			"enName": "Kami Parchment Document",
+			"description": "Warm parchment canvas (#f5f4ed), monochrome ink-blue accent (#1B365D), one serif family, and editorial-grade typography.",
+			"category": "doc",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "docx",
+			"name": "docx",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "domain-name-brainstormer",
+			"name": "domain-name-brainstormer",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "ecommerce-image-workflow",
+			"name": "ecommerce-image-workflow",
+			"zhName": "",
+			"enName": "Ecommerce Image Workflow",
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "editorial-burgundy-principles-template",
+			"name": "editorial-burgundy-principles-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "emil-design-eng",
+			"name": "emil-design-eng",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "emilkowalski-motion",
+			"name": "emilkowalski-motion",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "enhance-prompt",
+			"name": "enhance-prompt",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "export-download-debugging",
+			"name": "export-download-debugging",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "utility",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-3d",
+			"name": "fal-3d",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-generate",
+			"name": "fal-generate",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-image-edit",
+			"name": "fal-image-edit",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-kling-o3",
+			"name": "fal-kling-o3",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-lip-sync",
+			"name": "fal-lip-sync",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-realtime",
+			"name": "fal-realtime",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-restore",
+			"name": "fal-restore",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-train",
+			"name": "fal-train",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-tryon",
+			"name": "fal-tryon",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-upscale",
+			"name": "fal-upscale",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-video-edit",
+			"name": "fal-video-edit",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "fal-vision",
+			"name": "fal-vision",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "faq-page",
+			"name": "faq-page",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "field-notes-editorial-template",
+			"name": "field-notes-editorial-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-code-connect-components",
+			"name": "figma-code-connect-components",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-create-design-system-rules",
+			"name": "figma-create-design-system-rules",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-create-new-file",
+			"name": "figma-create-new-file",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-generate-design",
+			"name": "figma-generate-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-generate-library",
+			"name": "figma-generate-library",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-implement-design",
+			"name": "figma-implement-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "figma-use",
+			"name": "figma-use",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "flutter-animating-apps",
+			"name": "flutter-animating-apps",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "frame-data-chart-nyt",
+			"name": "frame-data-chart-nyt",
+			"zhName": "NYT 风数据图表帧",
+			"enName": "NYT-Style Data Chart Frame",
+			"description": "NYT-newsroom typography, staggered reveal animation, and editorial-grade charts (line, bar, or range band).",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frame-flowchart-sticky",
+			"name": "frame-flowchart-sticky",
+			"zhName": "便利贴流程图帧",
+			"enName": "Sticky Flowchart Frame",
+			"description": "SVG curve connectors, sticky-note nodes, and cursor interaction with a whiteboard-brainstorm feel.",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frame-glitch-title",
+			"name": "frame-glitch-title",
+			"zhName": "故障艺术标题帧",
+			"enName": "Glitch Title Frame",
+			"description": "Digital glitch, chromatic offset, and data-corruption title frame for video transitions or cyberpunk heroes.",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frame-light-leak-cinema",
+			"name": "frame-light-leak-cinema",
+			"zhName": "胶片漏光电影帧",
+			"enName": "Light-Leak Cinematic Frame",
+			"description": "Film light leaks, grain, 16:9 letterbox, and large serif type for cinematic openings or chapter cards.",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frame-liquid-bg-hero",
+			"name": "frame-liquid-bg-hero",
+			"zhName": "流体背景 Hero 帧",
+			"enName": "Liquid Background Hero",
+			"description": "WebGL-style fluid displacement background with a quote overlay, suited to video intros, landing heroes, or posters.",
+			"category": "poster",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frame-logo-outro",
+			"name": "frame-logo-outro",
+			"zhName": "品牌 Logo 收尾帧",
+			"enName": "Logo Outro Frame",
+			"description": "Segmented logo assembly, glow bloom, and tagline reveal for video outros or brand closing frames.",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frame-macos-notification",
+			"name": "frame-macos-notification",
+			"zhName": "macOS 通知横幅",
+			"enName": "macOS Notification Banner",
+			"description": "Realistic macOS notification banner with app icon, title, and body, suited to video overlays or product teasers.",
+			"category": "card",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "frontend-design",
+			"name": "frontend-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "frontend-dev",
+			"name": "frontend-dev",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "frontend-skill",
+			"name": "frontend-skill",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "frontend-slides",
+			"name": "frontend-slides",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "deck",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "full-page-screenshot",
+			"name": "full-page-screenshot",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gif-sticker-maker",
+			"name": "gif-sticker-maker",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gpt-tasteskill",
+			"name": "gpt-taste",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-core",
+			"name": "gsap-core",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-frameworks",
+			"name": "gsap-frameworks",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-performance",
+			"name": "gsap-performance",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-plugins",
+			"name": "gsap-plugins",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-react",
+			"name": "gsap-react",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-scrolltrigger",
+			"name": "gsap-scrolltrigger",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-timeline",
+			"name": "gsap-timeline",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "gsap-utils",
+			"name": "gsap-utils",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "hand-drawn-diagrams",
+			"name": "hand-drawn-diagrams",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "hatch-pet",
+			"name": "hatch-pet",
+			"zhName": "",
+			"enName": "Create, repair, validate, preview, and package Codex-compatible animated pet spritesheets from character art, screenshots, generated images, or visual references. Use when a user wants to hatch a Codex pet, create a custom animated pet, or build a built-in pet asset with an 8x9 atlas, transparent unused cells, row-by-row animation prompts, QA contact sheets, preview videos, and pet.json packaging. This skill composes the installed $imagegen system skill for visual generation and uses bundled scripts for deterministic spritesheet assembly.",
+			"description": "Create, repair, validate, preview, and package Codex-compatible animated pet spritesheets from character art, screenshots, generated images, or visual references. Use when a user wants to hatch a Codex pet, create a custom animated pet, or build a built-in pet asset with an 8x9 atlas, transparent unused cells, row-by-row animation prompts, QA contact sheets, preview videos, and pet.json packaging. This skill composes the installed $imagegen system skill for visual generation and uses bundled scripts for deterministic spritesheet assembly.",
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "html-ppt-retro-quarterly-review",
+			"name": "html-ppt-retro-quarterly-review",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "image-enhancer",
+			"name": "image-enhancer",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "image-to-code-skill",
+			"name": "image-to-code",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "imagegen",
+			"name": "imagegen",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "imagegen-frontend-mobile",
+			"name": "imagegen-frontend-mobile",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "imagegen-frontend-web",
+			"name": "imagegen-frontend-web",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "imagen",
+			"name": "imagen",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "impeccable-design-polish",
+			"name": "impeccable-design-polish",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "library-curator",
+			"name": "library-curator",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "utility",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "login-flow",
+			"name": "login-flow",
+			"zhName": "",
+			"enName": "Mobile login and authentication flow screens",
+			"description": "Mobile login and authentication flow screens",
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "marketing-psychology",
+			"name": "marketing-psychology",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "minimalist-skill",
+			"name": "minimalist-ui",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "minimax-docx",
+			"name": "minimax-docx",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "minimax-pdf",
+			"name": "minimax-pdf",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "mockup-device-3d",
+			"name": "mockup-device-3d",
+			"zhName": "iPhone × MacBook 立体展架",
+			"enName": "Device 3D Showcase",
+			"description": "Static iPhone and MacBook 3D-style showcase with real HTML embedded on screens, glass-lens refraction, and 360-degree turntable composition.",
+			"category": "poster",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "nanobanana-ppt",
+			"name": "nanobanana-ppt",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "deck",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "output-skill",
+			"name": "full-output-enforcement",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "paywall-upgrade-cro",
+			"name": "paywall-upgrade-cro",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "pdf",
+			"name": "pdf",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "pixelbin-media",
+			"name": "pixelbin-media",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "plan-design-review",
+			"name": "plan-design-review",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "platform-design",
+			"name": "platform-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "poster-hero",
+			"name": "poster-hero",
+			"zhName": "营销海报",
+			"enName": "Marketing Poster",
+			"description": "Vertical poster or Moments-style share image with strong visual impact.",
+			"category": "poster",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "ppt-keynote",
+			"name": "ppt-keynote",
+			"zhName": "Keynote 风格 PPT",
+			"enName": "Keynote-style Slides",
+			"description": "Apple Keynote-quality slides, one card per screen, with keyboard left/right navigation.",
+			"category": "slides",
+			"mode": "deck",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "pptx",
+			"name": "pptx",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "deck",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "pptx-generator",
+			"name": "pptx-generator",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "deck",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "pptx-html-fidelity-audit",
+			"name": "pptx-html-fidelity-audit",
+			"zhName": "",
+			"enName": "Audit a python-pptx export against its source HTML deck, identify layout/content drift (footer overflow, cropped content, missing italic/em, lost styling, off-rhythm spacing), and re-export with strict footer-rail + cursor-flow layout discipline. Use this skill whenever the user has a .pptx that was generated from an HTML slide deck and asks to compare/audit/verify/fix the export — including phrases like \"compare ppt with html\", \"fidelity audit\", \"fix the pptx\", \"ppt is cut off\", \"footer overlap\", \"italic missing in pptx\", \"re-export the deck\", \"pptx-html-fidelity-audit\", or any case where a python-pptx → HTML round-trip needs verification or repair. Also trigger when the user shows you a deck.html and a deck.pptx side by side and is debugging visual differences.",
+			"description": "Audit a python-pptx export against its source HTML deck, identify layout/content drift (footer overflow, cropped content, missing italic/em, lost styling, off-rhythm spacing), and re-export with strict footer-rail + cursor-flow layout discipline. Use this skill whenever the user has a .pptx that was generated from an HTML slide deck and asks to compare/audit/verify/fix the export — including phrases like \"compare ppt with html\", \"fidelity audit\", \"fix the pptx\", \"ppt is cut off\", \"footer overlap\", \"italic missing in pptx\", \"re-export the deck\", \"pptx-html-fidelity-audit\", or any case where a python-pptx → HTML round-trip needs verification or repair. Also trigger when the user shows you a deck.html and a deck.pptx side by side and is debugging visual differences.",
+			"category": "",
+			"mode": "utility",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "pr-feedback-quality-gate",
+			"name": "pr-feedback-quality-gate",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "utility",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "redesign-skill",
+			"name": "redesign-existing-projects",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "reference-design-contract",
+			"name": "reference-design-contract",
+			"zhName": "参考转设计合约",
+			"enName": "Reference Design Contract",
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "release-notes-one-pager",
+			"name": "release-notes-one-pager",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "remotion",
+			"name": "remotion",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "replicate",
+			"name": "replicate",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "research-decision-room",
+			"name": "research-decision-room",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "resume-modern",
+			"name": "resume-modern",
+			"zhName": "极简简历",
+			"enName": "Modern Resume",
+			"description": "Modern minimal resume, single A4 page, ready for print or PDF export.",
+			"category": "resume",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "review-animations",
+			"name": "review-animations",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "screenshot",
+			"name": "screenshot",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "screenshots-marketing",
+			"name": "screenshots-marketing",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "shadcn-ui",
+			"name": "shadcn-ui",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "shader-dev",
+			"name": "shader-dev",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "slack-gif-creator",
+			"name": "slack-gif-creator",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "slides",
+			"name": "slides",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "deck",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "social-reddit-card",
+			"name": "social-reddit-card",
+			"zhName": "Reddit 帖子卡",
+			"enName": "Reddit Post Card",
+			"description": "Realistic Reddit post card with vote rail and comment count, suited to video overlays or story sharing.",
+			"category": "card",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "social-spotify-card",
+			"name": "social-spotify-card",
+			"zhName": "Spotify 正在播放卡",
+			"enName": "Spotify Now-Playing Card",
+			"description": "Spotify Now Playing-style card with album art, progress bar, and playback controls, suited to video overlays or personal homepages.",
+			"category": "card",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "social-x-post-card",
+			"name": "social-x-post-card",
+			"zhName": "X (Twitter) 帖子卡",
+			"enName": "X / Twitter Post Card",
+			"description": "Realistic X post card with engagement metrics (likes, reposts, views), suited to video overlays or shareable image cards.",
+			"category": "card",
+			"mode": "prototype",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "soft-skill",
+			"name": "high-end-visual-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "sora",
+			"name": "sora",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "speech",
+			"name": "speech",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "audio",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "stitch-loop",
+			"name": "stitch-loop",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "stitch-skill",
+			"name": "stitch-design-taste",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "swiftui-design",
+			"name": "swiftui-design",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "swiss-creative-mode-template",
+			"name": "swiss-creative-mode-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "swiss-user-research-video-template",
+			"name": "swiss-user-research-video-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "taste-skill",
+			"name": "design-taste-frontend",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "taste-skill-v1",
+			"name": "design-taste-frontend-v1",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "theme-factory",
+			"name": "theme-factory",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "threejs",
+			"name": "threejs",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "ui-skills",
+			"name": "ui-skills",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "ui-ux-pro-max",
+			"name": "ui-ux-pro-max",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "venice-audio-music",
+			"name": "venice-audio-music",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "audio",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "venice-audio-speech",
+			"name": "venice-audio-speech",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "audio",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "venice-image-edit",
+			"name": "venice-image-edit",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "venice-image-generate",
+			"name": "venice-image-generate",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "image",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "venice-video",
+			"name": "venice-video",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "vfx-text-cursor",
+			"name": "vfx-text-cursor",
+			"zhName": "VFX 文字光标",
+			"enName": "VFX Text Cursor",
+			"description": "Cursor light trail, chromatic rays, and directional flares for word-by-word quote reveals in video intros.",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "video-downloader",
+			"name": "video-downloader",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "video-hyperframes",
+			"name": "video-hyperframes",
+			"zhName": "Hyperframes 视频脚本",
+			"enName": "Hyperframes Video",
+			"description": "Hyperframes / Remotion-compatible continuous frame animation with autoplay support.",
+			"category": "video",
+			"mode": "video",
+			"featured": true,
+			"tags": []
+		},
+		{
+			"id": "web-artifacts-builder",
+			"name": "web-artifacts-builder",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "web-clone",
+			"name": "web-clone",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "web-design-guidelines",
+			"name": "web-design-guidelines",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "weread-year-in-review-video-template",
+			"name": "weread-year-in-review-video-template",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "template",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "wpds",
+			"name": "wpds",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "design-system",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "writing-guidelines",
+			"name": "writing-guidelines",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "prototype",
+			"featured": false,
+			"tags": []
+		},
+		{
+			"id": "youtube-clipper",
+			"name": "youtube-clipper",
+			"zhName": "",
+			"enName": {},
+			"description": {},
+			"category": "",
+			"mode": "video",
+			"featured": false,
+			"tags": []
+		}
+	],
+	"designSystems": [
+		{
+			"id": "agentic",
+			"title": "Design System Inspired by Agentic",
+			"hasDesignMd": true
+		},
+		{
+			"id": "airbnb",
+			"title": "Design System Inspired by Airbnb",
+			"hasDesignMd": true
+		},
+		{
+			"id": "airtable",
+			"title": "Design System Inspired by Airtable",
+			"hasDesignMd": true
+		},
+		{
+			"id": "ant",
+			"title": "Design System Inspired by Ant",
+			"hasDesignMd": true
+		},
+		{
+			"id": "apple",
+			"title": "Design System Inspired by Apple",
+			"hasDesignMd": true
+		},
+		{
+			"id": "application",
+			"title": "Design System Inspired by Application",
+			"hasDesignMd": true
+		},
+		{
+			"id": "arc",
+			"title": "Design System Inspired by Arc Browser",
+			"hasDesignMd": true
+		},
+		{
+			"id": "artistic",
+			"title": "Design System Inspired by Artistic",
+			"hasDesignMd": true
+		},
+		{
+			"id": "atelier-zero",
+			"title": "Atelier Zero",
+			"hasDesignMd": true
+		},
+		{
+			"id": "bento",
+			"title": "Design System Inspired by Bento",
+			"hasDesignMd": true
+		},
+		{
+			"id": "binance",
+			"title": "Design System Inspired by Binance.US",
+			"hasDesignMd": true
+		},
+		{
+			"id": "bmw",
+			"title": "Design System Inspired by BMW",
+			"hasDesignMd": true
+		},
+		{
+			"id": "bmw-m",
+			"title": "Design System Inspired by BMW M",
+			"hasDesignMd": true
+		},
+		{
+			"id": "bold",
+			"title": "Design System Inspired by Bold",
+			"hasDesignMd": true
+		},
+		{
+			"id": "brutalism",
+			"title": "Design System Inspired by Brutalism",
+			"hasDesignMd": true
+		},
+		{
+			"id": "bugatti",
+			"title": "Design System Inspired by Bugatti",
+			"hasDesignMd": true
+		},
+		{
+			"id": "cafe",
+			"title": "Design System Inspired by Cafe",
+			"hasDesignMd": true
+		},
+		{
+			"id": "cal",
+			"title": "Design System Inspired by Cal.com",
+			"hasDesignMd": true
+		},
+		{
+			"id": "canva",
+			"title": "Design System Inspired by Canva",
+			"hasDesignMd": true
+		},
+		{
+			"id": "cisco",
+			"title": "Design System Inspired by Cisco",
+			"hasDesignMd": true
+		},
+		{
+			"id": "claude",
+			"title": "Design System Inspired by Claude (Anthropic)",
+			"hasDesignMd": true
+		},
+		{
+			"id": "clay",
+			"title": "Design System Inspired by Clay",
+			"hasDesignMd": true
+		},
+		{
+			"id": "claymorphism",
+			"title": "Design System Inspired by Claymorphism",
+			"hasDesignMd": true
+		},
+		{
+			"id": "clean",
+			"title": "Design System Inspired by Clean",
+			"hasDesignMd": true
+		},
+		{
+			"id": "clickhouse",
+			"title": "Design System Inspired by ClickHouse",
+			"hasDesignMd": true
+		},
+		{
+			"id": "cohere",
+			"title": "Design System Inspired by Cohere",
+			"hasDesignMd": true
+		},
+		{
+			"id": "coinbase",
+			"title": "Design System Inspired by Coinbase",
+			"hasDesignMd": true
+		},
+		{
+			"id": "colorful",
+			"title": "Design System Inspired by Colorful",
+			"hasDesignMd": true
+		},
+		{
+			"id": "composio",
+			"title": "Design System Inspired by Composio",
+			"hasDesignMd": true
+		},
+		{
+			"id": "contemporary",
+			"title": "Design System Inspired by Contemporary",
+			"hasDesignMd": true
+		},
+		{
+			"id": "corporate",
+			"title": "Design System Inspired by Corporate",
+			"hasDesignMd": true
+		},
+		{
+			"id": "cosmic",
+			"title": "Design System Inspired by Cosmic",
+			"hasDesignMd": true
+		},
+		{
+			"id": "creative",
+			"title": "Design System Inspired by Creative",
+			"hasDesignMd": true
+		},
+		{
+			"id": "cursor",
+			"title": "Design System Inspired by Cursor",
+			"hasDesignMd": true
+		},
+		{
+			"id": "dashboard",
+			"title": "Design System Inspired by Dashboard",
+			"hasDesignMd": true
+		},
+		{
+			"id": "default",
+			"title": "Neutral Modern",
+			"hasDesignMd": true
+		},
+		{
+			"id": "discord",
+			"title": "Design System Inspired by Discord",
+			"hasDesignMd": true
+		},
+		{
+			"id": "dithered",
+			"title": "Design System Inspired by Dithered",
+			"hasDesignMd": true
+		},
+		{
+			"id": "doodle",
+			"title": "Design System Inspired by Doodle",
+			"hasDesignMd": true
+		},
+		{
+			"id": "dramatic",
+			"title": "Design System Inspired by Dramatic",
+			"hasDesignMd": true
+		},
+		{
+			"id": "duolingo",
+			"title": "Design System Inspired by Duolingo",
+			"hasDesignMd": true
+		},
+		{
+			"id": "editorial",
+			"title": "Design System Inspired by Editorial",
+			"hasDesignMd": true
+		},
+		{
+			"id": "elegant",
+			"title": "Design System Inspired by Elegant",
+			"hasDesignMd": true
+		},
+		{
+			"id": "elevenlabs",
+			"title": "Design System Inspired by ElevenLabs",
+			"hasDesignMd": true
+		},
+		{
+			"id": "energetic",
+			"title": "Design System Inspired by Energetic",
+			"hasDesignMd": true
+		},
+		{
+			"id": "enterprise",
+			"title": "Design System Inspired by Enterprise",
+			"hasDesignMd": true
+		},
+		{
+			"id": "expo",
+			"title": "Design System Inspired by Expo",
+			"hasDesignMd": true
+		},
+		{
+			"id": "expressive",
+			"title": "Design System Inspired by Expressive",
+			"hasDesignMd": true
+		},
+		{
+			"id": "fantasy",
+			"title": "Design System Inspired by Fantasy",
+			"hasDesignMd": true
+		},
+		{
+			"id": "ferrari",
+			"title": "Design System Inspired by Ferrari",
+			"hasDesignMd": true
+		},
+		{
+			"id": "figma",
+			"title": "Design System Inspired by Figma",
+			"hasDesignMd": true
+		},
+		{
+			"id": "flat",
+			"title": "Design System Inspired by Flat",
+			"hasDesignMd": true
+		},
+		{
+			"id": "framer",
+			"title": "Design System Inspired by Framer",
+			"hasDesignMd": true
+		},
+		{
+			"id": "friendly",
+			"title": "Design System Inspired by Friendly",
+			"hasDesignMd": true
+		},
+		{
+			"id": "futuristic",
+			"title": "Design System Inspired by Futuristic",
+			"hasDesignMd": true
+		},
+		{
+			"id": "github",
+			"title": "Design System Inspired by GitHub",
+			"hasDesignMd": true
+		},
+		{
+			"id": "glassmorphism",
+			"title": "Design System Inspired by Glassmorphism",
+			"hasDesignMd": true
+		},
+		{
+			"id": "gradient",
+			"title": "Design System Inspired by Gradient",
+			"hasDesignMd": true
+		},
+		{
+			"id": "hashicorp",
+			"title": "Design System Inspired by HashiCorp",
+			"hasDesignMd": true
+		},
+		{
+			"id": "hud",
+			"title": "HUD Design System",
+			"hasDesignMd": true
+		},
+		{
+			"id": "huggingface",
+			"title": "Design System Inspired by Hugging Face",
+			"hasDesignMd": true
+		},
+		{
+			"id": "ibm",
+			"title": "Design System Inspired by IBM",
+			"hasDesignMd": true
+		},
+		{
+			"id": "intercom",
+			"title": "Design System Inspired by Intercom",
+			"hasDesignMd": true
+		},
+		{
+			"id": "kami",
+			"title": "Design System Inspired by kami (紙 / 纸)",
+			"hasDesignMd": true
+		},
+		{
+			"id": "kraken",
+			"title": "Design System Inspired by Kraken",
+			"hasDesignMd": true
+		},
+		{
+			"id": "lamborghini",
+			"title": "Design System Inspired by Lamborghini",
+			"hasDesignMd": true
+		},
+		{
+			"id": "levels",
+			"title": "Design System Inspired by Levels",
+			"hasDesignMd": true
+		},
+		{
+			"id": "linear-app",
+			"title": "Design System Inspired by Linear",
+			"hasDesignMd": true
+		},
+		{
+			"id": "lingo",
+			"title": "Design System Inspired by Lingo",
+			"hasDesignMd": true
+		},
+		{
+			"id": "loom",
+			"title": "Loom Design System",
+			"hasDesignMd": true
+		},
+		{
+			"id": "lovable",
+			"title": "Design System Inspired by Lovable",
+			"hasDesignMd": true
+		},
+		{
+			"id": "luxury",
+			"title": "Design System Inspired by Luxury",
+			"hasDesignMd": true
+		},
+		{
+			"id": "mastercard",
+			"title": "Design System Inspired by Mastercard",
+			"hasDesignMd": true
+		},
+		{
+			"id": "material",
+			"title": "Design System Inspired by Material",
+			"hasDesignMd": true
+		},
+		{
+			"id": "meta",
+			"title": "Design System Inspired by Meta (Store)",
+			"hasDesignMd": true
+		},
+		{
+			"id": "minimal",
+			"title": "Design System Inspired by Minimal",
+			"hasDesignMd": true
+		},
+		{
+			"id": "minimax",
+			"title": "Design System Inspired by MiniMax",
+			"hasDesignMd": true
+		},
+		{
+			"id": "mintlify",
+			"title": "Design System Inspired by Mintlify",
+			"hasDesignMd": true
+		},
+		{
+			"id": "miro",
+			"title": "Design System Inspired by Miro",
+			"hasDesignMd": true
+		},
+		{
+			"id": "mission-control",
+			"title": "Mission Control Design System",
+			"hasDesignMd": true
+		},
+		{
+			"id": "mistral-ai",
+			"title": "Design System Inspired by Mistral AI",
+			"hasDesignMd": true
+		},
+		{
+			"id": "modern",
+			"title": "Design System Inspired by Modern",
+			"hasDesignMd": true
+		},
+		{
+			"id": "mongodb",
+			"title": "Design System Inspired by MongoDB",
+			"hasDesignMd": true
+		},
+		{
+			"id": "mono",
+			"title": "Design System Inspired by Mono",
+			"hasDesignMd": true
+		},
+		{
+			"id": "neobrutalism",
+			"title": "Design System Inspired by Neobrutalism",
+			"hasDesignMd": true
+		},
+		{
+			"id": "neon",
+			"title": "Design System Inspired by Neon",
+			"hasDesignMd": true
+		},
+		{
+			"id": "neumorphism",
+			"title": "Design System Inspired by Neumorphism",
+			"hasDesignMd": true
+		},
+		{
+			"id": "nike",
+			"title": "Design System Inspired by Nike",
+			"hasDesignMd": true
+		},
+		{
+			"id": "notion",
+			"title": "Design System Inspired by Notion",
+			"hasDesignMd": true
+		},
+		{
+			"id": "nvidia",
+			"title": "Design System Inspired by NVIDIA",
+			"hasDesignMd": true
+		},
+		{
+			"id": "ollama",
+			"title": "Design System Inspired by Ollama",
+			"hasDesignMd": true
+		},
+		{
+			"id": "openai",
+			"title": "Design System Inspired by OpenAI",
+			"hasDesignMd": true
+		},
+		{
+			"id": "opencode-ai",
+			"title": "Design System Inspired by OpenCode",
+			"hasDesignMd": true
+		},
+		{
+			"id": "pacman",
+			"title": "Design System Inspired by Pacman",
+			"hasDesignMd": true
+		},
+		{
+			"id": "paper",
+			"title": "Design System Inspired by Paper",
+			"hasDesignMd": true
+		},
+		{
+			"id": "perplexity",
+			"title": "Design System Inspired by Perplexity AI",
+			"hasDesignMd": true
+		},
+		{
+			"id": "perspective",
+			"title": "Design System Inspired by Perspective",
+			"hasDesignMd": true
+		},
+		{
+			"id": "pinterest",
+			"title": "Design System Inspired by Pinterest",
+			"hasDesignMd": true
+		},
+		{
+			"id": "playstation",
+			"title": "Design System Inspired by PlayStation",
+			"hasDesignMd": true
+		},
+		{
+			"id": "posthog",
+			"title": "Design System Inspired by PostHog",
+			"hasDesignMd": true
+		},
+		{
+			"id": "premium",
+			"title": "Design System Inspired by Premium",
+			"hasDesignMd": true
+		},
+		{
+			"id": "professional",
+			"title": "Design System Inspired by Professional",
+			"hasDesignMd": true
+		},
+		{
+			"id": "publication",
+			"title": "Design System Inspired by Publication",
+			"hasDesignMd": true
+		},
+		{
+			"id": "raycast",
+			"title": "Design System Inspired by Raycast",
+			"hasDesignMd": true
+		},
+		{
+			"id": "refined",
+			"title": "Design System Inspired by Refined",
+			"hasDesignMd": true
+		},
+		{
+			"id": "renault",
+			"title": "Design System Inspired by Renault",
+			"hasDesignMd": true
+		},
+		{
+			"id": "replicate",
+			"title": "Design System Inspired by Replicate",
+			"hasDesignMd": true
+		},
+		{
+			"id": "resend",
+			"title": "Design System Inspired by Resend",
+			"hasDesignMd": true
+		},
+		{
+			"id": "retro",
+			"title": "Design System Inspired by Retro",
+			"hasDesignMd": true
+		},
+		{
+			"id": "revolut",
+			"title": "Design System Inspired by Revolut",
+			"hasDesignMd": true
+		},
+		{
+			"id": "runwayml",
+			"title": "Design System Inspired by Runway",
+			"hasDesignMd": true
+		},
+		{
+			"id": "sanity",
+			"title": "Design System Inspired by Sanity",
+			"hasDesignMd": true
+		},
+		{
+			"id": "sentry",
+			"title": "Design System Inspired by Sentry",
+			"hasDesignMd": true
+		},
+		{
+			"id": "shadcn",
+			"title": "Design System Inspired by Shadcn",
+			"hasDesignMd": true
+		},
+		{
+			"id": "shopify",
+			"title": "Design System Inspired by Shopify",
+			"hasDesignMd": true
+		},
+		{
+			"id": "simple",
+			"title": "Design System Inspired by Simple",
+			"hasDesignMd": true
+		},
+		{
+			"id": "skeumorphism",
+			"title": "Design System Inspired by Skeumorphism",
+			"hasDesignMd": true
+		},
+		{
+			"id": "slack",
+			"title": "Design System Inspired by Slack",
+			"hasDesignMd": true
+		},
+		{
+			"id": "sleek",
+			"title": "Design System Inspired by Sleek",
+			"hasDesignMd": true
+		},
+		{
+			"id": "spacex",
+			"title": "Design System Inspired by SpaceX",
+			"hasDesignMd": true
+		},
+		{
+			"id": "spacious",
+			"title": "Design System Inspired by Spacious",
+			"hasDesignMd": true
+		},
+		{
+			"id": "spotify",
+			"title": "Design System Inspired by Spotify",
+			"hasDesignMd": true
+		},
+		{
+			"id": "starbucks",
+			"title": "Design System Inspired by Starbucks",
+			"hasDesignMd": true
+		},
+		{
+			"id": "storytelling",
+			"title": "Design System Inspired by Storytelling",
+			"hasDesignMd": true
+		},
+		{
+			"id": "stripe",
+			"title": "Design System Inspired by Stripe",
+			"hasDesignMd": true
+		},
+		{
+			"id": "supabase",
+			"title": "Design System Inspired by Supabase",
+			"hasDesignMd": true
+		},
+		{
+			"id": "superhuman",
+			"title": "Design System Inspired by Superhuman",
+			"hasDesignMd": true
+		},
+		{
+			"id": "tesla",
+			"title": "Design System Inspired by Tesla",
+			"hasDesignMd": true
+		},
+		{
+			"id": "tetris",
+			"title": "Design System Inspired by Tetris",
+			"hasDesignMd": true
+		},
+		{
+			"id": "theverge",
+			"title": "Design System Inspired by The Verge",
+			"hasDesignMd": true
+		},
+		{
+			"id": "together-ai",
+			"title": "Design System Inspired by Together AI",
+			"hasDesignMd": true
+		},
+		{
+			"id": "totality-festival",
+			"title": "Design System Inspired by Totality Festival",
+			"hasDesignMd": true
+		},
+		{
+			"id": "trading-terminal",
+			"title": "Trading Terminal Design System",
+			"hasDesignMd": true
+		},
+		{
+			"id": "uber",
+			"title": "Design System Inspired by Uber",
+			"hasDesignMd": true
+		},
+		{
+			"id": "urdu",
+			"title": "Urdu Modern (Indus Script System)",
+			"hasDesignMd": true
+		},
+		{
+			"id": "vercel",
+			"title": "Design System Inspired by Vercel",
+			"hasDesignMd": true
+		},
+		{
+			"id": "vibrant",
+			"title": "Design System Inspired by Vibrant",
+			"hasDesignMd": true
+		},
+		{
+			"id": "vintage",
+			"title": "Design System Inspired by Vintage",
+			"hasDesignMd": true
+		},
+		{
+			"id": "vodafone",
+			"title": "Design System Inspired by Vodafone",
+			"hasDesignMd": true
+		},
+		{
+			"id": "voltagent",
+			"title": "Design System Inspired by VoltAgent",
+			"hasDesignMd": true
+		},
+		{
+			"id": "warm-editorial",
+			"title": "Warm Editorial",
+			"hasDesignMd": true
+		},
+		{
+			"id": "warp",
+			"title": "Design System Inspired by Warp",
+			"hasDesignMd": true
+		},
+		{
+			"id": "webex",
+			"title": "Design System Inspired by Webex",
+			"hasDesignMd": true
+		},
+		{
+			"id": "webflow",
+			"title": "Design System Inspired by Webflow",
+			"hasDesignMd": true
+		},
+		{
+			"id": "wechat",
+			"title": "WeChat Design System",
+			"hasDesignMd": true
+		},
+		{
+			"id": "wired",
+			"title": "Design System Inspired by WIRED",
+			"hasDesignMd": true
+		},
+		{
+			"id": "wise",
+			"title": "Design System Inspired by Wise",
+			"hasDesignMd": true
+		},
+		{
+			"id": "x-ai",
+			"title": "Design System Inspired by xAI",
+			"hasDesignMd": true
+		},
+		{
+			"id": "xiaohongshu",
+			"title": "Design System Inspired by Xiaohongshu",
+			"hasDesignMd": true
+		},
+		{
+			"id": "zapier",
+			"title": "Design System Inspired by Zapier",
+			"hasDesignMd": true
+		}
+	],
+	"templates": [
+		{
+			"id": "deck-framework",
+			"path": "deck-framework.html",
+			"kind": "html",
+			"modes": [
+				"deck"
+			]
+		},
+		{
+			"id": "kami-deck",
+			"path": "kami-deck.html",
+			"kind": "html",
+			"modes": [
+				"deck"
+			]
+		},
+		{
+			"id": "live-artifacts",
+			"path": "live-artifacts/",
+			"kind": "dir"
+		}
+	],
+	"craft": [
+		{
+			"id": "accessibility-baseline",
+			"path": "accessibility-baseline.md",
+			"title": "Accessibility baseline craft rules"
+		},
+		{
+			"id": "animation-discipline",
+			"path": "animation-discipline.md",
+			"title": "Animation discipline craft rules"
+		},
+		{
+			"id": "anti-ai-slop",
+			"path": "anti-ai-slop.md",
+			"title": "Anti-AI-slop rules"
+		},
+		{
+			"id": "color",
+			"path": "color.md",
+			"title": "Color craft rules"
+		},
+		{
+			"id": "deck-layout",
+			"path": "deck-layout.md",
+			"title": "Deck layout craft rules"
+		},
+		{
+			"id": "form-validation",
+			"path": "form-validation.md",
+			"title": "Form validation craft rules"
+		},
+		{
+			"id": "laws-of-ux",
+			"path": "laws-of-ux.md",
+			"title": "Laws of UX craft rules"
+		},
+		{
+			"id": "rtl-and-bidi",
+			"path": "rtl-and-bidi.md",
+			"title": "RTL and bidirectional craft rules"
+		},
+		{
+			"id": "state-coverage",
+			"path": "state-coverage.md",
+			"title": "State coverage craft rules"
+		},
+		{
+			"id": "typography",
+			"path": "typography.md",
+			"title": "Typography craft rules"
+		},
+		{
+			"id": "typography-hierarchy",
+			"path": "typography-hierarchy.md",
+			"title": "Typography hierarchy craft rules"
+		},
+		{
+			"id": "typography-hierarchy-editorial",
+			"path": "typography-hierarchy-editorial.md",
+			"title": "Editorial typography hierarchy craft rules"
+		}
+	],
+	"promptTemplates": [
+		{
+			"id": "3d-animated-boy-building-lego",
+			"kind": "video",
+			"path": "video/3d-animated-boy-building-lego.json"
+		},
+		{
+			"id": "3d-stone-staircase-evolution-infographic",
+			"kind": "image",
+			"path": "image/3d-stone-staircase-evolution-infographic.json"
+		},
+		{
+			"id": "a-decade-of-refinement-glow-up",
+			"kind": "video",
+			"path": "video/a-decade-of-refinement-glow-up.json"
+		},
+		{
+			"id": "ancient-guardian-dragon-rescue",
+			"kind": "video",
+			"path": "video/ancient-guardian-dragon-rescue.json"
+		},
+		{
+			"id": "ancient-indian-kingdom-fpv-video",
+			"kind": "video",
+			"path": "video/ancient-indian-kingdom-fpv-video.json"
+		},
+		{
+			"id": "animation-transfer-and-camera-tracking-prompt",
+			"kind": "video",
+			"path": "video/animation-transfer-and-camera-tracking-prompt.json"
+		},
+		{
+			"id": "anime-martial-arts-battle-illustration",
+			"kind": "image",
+			"path": "image/anime-martial-arts-battle-illustration.json"
+		},
+		{
+			"id": "beat-synced-outfit-transformation-dance",
+			"kind": "video",
+			"path": "video/beat-synced-outfit-transformation-dance.json"
+		},
+		{
+			"id": "character-intro-motion-graphics-sequence",
+			"kind": "video",
+			"path": "video/character-intro-motion-graphics-sequence.json"
+		},
+		{
+			"id": "cinematic-birthday-celebration-sequence",
+			"kind": "video",
+			"path": "video/cinematic-birthday-celebration-sequence.json"
+		},
+		{
+			"id": "cinematic-dragon-interaction-flight",
+			"kind": "video",
+			"path": "video/cinematic-dragon-interaction-flight.json"
+		},
+		{
+			"id": "cinematic-east-asian-woman-hand-dance",
+			"kind": "video",
+			"path": "video/cinematic-east-asian-woman-hand-dance.json"
+		},
+		{
+			"id": "cinematic-emotional-face-close-up",
+			"kind": "video",
+			"path": "video/cinematic-emotional-face-close-up.json"
+		},
+		{
+			"id": "cinematic-marine-biologist-exploration",
+			"kind": "video",
+			"path": "video/cinematic-marine-biologist-exploration.json"
+		},
+		{
+			"id": "cinematic-music-podcast-and-guitar-technique",
+			"kind": "video",
+			"path": "video/cinematic-music-podcast-and-guitar-technique.json"
+		},
+		{
+			"id": "cinematic-route-navigation-guide",
+			"kind": "video",
+			"path": "video/cinematic-route-navigation-guide.json"
+		},
+		{
+			"id": "cinematic-street-racing-sequence-for-seedance-2",
+			"kind": "video",
+			"path": "video/cinematic-street-racing-sequence-for-seedance-2.json"
+		},
+		{
+			"id": "cinematic-vampire-alley-fight-sequence",
+			"kind": "video",
+			"path": "video/cinematic-vampire-alley-fight-sequence.json"
+		},
+		{
+			"id": "crimson-horizon-sci-fi-cinematic-sequence",
+			"kind": "video",
+			"path": "video/crimson-horizon-sci-fi-cinematic-sequence.json"
+		},
+		{
+			"id": "cyberpunk-game-trailer-script",
+			"kind": "video",
+			"path": "video/cyberpunk-game-trailer-script.json"
+		},
+		{
+			"id": "e-commerce-live-stream-ui-mockup",
+			"kind": "image",
+			"path": "image/e-commerce-live-stream-ui-mockup.json"
+		},
+		{
+			"id": "forbidden-city-cat-satire",
+			"kind": "video",
+			"path": "video/forbidden-city-cat-satire.json"
+		},
+		{
+			"id": "game-screenshot-anime-fighting-game-captain-ryuuga-vs-kaze-renshin",
+			"kind": "image",
+			"path": "image/game-screenshot-anime-fighting-game-captain-ryuuga-vs-kaze-renshin.json"
+		},
+		{
+			"id": "game-screenshot-three-kingdoms-guanyu-slaying-yanliang",
+			"kind": "image",
+			"path": "image/game-screenshot-three-kingdoms-guanyu-slaying-yanliang.json"
+		},
+		{
+			"id": "game-screenshot-three-kingdoms-lyubu-yuanmen-archery",
+			"kind": "image",
+			"path": "image/game-screenshot-three-kingdoms-lyubu-yuanmen-archery.json"
+		},
+		{
+			"id": "game-screenshot-three-kingdoms-zhaoyun-cradle-escape",
+			"kind": "image",
+			"path": "image/game-screenshot-three-kingdoms-zhaoyun-cradle-escape.json"
+		},
+		{
+			"id": "game-ui-ancient-china-open-world-mmo-hud",
+			"kind": "image",
+			"path": "image/game-ui-ancient-china-open-world-mmo-hud.json"
+		},
+		{
+			"id": "hollywood-haute-couture-fantasy-video-prompt",
+			"kind": "video",
+			"path": "video/hollywood-haute-couture-fantasy-video-prompt.json"
+		},
+		{
+			"id": "hunched-character-animation",
+			"kind": "video",
+			"path": "video/hunched-character-animation.json"
+		},
+		{
+			"id": "hyperframes-app-showcase-three-phones",
+			"kind": "video",
+			"path": "video/hyperframes-app-showcase-three-phones.json"
+		},
+		{
+			"id": "hyperframes-brand-sizzle-reel",
+			"kind": "video",
+			"path": "video/hyperframes-brand-sizzle-reel.json"
+		},
+		{
+			"id": "hyperframes-data-bar-chart-race",
+			"kind": "video",
+			"path": "video/hyperframes-data-bar-chart-race.json"
+		},
+		{
+			"id": "hyperframes-flight-map-route",
+			"kind": "video",
+			"path": "video/hyperframes-flight-map-route.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-iphone-device",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-iphone-device.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-liquid-background",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-liquid-background.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-liquid-glass",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-liquid-glass.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-magnetic",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-magnetic.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-portal-reveal",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-portal-reveal.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-shatter",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-shatter.json"
+		},
+		{
+			"id": "hyperframes-html-in-canvas-text-cursor",
+			"kind": "video",
+			"path": "video/hyperframes-html-in-canvas-text-cursor.json"
+		},
+		{
+			"id": "hyperframes-logo-outro-cinematic",
+			"kind": "video",
+			"path": "video/hyperframes-logo-outro-cinematic.json"
+		},
+		{
+			"id": "hyperframes-money-counter-hype",
+			"kind": "video",
+			"path": "video/hyperframes-money-counter-hype.json"
+		},
+		{
+			"id": "hyperframes-product-reveal-minimal",
+			"kind": "video",
+			"path": "video/hyperframes-product-reveal-minimal.json"
+		},
+		{
+			"id": "hyperframes-saas-product-promo-30s",
+			"kind": "video",
+			"path": "video/hyperframes-saas-product-promo-30s.json"
+		},
+		{
+			"id": "hyperframes-social-overlay-stack",
+			"kind": "video",
+			"path": "video/hyperframes-social-overlay-stack.json"
+		},
+		{
+			"id": "hyperframes-tiktok-karaoke-talking-head",
+			"kind": "video",
+			"path": "video/hyperframes-tiktok-karaoke-talking-head.json"
+		},
+		{
+			"id": "hyperframes-website-to-video-promo",
+			"kind": "video",
+			"path": "video/hyperframes-website-to-video-promo.json"
+		},
+		{
+			"id": "illustrated-city-food-map",
+			"kind": "image",
+			"path": "image/illustrated-city-food-map.json"
+		},
+		{
+			"id": "illustration-crayon-kid-drawing-rework",
+			"kind": "image",
+			"path": "image/illustration-crayon-kid-drawing-rework.json"
+		},
+		{
+			"id": "infographic-otaku-dance-choreography-breakdown-gokurakujodo-16-panels",
+			"kind": "image",
+			"path": "image/infographic-otaku-dance-choreography-breakdown-gokurakujodo-16-panels.json"
+		},
+		{
+			"id": "live-action-anime-adaptation-water-vs-thunder-breathing-duel",
+			"kind": "video",
+			"path": "video/live-action-anime-adaptation-water-vs-thunder-breathing-duel.json"
+		},
+		{
+			"id": "luxury-supercar-cinematic-narrative",
+			"kind": "video",
+			"path": "video/luxury-supercar-cinematic-narrative.json"
+		},
+		{
+			"id": "magical-academy-storyboard-sequence",
+			"kind": "video",
+			"path": "video/magical-academy-storyboard-sequence.json"
+		},
+		{
+			"id": "modern-rural-aesthetics-healing-short-film-video-prompt",
+			"kind": "video",
+			"path": "video/modern-rural-aesthetics-healing-short-film-video-prompt.json"
+		},
+		{
+			"id": "momotaro-explainer-slide-in-hybrid-style",
+			"kind": "image",
+			"path": "image/momotaro-explainer-slide-in-hybrid-style.json"
+		},
+		{
+			"id": "nightclub-flyer-atmospheric-animation",
+			"kind": "video",
+			"path": "video/nightclub-flyer-atmospheric-animation.json"
+		},
+		{
+			"id": "notion-team-dashboard-live-artifact",
+			"kind": "image",
+			"path": "image/notion-team-dashboard-live-artifact.json"
+		},
+		{
+			"id": "profile-avatar-anime-girl-to-cinematic-photo",
+			"kind": "image",
+			"path": "image/profile-avatar-anime-girl-to-cinematic-photo.json"
+		},
+		{
+			"id": "profile-avatar-casual-fashion-grid-photoshoot",
+			"kind": "image",
+			"path": "image/profile-avatar-casual-fashion-grid-photoshoot.json"
+		},
+		{
+			"id": "profile-avatar-cinematic-south-asian-male-portrait-with-vultures",
+			"kind": "image",
+			"path": "image/profile-avatar-cinematic-south-asian-male-portrait-with-vultures.json"
+		},
+		{
+			"id": "profile-avatar-cyberpunk-anime-portrait-with-neon-face-text",
+			"kind": "image",
+			"path": "image/profile-avatar-cyberpunk-anime-portrait-with-neon-face-text.json"
+		},
+		{
+			"id": "profile-avatar-elegant-fantasy-girl-in-violet-garden",
+			"kind": "image",
+			"path": "image/profile-avatar-elegant-fantasy-girl-in-violet-garden.json"
+		},
+		{
+			"id": "profile-avatar-ethereal-blue-haired-fantasy-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-ethereal-blue-haired-fantasy-portrait.json"
+		},
+		{
+			"id": "profile-avatar-glamorous-woman-in-black-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-glamorous-woman-in-black-portrait.json"
+		},
+		{
+			"id": "profile-avatar-hyper-realistic-selfie-texture-prompts",
+			"kind": "image",
+			"path": "image/profile-avatar-hyper-realistic-selfie-texture-prompts.json"
+		},
+		{
+			"id": "profile-avatar-lavender-fantasy-mage-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-lavender-fantasy-mage-portrait.json"
+		},
+		{
+			"id": "profile-avatar-monochrome-studio-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-monochrome-studio-portrait.json"
+		},
+		{
+			"id": "profile-avatar-old-photo-restoration-to-dslr-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-old-photo-restoration-to-dslr-portrait.json"
+		},
+		{
+			"id": "profile-avatar-poetic-woman-in-garden-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-poetic-woman-in-garden-portrait.json"
+		},
+		{
+			"id": "profile-avatar-professional-identity-portrait-wallpaper",
+			"kind": "image",
+			"path": "image/profile-avatar-professional-identity-portrait-wallpaper.json"
+		},
+		{
+			"id": "profile-avatar-realistically-imperfect-ai-selfie",
+			"kind": "image",
+			"path": "image/profile-avatar-realistically-imperfect-ai-selfie.json"
+		},
+		{
+			"id": "profile-avatar-signed-marker-portrait-on-shikishi",
+			"kind": "image",
+			"path": "image/profile-avatar-signed-marker-portrait-on-shikishi.json"
+		},
+		{
+			"id": "profile-avatar-snow-rabbit-empress-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-snow-rabbit-empress-portrait.json"
+		},
+		{
+			"id": "profile-avatar-snow-rabbit-mask-hanfu-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-snow-rabbit-mask-hanfu-portrait.json"
+		},
+		{
+			"id": "profile-avatar-snowy-rabbit-hanfu-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-snowy-rabbit-hanfu-portrait.json"
+		},
+		{
+			"id": "profile-avatar-snowy-rabbit-spirit-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-snowy-rabbit-spirit-portrait.json"
+		},
+		{
+			"id": "profile-avatar-song-dynasty-hanfu-portrait",
+			"kind": "image",
+			"path": "image/profile-avatar-song-dynasty-hanfu-portrait.json"
+		},
+		{
+			"id": "retro-hk-wuxia-film-aesthetic",
+			"kind": "video",
+			"path": "video/retro-hk-wuxia-film-aesthetic.json"
+		},
+		{
+			"id": "seedance-2-0-15-second-cinematic-japanese-romance-short-film",
+			"kind": "video",
+			"path": "video/seedance-2-0-15-second-cinematic-japanese-romance-short-film.json"
+		},
+		{
+			"id": "seedance-2-0-80-year-old-rapper-mv",
+			"kind": "video",
+			"path": "video/seedance-2-0-80-year-old-rapper-mv.json"
+		},
+		{
+			"id": "sequence-and-movement-instruction-for-martial-arts-video",
+			"kind": "video",
+			"path": "video/sequence-and-movement-instruction-for-martial-arts-video.json"
+		},
+		{
+			"id": "social-media-post-anime-pokemon-shop-outfit-teaser-poster",
+			"kind": "image",
+			"path": "image/social-media-post-anime-pokemon-shop-outfit-teaser-poster.json"
+		},
+		{
+			"id": "social-media-post-cinematic-elevator-scene",
+			"kind": "image",
+			"path": "image/social-media-post-cinematic-elevator-scene.json"
+		},
+		{
+			"id": "social-media-post-confused-elf-girl-at-pastel-desk",
+			"kind": "image",
+			"path": "image/social-media-post-confused-elf-girl-at-pastel-desk.json"
+		},
+		{
+			"id": "social-media-post-editorial-fashion-photography",
+			"kind": "image",
+			"path": "image/social-media-post-editorial-fashion-photography.json"
+		},
+		{
+			"id": "social-media-post-fashion-editorial-collage",
+			"kind": "image",
+			"path": "image/social-media-post-fashion-editorial-collage.json"
+		},
+		{
+			"id": "social-media-post-psg-transfer-announcement-poster",
+			"kind": "image",
+			"path": "image/social-media-post-psg-transfer-announcement-poster.json"
+		},
+		{
+			"id": "social-media-post-sensational-girl-dance-storyboard-8-shots",
+			"kind": "image",
+			"path": "image/social-media-post-sensational-girl-dance-storyboard-8-shots.json"
+		},
+		{
+			"id": "social-media-post-showa-day-retro-culture-magazine-cover",
+			"kind": "image",
+			"path": "image/social-media-post-showa-day-retro-culture-magazine-cover.json"
+		},
+		{
+			"id": "social-media-post-social-media-fashion-outfit-generation",
+			"kind": "image",
+			"path": "image/social-media-post-social-media-fashion-outfit-generation.json"
+		},
+		{
+			"id": "social-media-post-travel-snapshot-collage-prompt",
+			"kind": "image",
+			"path": "image/social-media-post-travel-snapshot-collage-prompt.json"
+		},
+		{
+			"id": "social-media-post-vintage-sign-painter-sketch",
+			"kind": "image",
+			"path": "image/social-media-post-vintage-sign-painter-sketch.json"
+		},
+		{
+			"id": "soul-switching-mirror-magic-sequence",
+			"kind": "video",
+			"path": "video/soul-switching-mirror-magic-sequence.json"
+		},
+		{
+			"id": "toaster-rocket-jumpscare",
+			"kind": "video",
+			"path": "video/toaster-rocket-jumpscare.json"
+		},
+		{
+			"id": "traditional-dance-performance",
+			"kind": "video",
+			"path": "video/traditional-dance-performance.json"
+		},
+		{
+			"id": "video-seedance-desk-hologram-ar-realdesk",
+			"kind": "video",
+			"path": "video/video-seedance-desk-hologram-ar-realdesk.json"
+		},
+		{
+			"id": "video-seedance-three-kingdoms-guanyu-slaying-yanliang",
+			"kind": "video",
+			"path": "video/video-seedance-three-kingdoms-guanyu-slaying-yanliang.json"
+		},
+		{
+			"id": "video-seedance-three-kingdoms-lyubu-yuanmen-archery",
+			"kind": "video",
+			"path": "video/video-seedance-three-kingdoms-lyubu-yuanmen-archery.json"
+		},
+		{
+			"id": "video-seedance-three-kingdoms-zhaoyun-cradle-escape",
+			"kind": "video",
+			"path": "video/video-seedance-three-kingdoms-zhaoyun-cradle-escape.json"
+		},
+		{
+			"id": "vintage-disney-style-pirate-crocodile-animation",
+			"kind": "video",
+			"path": "video/vintage-disney-style-pirate-crocodile-animation.json"
+		},
+		{
+			"id": "viral-k-pop-dance-choreography",
+			"kind": "video",
+			"path": "video/viral-k-pop-dance-choreography.json"
+		},
+		{
+			"id": "vr-headset-exploded-view-poster",
+			"kind": "image",
+			"path": "image/vr-headset-exploded-view-poster.json"
+		},
+		{
+			"id": "wasteland-factory-chase",
+			"kind": "video",
+			"path": "video/wasteland-factory-chase.json"
+		},
+		{
+			"id": "zelda-style-forbidden-city-game-screenshot",
+			"kind": "image",
+			"path": "image/zelda-style-forbidden-city-game-screenshot.json"
+		}
+	],
+	"craftCore": [
+		"anti-ai-slop",
+		"typography",
+		"color",
+		"animation-discipline",
+		"deck-layout"
+	]
+}

@@ -1,0 +1,12 @@
+:root{
+--shadow-card:0 2px 4px rgba(65,75,54,.05),0 8px 20px rgba(65,75,54,.08);
+--shadow-float:0 4px 10px rgba(65,75,54,.08),0 16px 36px rgba(65,75,54,.14);
+--shadow-press:inset 0 2px 4px rgba(65,75,54,.12);
+--border-card:1.5px solid var(--border-soft);
+--border-control:1.5px solid var(--sand-100);
+--ring-focus:0 0 0 3px rgba(54,201,209,.35);
+--ease-bounce:cubic-bezier(.34,1.56,.64,1); /* @kind other */
+--ease-soft:cubic-bezier(.25,.6,.35,1); /* @kind other */
+--duration-quick:150ms; /* @kind other */
+--duration-normal:250ms; /* @kind other */
+}

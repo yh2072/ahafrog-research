@@ -1,0 +1,24 @@
+{
+	"name": "ahafrog-latex",
+	"version": "0.1.0",
+	"private": true,
+	"description": "LaTeX writing surface: CodeMirror editor, pdf.js preview, publisher templates, AI proposals reviewed hunk by hunk",
+	"scripts": {
+		"build": "node scripts/build.js"
+	},
+	"dependencies": {
+		"@codemirror/autocomplete": "^6.18.0",
+		"@codemirror/commands": "^6.8.0",
+		"@codemirror/language": "^6.11.0",
+		"@codemirror/legacy-modes": "^6.5.0",
+		"@codemirror/search": "^6.5.0",
+		"@codemirror/state": "^6.5.0",
+		"@codemirror/view": "^6.36.0",
+		"@lezer/highlight": "^1.2.0",
+		"diff": "^7.0.0"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0"
+	},
+	"license": "AGPL-3.0"
+}

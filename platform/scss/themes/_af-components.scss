@@ -1,0 +1,431 @@
+// Creative Mode component layer.
+//
+// The reason this file exists: every AI/creative surface had grown its own
+// card, its own button, its own muted-text colour. That is why they looked like
+// unrelated products -- not because the palette differed, but because nothing
+// was shared above the token level. Tokens alone cannot fix that; a card is a
+// *composition* of six declarations, and six declarations get copied wrong.
+//
+// So: tokens say what colour ink is, this file says what a card is. A surface
+// should reach for these classes and add only what is genuinely specific to it.
+//
+// Everything is prefixed `af-`. The bare names from the design spec (.card,
+// .btn, .chip) are far too common to introduce into a codebase this size --
+// Zotero's own chrome, the reader, and several React trees already use them.
+//
+// Loaded from themes/_ahafrog.scss, after the token imports.
+
+// -- Structure ---------------------------------------------------------------
+
+// The card. Paper on the cream desk -- lighter than the page, not darker, which
+// is the inverse of the old theme and the thing that makes the style read as
+// printed rather than as glass.
+.af-card {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border: var(--af-rule);
+	border-radius: var(--af-radius-lg);
+	box-shadow: var(--af-shadow-hard);
+	padding: var(--af-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-3);
+	box-sizing: border-box;
+}
+
+// A quieter card for dense contexts -- same language, less shout. Used where a
+// full hard shadow per item would turn a list into a pile of paper.
+.af-card-flat {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	padding: var(--af-space-3);
+	box-sizing: border-box;
+}
+
+// Rotating accents. Consecutive cards cycle through these rather than all
+// wearing the primary -- that rotation is half of what makes the style read as
+// a poster. Each sets the ink that is legible on it, so a caller never has to
+// remember that yellow takes black and green takes cream.
+.af-acc-green {
+	background: var(--af-acc-green);
+	color: var(--af-acc-green-ink);
+}
+
+.af-acc-pink {
+	background: var(--af-acc-pink);
+	color: var(--af-acc-pink-ink);
+}
+
+.af-acc-orange {
+	background: var(--af-acc-orange);
+	color: var(--af-acc-orange-ink);
+}
+
+.af-acc-yellow {
+	background: var(--af-acc-yellow);
+	color: var(--af-acc-yellow-ink);
+}
+
+// The brand names for the old four; same rules, so either spelling works
+.af-acc-matcha {
+	background: var(--af-acc-green);
+	color: var(--af-acc-green-ink);
+}
+
+.af-acc-tangerine {
+	background: var(--af-acc-orange);
+	color: var(--af-acc-orange-ink);
+}
+
+.af-acc-butter {
+	background: var(--af-acc-yellow);
+	color: var(--af-acc-yellow-ink);
+}
+
+.af-acc-sky {
+	background: var(--af-acc-sky);
+	color: var(--af-acc-sky-ink);
+}
+
+.af-acc-lavender {
+	background: var(--af-acc-lavender);
+	color: var(--af-acc-lavender-ink);
+}
+
+// Secondary text inside an accent card cannot use --af-ink-soft: that token is
+// tuned for the page and flips light in dark mode, where it would vanish on a
+// pastel. Every pastel takes the same deep ink, so fade that instead -- correct
+// in both themes and on all six hues.
+.af-acc-green,
+.af-acc-orange,
+.af-acc-pink,
+.af-acc-yellow,
+.af-acc-matcha,
+.af-acc-tangerine,
+.af-acc-butter,
+.af-acc-sky,
+.af-acc-lavender {
+	.af-muted,
+	.af-faint {
+		color: rgba(19, 32, 46, .72);
+	}
+}
+
+// -- Type --------------------------------------------------------------------
+
+// The region label. A tinted tag rather than a heading: it names a region, it
+// is not part of the reading order. Sky tint + Sky ink, legible in both themes.
+.af-kicker {
+	display: inline-block;
+	background: var(--af-accent-soft);
+	color: var(--af-accent-text);
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: 11px;
+	letter-spacing: var(--af-tracking-kicker);
+	text-transform: uppercase;
+	padding: 3px 9px;
+	border-radius: var(--af-radius-sm);
+}
+
+.af-section-title {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: var(--af-fs);
+	color: inherit;
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+	margin: 0;
+}
+
+.af-hero {
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: var(--af-fs-lg);
+	line-height: 1.05;
+	margin: 0;
+}
+
+.af-muted {
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+}
+
+.af-faint {
+	color: var(--af-ink-faint);
+	font-size: var(--af-fs-sm);
+}
+
+// -- Controls ----------------------------------------------------------------
+
+// Press, don't lift. The button carries a hard offset shadow and on :active
+// moves *into* it -- the paper metaphor. Scaling or dimming would read as a
+// web button; this reads as something physically pushed.
+// `[hidden]` is a UA-stylesheet rule, so ANY author `display` beats it. Every
+// component here sets display, which means hidden="hidden" stopped working the
+// moment an element adopted one of these classes -- the home screen's migrate
+// button sat there fully visible while its own code believed it was hidden.
+.af-btn[hidden],
+.af-chip[hidden],
+.af-card[hidden],
+.af-card-flat[hidden],
+.af-kicker[hidden],
+.af-row[hidden],
+.af-stack[hidden] {
+	display: none !important;
+}
+
+.af-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--af-space-2);
+	min-height: 32px;
+	padding: 0 18px;
+	border-radius: var(--af-radius-md);
+	font-family: var(--af-font-display);
+	font-weight: var(--af-weight-display);
+	font-size: var(--af-fs-sm);
+	color: var(--af-accent-ink);
+	background: var(--af-accent);
+	// Transparent, not absent: keeps the primary the same box size as the
+	// ghost and bare variants, which do draw a hairline.
+	border: var(--af-line-width) solid transparent;
+	box-shadow: var(--af-shadow-hard);
+	box-sizing: border-box;
+	cursor: pointer;
+	transition: transform var(--af-duration-quick) var(--af-ease-soft),
+		box-shadow var(--af-duration-quick) var(--af-ease-soft);
+
+	&:hover:not(:disabled) {
+		background: var(--af-accent-hover);
+	}
+
+	&:active:not(:disabled) {
+		transform: translate(var(--af-press-offset), var(--af-press-offset));
+		box-shadow: var(--af-shadow-hard-press);
+	}
+
+	// Disabled loses the shadow entirely: a control that still looks raised but
+	// does not press is the most confusing state this style can produce.
+	&:disabled {
+		background: var(--af-surface-sunken);
+		color: var(--af-ink-faint);
+		box-shadow: none;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.af-btn-ghost {
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border-color: var(--af-line);
+
+	&:hover:not(:disabled) {
+		background: var(--af-surface-sunken);
+	}
+}
+
+.af-btn-block {
+	width: 100%;
+}
+
+// Small, quiet action that still belongs to the system -- an icon button in a
+// toolbar, a per-row control. Keeps the border, drops the shadow.
+.af-btn-bare {
+	background: transparent;
+	color: var(--af-ink);
+	border: var(--af-rule-thin);
+	box-shadow: none;
+	min-height: 24px;
+	padding: 0 10px;
+
+	&:hover:not(:disabled) {
+		background: var(--af-surface-sunken);
+	}
+
+	&:active:not(:disabled) {
+		transform: none;
+		box-shadow: none;
+	}
+}
+
+.af-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--af-space-1);
+	padding: 4px 12px;
+	border-radius: var(--af-radius-pill);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	border: var(--af-rule-thin);
+	font-size: var(--af-fs-sm);
+	font-weight: var(--af-weight-strong);
+	box-sizing: border-box;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--af-surface-sunken);
+	}
+
+	&.af-on {
+		background: var(--af-accent);
+		color: var(--af-acc-green-ink);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.af-input,
+.af-textarea {
+	font: inherit;
+	font-size: var(--af-fs-sm);
+	color: var(--af-ink);
+	background: var(--af-surface-raised);
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	padding: 7px 10px;
+	box-sizing: border-box;
+
+	&:focus-visible,
+	&:focus {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+}
+
+.af-textarea {
+	resize: none;
+}
+
+// -- Arrangement -------------------------------------------------------------
+
+.af-divider {
+	height: var(--af-line-width);
+	background: var(--af-line);
+	border: none;
+	margin: var(--af-space-3) 0;
+}
+
+.af-empty {
+	text-align: center;
+	color: var(--af-ink-soft);
+	font-size: var(--af-fs-sm);
+	font-weight: var(--af-weight-strong);
+	padding: var(--af-space-5) var(--af-space-3);
+}
+
+.af-row {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+}
+
+.af-between {
+	justify-content: space-between;
+}
+
+.af-wrap {
+	flex-wrap: wrap;
+}
+
+.af-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-3);
+}
+
+// -- Neurodiversity ----------------------------------------------------------
+//
+// The token layer already retunes colour and shadow for .low-stim; this is the
+// part that cannot be expressed as a token, because it is about motion rather
+// than value.
+.reduce-motion,
+.low-stim {
+	.af-btn,
+	.af-chip {
+		transition: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.af-btn,
+	.af-chip {
+		transition: none;
+	}
+}
+
+// -- Theme-colour swatches (Settings -> General -> Appearance) ----------------
+//
+// Each swatch paints the hue it selects, literally -- these are the one place
+// that must show a colour other than the current accent.
+#af-accent-swatches {
+	display: flex;
+	gap: var(--af-space-2);
+	align-items: center;
+}
+
+.af-swatch {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	min-height: 0;
+	padding: 0;
+	border-radius: var(--af-radius-pill);
+	border: 1px solid var(--af-line-strong);
+	box-shadow: none;
+	cursor: pointer;
+	position: relative;
+	box-sizing: border-box;
+
+	&:hover:not(:disabled) {
+		transform: none;
+		border-color: var(--af-ink-soft);
+	}
+
+	&.af-on {
+		box-shadow: 0 0 0 2px var(--af-surface), 0 0 0 4px var(--af-ink);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	#af-accent-swatches &[data-accent="sky"] { background: var(--af-sky); }
+	#af-accent-swatches &[data-accent="butter"] { background: var(--af-butter); }
+	#af-accent-swatches &[data-accent="pink"] { background: var(--af-pink); }
+	#af-accent-swatches &[data-accent="lavender"] { background: var(--af-lavender); }
+	#af-accent-swatches &[data-accent="matcha"] { background: var(--af-matcha); }
+	#af-accent-swatches &[data-accent="tangerine"] { background: var(--af-tangerine); }
+}
+
+// The custom swatch is a rainbow ring around a native colour well; the input
+// fills the circle invisibly so a click anywhere on it opens the picker.
+#af-accent-swatches .af-swatch-custom {
+	display: inline-block;
+	background: conic-gradient(#7fb9e6, #d6beea, #f98ba9, #ff8f45, #f4d77a, #b7c96a, #7fb9e6);
+	overflow: hidden;
+
+	input[type="color"] {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: pointer;
+		border: 0;
+		padding: 0;
+	}
+}

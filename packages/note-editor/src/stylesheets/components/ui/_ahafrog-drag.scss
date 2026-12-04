@@ -1,0 +1,87 @@
+// Track 1 · T1-13 -- 拖拽手柄的 AFFiNE 手感。
+//
+// 定位仍然由 _core.scss 里那套 --drag-handle-*-inline-offset 变量负责（那部分
+// 处理了 RTL 与居中排版，没必要重做）。这里只换外观：把写死颜色的背景图 SVG
+// 换成真实圆点，再补上 AFFiNE 的悬停底色与目标块高亮。
+
+.drag-handle {
+	background-image: none;
+	display: none;   // 由 JS 切成 block
+	align-items: center;
+	justify-content: center;
+	// AFFiNE DRAG_HANDLE_CONTAINER_WIDTH ≈ 16；加大可点区域
+	width: 16px;
+	min-height: 24px;
+	padding: 4px 0;
+	box-sizing: border-box;
+	border-radius: var(--af-radius-sm);
+	opacity: .85;
+	transition: opacity var(--af-duration-quick) var(--af-ease-soft),
+	            background-color var(--af-duration-quick) var(--af-ease-soft);
+
+	&:hover {
+		opacity: 1;
+		background-color: var(--af-hover);
+		cursor: grab;
+	}
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.drag-handle-grabber {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: center;
+	justify-content: center;
+	gap: 2px;
+	width: 14px;
+	height: 26px;
+	padding: 5px 2px;
+	box-sizing: border-box;
+	pointer-events: none;   // 事件交给 .drag-handle，圆点不该自己吃掉
+
+	span {
+		width: 4px;
+		height: 4px;
+		flex: 0 0 4px;
+		border-radius: 50%;
+		background-color: var(--af-ink-faint);
+	}
+}
+
+.drag-handle:hover .drag-handle-grabber span {
+	background-color: var(--af-ink-soft);
+}
+
+// 悬停手柄时点亮目标块。位置与尺寸由 JS 按块的实际矩形写入。
+.drag-hover-rect {
+	display: none;
+	position: absolute;
+	z-index: 1;
+	border-radius: var(--af-radius-sm);
+	background: var(--af-hover);
+	pointer-events: none;
+	// 从零展开而不是直接出现 -- 视线能跟上是哪一块被选中了
+	animation: af-drag-rect-in var(--af-duration-quick) var(--af-ease-soft);
+}
+
+@keyframes af-drag-rect-in {
+	from {
+		opacity: 0;
+		transform: scale(.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media print {
+	.drag-handle,
+	.drag-hover-rect {
+		display: none !important;
+	}
+}

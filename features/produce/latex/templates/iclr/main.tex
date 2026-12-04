@@ -1,0 +1,98 @@
+%% ICLR. iclr<year>_conference.sty is the conference's own file and the
+%% ICLR/Master-Template repository carries no licence, so it is not shipped
+%% with this app: the gallery downloads the newest one from that repository
+%% into this folder, or copies in the one you already have, and points the
+%% \usepackage below at it.
+%% Author instructions: https://github.com/ICLR/Master-Template
+\documentclass{article}
+
+%% Authors are hidden until \iclrfinalcopy below is uncommented. A
+%% non-anonymous submission is rejected without review.
+\usepackage{iclr2027_conference,times}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+%\iclrfinalcopy % Uncomment for the camera-ready copy, but NOT for submission
+
+\title{A Title That Says What You Found}
+
+\author{First Author\thanks{Where to reach the author -- not for funding,
+		which goes at the end of the paper.} \\
+	Department of Computer Science \\
+	Example University \\
+	\texttt{first.author@example.org} \\
+	\And
+	Second Author \\
+	Institute of Example Studies \\
+	\texttt{second.author@example.org}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+	One paragraph: the question, what you did, what you found, and why it
+	matters. Keep it under 250 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\citep{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+Use \citet{lamport1994latex} when the authors are the subject of the sentence.
+
+\section{Method}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Experiments}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next.
+
+\subsubsection*{Acknowledgments}
+Who helped, and who paid for it. Leave this out of the submitted version.
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{refs,sample}
+
+\appendix
+\section{Appendix}
+Anything that does not fit in the page limit.
+
+\end{document}

@@ -1,0 +1,83 @@
+// ahafrog 风格的菜单：插入菜单与斜杠菜单共用同一套外观，
+// 因为它们是同一份清单的两个入口，长得不一样反而会让人以为是两个东西。
+
+.af-menu {
+	display: flex;
+	flex-direction: column;
+	min-width: 220px;
+	max-height: 320px;
+	overflow-y: auto;
+	// 抵消宿主弹层自带的 5px 内边距，让圆角贴合
+	margin: -5px;
+	padding: var(--af-space-1);
+	font-family: var(--af-font-display);
+}
+
+.af-menu-item {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	text-align: start;
+	white-space: nowrap;
+	padding: 7px var(--af-space-3);
+	border: 0;
+	border-radius: var(--af-radius-sm);
+	background: transparent;
+	color: var(--af-ink);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+	transition: background-color var(--af-duration-quick) var(--af-ease-soft),
+	            color var(--af-duration-quick) var(--af-ease-soft);
+
+	&:hover,
+	&.selected {
+		background-color: var(--af-surface-accent);
+		color: var(--af-ink);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: var(--af-focus-ring);
+	}
+
+	&:active {
+		box-shadow: var(--af-shadow-press);
+	}
+}
+
+.af-menu-hint {
+	padding: var(--af-space-2) var(--af-space-3) var(--af-space-1);
+	margin-top: var(--af-space-1);
+	border-top: 1px solid var(--af-border);
+	color: var(--af-ink-faint);
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+// 斜杠分组标题 -- 抄自 BlockSuite .slash-menu-group-name，落在 --af-* 上
+.af-menu-group-name {
+	box-sizing: border-box;
+	padding: 4px var(--af-space-3) 2px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-align: start;
+	color: var(--af-ink-faint);
+	user-select: none;
+}
+
+.af-menu-group + .af-menu-group {
+	margin-top: var(--af-space-1);
+}
+
+// 插入菜单的弹层在既有样式里是 display:flex（为三个并排图标设计的）。
+// 这里改回块级，交由内部的 .af-menu 排版。
+.insert-dropdown .popup {
+	display: block;
+	padding: 5px;
+	border-radius: var(--af-radius-md);
+	border: 1.5px solid var(--af-border);
+	background: var(--af-surface-raised);
+	box-shadow: var(--af-shadow-float);
+}

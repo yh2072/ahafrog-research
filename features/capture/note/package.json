@@ -1,0 +1,14 @@
+{
+	"name": "ahafrog-note",
+	"version": "0.1.0",
+	"private": true,
+	"description": "ahafrog-note host (block editor Page + YDoc attachment)",
+	"scripts": {
+		"build": "node scripts/build.js",
+		"test": "node --test --experimental-strip-types \"test/**/*.test.mjs\""
+	},
+	"devDependencies": {
+		"linkedom": "^0.18.5"
+	},
+	"license": "AGPL-3.0"
+}

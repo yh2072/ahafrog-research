@@ -1,0 +1,73 @@
+%% IEEE journal / transactions article (IEEEtran class, from TeX Live).
+%% Official templates: https://www.ieee.org/conferences/publishing/templates.html
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{A Title That Says What You Found}
+
+\author{First~Author,~\IEEEmembership{Member,~IEEE,}
+	and~Second~Author
+	\thanks{F. Author is with the Department of Example Engineering, Example
+		University, City, Country (e-mail: first.author@example.org).}
+	\thanks{S. Author is with the Institute of Example Studies.}}
+
+\markboth{Journal Name,~Vol.~XX, No.~X, Month~Year}%
+{Author \MakeLowercase{\textit{et al.}}: A Title That Says What You Found}
+
+\maketitle
+
+\begin{abstract}
+One paragraph: the problem, the approach, the result, and why it matters.
+\end{abstract}
+
+\begin{IEEEkeywords}
+first keyword, second keyword, third keyword
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{S}{tart} from what is known and what is missing
+\cite{knuth1984texbook}. Your project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+Fig.~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\caption{Descriptive statistics}
+	\label{tab:example}
+	\centering
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Conclusion}
+What the result means and what comes next \cite{lamport1994latex}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs,sample}
+
+\end{document}

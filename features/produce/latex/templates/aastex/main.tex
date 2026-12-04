@@ -1,0 +1,68 @@
+%% AAS journals: ApJ, AJ, ApJL, ApJS, PSJ (AASTeX 6.31, from TeX Live).
+%% Author guide: https://journals.aas.org/aastexguide/
+\documentclass[twocolumn]{aastex631}
+
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{A Title That Says What You Found}
+
+\author{First Author}
+\affiliation{Department of Astronomy, Example University, City, Country}
+\email{first.author@example.org}
+
+\author{Second Author}
+\affiliation{Institute of Example Studies, City, Country}
+
+\begin{abstract}
+One paragraph: the problem, the approach, the result, and why it matters.
+\end{abstract}
+
+\keywords{first keyword --- second keyword --- third keyword}
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing \citep{knuth1984texbook}. Your
+project's references are in \texttt{refs.bib}.
+
+\section{Method}
+\label{sec:method}
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\centering
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+What the result means and what comes next \citep{lamport1994latex}.
+
+\bibliography{refs,sample}{}
+\bibliographystyle{aasjournal}
+
+\end{document}

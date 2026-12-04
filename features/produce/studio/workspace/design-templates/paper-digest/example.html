@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hippocampal ripples and predicted uncertainty — research digest</title>
+  <style>
+    :root {
+      --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
+      --accent: #c96442; --surface: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.65 Georgia, 'Iowan Old Style', serif; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 56px 28px 96px; }
+    nav.top { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 56px; }
+    nav.top a { color: inherit; text-decoration: none; }
+    .eyebrow { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+    h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 20px; }
+    .byline { font-family: -apple-system, system-ui, sans-serif; font-size: 14px; color: var(--muted); margin: 0 0 40px; display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); opacity: 0.18; }
+    .lede { font-size: 22px; line-height: 1.5; color: var(--fg); margin: 0 0 40px; font-style: italic; }
+    .hero-figure { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--accent), #6b6964); border-radius: 8px; margin-bottom: 48px; opacity: 0.85; }
+    p { margin: 24px 0; }
+    p:first-of-type::first-letter { float: left; font-size: 64px; line-height: 0.9; padding: 6px 10px 0 0; font-weight: 600; color: var(--accent); }
+    h2 { font-size: 28px; letter-spacing: -0.01em; margin: 56px 0 12px; line-height: 1.2; }
+    blockquote { margin: 40px 0; padding: 0 32px; font-size: 24px; line-height: 1.4; color: var(--fg); border-left: 3px solid var(--accent); font-style: italic; }
+    code { font-family: ui-monospace, monospace; background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 14px/1.55 ui-monospace, monospace; }
+    figure.numbers { font-family: -apple-system, system-ui, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px -24px; padding: 28px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    figure.numbers .stat .value { font-family: Georgia, serif; font-size: 38px; letter-spacing: -0.01em; line-height: 1; }
+    figure.numbers .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+    .endnote { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .endnote a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <article class="wrap" data-od-id="article">
+    <nav class="top"><a href="#">← Lab research digest</a></nav>
+    <div class="eyebrow">Paper digest · Nature Neuroscience 2026</div>
+    <h1>Human hippocampal ripples tune cortical responses based on predicted uncertainty</h1>
+    <div class="byline">
+      <div class="avatar"></div>
+      <span>Digest by Ningfei Li · Frank et al. · 12 min read</span>
+    </div>
+    <p class="lede">Direct human hippocampal and visual-cortex recordings show that prestimulus ripples increase after unpredictable stimulus streams—and suppress uncertainty-linked gamma while shaping poststimulus prediction-error responses to surprising inputs.</p>
+    <div class="hero-figure" data-od-id="hero-figure"></div>
+
+    <p>The paper asks a predictive-coding question with unusually direct neural access: when a visual stream becomes unpredictable, does the hippocampus signal higher expected information gain before each new stimulus—and does that signal re-weight cortical processing?</p>
+
+    <p>Frank et al. recorded intracranial local field potentials from epilepsy patients performing a visuomotor selection task on colored shapes. There was no explicit episodic-memory demand. Uncertainty was manipulated by stimulus predictability in the stream.</p>
+
+    <h2>What they found</h2>
+    <p>After exposure to unpredictable streams, hippocampal ripple activity increased in frequency and duration before stimulus onset. Those prestimulus ripples suppressed visual-cortex gamma changes associated with uncertainty and modulated poststimulus prediction-error gamma in higher-level visual cortex when stimuli were surprising.</p>
+
+    <p>The authors frame ripples as a candidate mechanism for precision-weighted prediction errors—linking hippocampal–neocortical coordination to perceptual synthesis and subsequent encoding, not only navigation or explicit recall.</p>
+
+    <blockquote>"Ripples may mediate the requisite precision weighting of prediction errors before sensory evidence arrives."</blockquote>
+
+    <p>That framing matters for labs studying memory without classic recall tasks: the hippocampus may still be estimating predictability of incoming input.</p>
+
+    <h2>Methods snapshot</h2>
+    <p>Key design elements worth carrying into journal club:</p>
+
+    <figure class="numbers">
+      <div class="stat"><div class="value">iEEG</div><div class="label">Hippocampus + visual stream</div></div>
+      <div class="stat"><div class="value">Ripples</div><div class="label">Prestimulus rate &amp; duration</div></div>
+      <div class="stat"><div class="value">Gamma</div><div class="label">Uncertainty &amp; prediction error</div></div>
+    </figure>
+
+    <p>Participants viewed sequences of colored shapes and selected among four options given a target. Predictability of the stream was the main contextual manipulation. Analyses tied prestimulus ripple metrics to prestimulus and poststimulus gamma-band signatures in occipital cortex and fusiform gyrus.</p>
+
+    <h2>What we'd probe next</h2>
+    <p>Three open threads for our group: Can ripple rate be treated as a precision proxy in tasks without memory instructions? Do similar dynamics appear in scalp EEG at reduced spatial resolution? How do these findings intersect with closed-loop neuromodulation targets in attention-set-shifting work?</p>
+
+    <div class="endnote">Source: Frank, D. et al. Human hippocampal ripples tune cortical responses based on predicted uncertainty. <em>Nat. Neurosci.</em> (2026). <a href="#">Lab copy →</a></div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,81 @@
+%% AMS article (amsart, from TeX Live): mathematics journals of the
+%% American Mathematical Society. Author handbook:
+%% https://www.ams.org/arc/journals/j-mathauthors.html
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Short Title]{A Title That Says What You Proved}
+
+\author{First Author}
+\address{Department of Mathematics, Example University, City, Country}
+\email{first.author@example.org}
+
+\author{Second Author}
+\address{Institute of Example Studies, City, Country}
+\email{second.author@example.org}
+
+\subjclass[2020]{Primary 00A00; Secondary 11B11}
+\keywords{first keyword, second keyword, third keyword}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+	One paragraph: the problem, the main theorem, and what it gives you.
+	State the result here, do not only promise it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+What is known, what is open, and what this paper adds \cite{knuth1984texbook}.
+Your project's references are in \texttt{refs.bib}.
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+\begin{definition}
+	\label{def:main}
+	Fix the notation the rest of the paper uses.
+\end{definition}
+
+\section{The main result}
+\label{sec:main}
+
+\begin{theorem}
+	\label{thm:main}
+	Let $f\colon X \to Y$ be continuous. Then
+	\begin{equation}
+		\int_X f \, d\mu \leq \lVert f \rVert_\infty \mu(X).
+		\label{eq:bound}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	The argument, step by step. Finish with what was to be shown.
+\end{proof}
+
+\begin{remark}
+	Where the hypotheses are needed, and what fails without them
+	\cite{lamport1994latex}.
+\end{remark}
+
+\bibliographystyle{amsplain}
+\bibliography{refs,sample}
+
+\end{document}

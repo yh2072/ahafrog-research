@@ -1,0 +1,46 @@
+{
+	"name": "ahafrog-office",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Documents, spreadsheets and slides inside a project (Univer host)",
+	"scripts": {
+		"build": "node scripts/build.js"
+	},
+	"dependencies": {
+		"@univerjs/core": "1.2.0",
+		"@univerjs/design": "1.2.0",
+		"@univerjs/docs": "1.2.0",
+		"@univerjs/docs-ui": "1.2.0",
+		"@univerjs/drawing": "1.2.0",
+		"@univerjs/engine-formula": "1.2.0",
+		"@univerjs/engine-render": "1.2.0",
+		"@univerjs/preset-docs-core": "1.2.0",
+		"@univerjs/preset-docs-drawing": "1.2.0",
+		"@univerjs/preset-docs-hyper-link": "1.2.0",
+		"@univerjs/preset-docs-thread-comment": "1.2.0",
+		"@univerjs/preset-sheets-conditional-formatting": "1.2.0",
+		"@univerjs/preset-sheets-core": "1.2.0",
+		"@univerjs/preset-sheets-data-validation": "1.2.0",
+		"@univerjs/preset-sheets-drawing": "1.2.0",
+		"@univerjs/preset-sheets-filter": "1.2.0",
+		"@univerjs/preset-sheets-find-replace": "1.2.0",
+		"@univerjs/preset-sheets-hyper-link": "1.2.0",
+		"@univerjs/preset-sheets-note": "1.2.0",
+		"@univerjs/preset-sheets-sort": "1.2.0",
+		"@univerjs/preset-sheets-table": "1.2.0",
+		"@univerjs/preset-sheets-thread-comment": "1.2.0",
+		"@univerjs/presets": "1.2.0",
+		"@univerjs/slides": "1.2.0",
+		"@univerjs/slides-ui": "1.2.0",
+		"@univerjs/ui": "1.2.0",
+		"docx": "9.15.0",
+		"exceljs": "4.4.0",
+		"jszip": "^3.10.1",
+		"mammoth": "1.13.0",
+		"pptxgenjs": "4.0.1"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.0"
+	},
+	"license": "AGPL-3.0"
+}

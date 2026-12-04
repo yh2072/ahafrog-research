@@ -1,0 +1,101 @@
+%% Oxford University Press journals (oup-authoring-template, from TeX Live):
+%% Bioinformatics, NAR, Briefings, and the rest of the OUP list.
+%% Author guide: https://academic.oup.com/journals/pages/authors
+\documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-template}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\begin{document}
+
+\journaltitle{Journal Title Here}
+\DOI{DOI HERE}
+\copyrightyear{2026}
+\pubyear{2026}
+\access{Advance Access Publication Date: Day Month Year}
+\appnotes{Paper}
+
+\firstpage{1}
+
+\title[Short Title]{A Title That Says What You Found}
+
+\author[1,$\ast$]{First Author}
+\author[2]{Second Author}
+
+\authormark{Author et al.}
+
+\address[1]{\orgdiv{Department of Psychology}, \orgname{Example University},
+	\orgaddress{\street{1 Example Street}, \postcode{00000}, \state{City},
+	\country{Country}}}
+\address[2]{\orgdiv{Institute of Example Studies},
+	\orgname{Example Institute}, \orgaddress{\postcode{00000},
+	\state{City}, \country{Country}}}
+
+\corresp[$\ast$]{Corresponding author. \href{mailto:first.author@example.org}{first.author@example.org}}
+
+%% \received{day}{month as a number}{year} -- the class spells the month
+\received{15}{1}{2026}
+\revised{10}{3}{2026}
+\accepted{2}{4}{2026}
+
+\abstract{One paragraph: the question, what you did, what you found, and why
+it matters. Keep it under 250 words.}
+
+\keywords{first keyword, second keyword, third keyword}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+Start from what is known and what is missing. Cite as you write
+\cite{knuth1984texbook}; your project's references are in \texttt{refs.bib}.
+
+\section{Materials and methods}
+\label{sec:method}
+Describe what you did so that someone else could do it again. Equations are
+numbered:
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \varepsilon_i .
+	\label{eq:model}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+Figure~\ref{fig:example} and Table~\ref{tab:example} show the main result.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/example.pdf}
+	\caption{A caption that can be read without the text.}
+	\label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+	\caption{Descriptive statistics.}
+	\label{tab:example}
+	\centering
+	\begin{tabular}{lcc}
+		\toprule
+		Condition & $M$ & $SD$ \\
+		\midrule
+		A & 3.21 & 0.84 \\
+		B & 3.87 & 0.79 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+What the result means, what it does not show, and what comes next
+\cite{lamport1994latex}.
+
+\section{Competing interests}
+No competing interest is declared.
+
+\section{Acknowledgments}
+Who helped, and who paid for it.
+
+\bibliographystyle{unsrt}
+\bibliography{refs,sample}
+
+\end{document}

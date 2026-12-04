@@ -1,0 +1,321 @@
+{
+	"_comment": "What features/experiment/coding/scripts/apply-shell-patches.mjs puts back into shell/out. See README.md.",
+	"owned": [
+		"out/vs/ahafrog/agentChat.js",
+		"out/vs/ahafrog/chatDrop.js",
+		"out/vs/ahafrog/fileActions.js",
+		"out/vs/ahafrog/i18n.js",
+		"out/vs/ahafrog/nls/zh-cn.js",
+		"out/vs/ahafrog/selectionText.js",
+		"out/vs/ahafrog/toolURI.js"
+	],
+	"snapshots": [
+		"out/vs/platform/telemetry/common/telemetryService.js",
+		"out/vs/server/node/serverServices.js",
+		"out/vs/server/node/webClientServer.js",
+		"out/vs/workbench/browser/actions/layoutActions.js",
+		"out/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js",
+		"out/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js",
+		"out/vs/workbench/browser/parts/editor/editorGroupWatermark.js",
+		"out/vs/workbench/browser/parts/editor/media/ahafrog_frog.svg",
+		"out/vs/workbench/browser/parts/editor/media/editorgroupview.css",
+		"out/vs/workbench/browser/parts/paneCompositeBar.js",
+		"out/vs/workbench/browser/parts/panel/panelActions.js",
+		"out/vs/workbench/browser/workbench.contribution.js",
+		"out/vs/workbench/contrib/files/browser/fileActions.contribution.js",
+		"out/vs/workbench/contrib/quickaccess/browser/viewQuickAccess.js",
+		"out/vs/workbench/contrib/void/browser/ahafrogManagedAIContribution.js",
+		"out/vs/workbench/contrib/void/browser/editCodeService.js",
+		"out/vs/workbench/contrib/void/browser/fileService.js",
+		"out/vs/workbench/contrib/void/browser/helpers/findDiffs.js",
+		"out/vs/workbench/contrib/void/browser/quickEditActions.js",
+		"out/vs/workbench/contrib/void/browser/sidebarActions.js",
+		"out/vs/workbench/contrib/void/browser/sidebarPane.js",
+		"out/vs/workbench/contrib/void/browser/terminalToolService.js",
+		"out/vs/workbench/contrib/void/browser/void.contribution.js",
+		"out/vs/workbench/contrib/void/browser/voidCommandBarService.js",
+		"out/vs/workbench/contrib/void/browser/voidSCMService.js",
+		"out/vs/workbench/contrib/void/browser/voidSettingsPane.js",
+		"out/vs/workbench/contrib/void/browser/voidUpdateActions.js",
+		"out/vs/workbench/contrib/void/browser/webMainProcessService.js",
+		"out/vs/workbench/contrib/void/common/metricsService.js",
+		"out/vs/workbench/contrib/void/common/sendLLMMessageService.js",
+		"out/vs/workbench/contrib/void/electron-main/llmMessage/sendLLMMessage.impl.js",
+		"out/vs/workbench/contrib/void/electron-main/llmMessage/sendLLMMessage.js",
+		"out/vs/workbench/contrib/void/node/llmMessage/sendLLMMessage.impl.js",
+		"out/vs/workbench/contrib/void/node/llmMessage/sendLLMMessage.js",
+		"out/vs/workbench/contrib/void/node/sendLLMMessageChannel.js"
+	],
+	"edits": [
+		{
+			"file": "out/vs/workbench/contrib/void/browser/toolsService.js",
+			"why": "The agent's file tools open paths under the workspace's own scheme (vs/ahafrog/toolURI.js)",
+			"find": "import { IMarkerService, MarkerSeverity } from '../../../../platform/markers/common/markers.js';\nimport { timeout } from '../../../../base/common/async.js';\nimport { MAX_CHILDREN_URIs_PAGE, MAX_FILE_CHARS_PAGE, MAX_TERMINAL_BG_COMMAND_TIME, MAX_TERMINAL_INACTIVE_TIME } from '../common/prompt/prompts.js';\nimport { IVoidSettingsService } from '../common/voidSettingsService.js';",
+			"replace": "import { IMarkerService, MarkerSeverity } from '../../../../platform/markers/common/markers.js';\nimport { timeout } from '../../../../base/common/async.js';\nimport { afSetToolWorkspace, afToolURI } from '../../../../ahafrog/toolURI.js';\nimport { MAX_CHILDREN_URIs_PAGE, MAX_FILE_CHARS_PAGE, MAX_TERMINAL_BG_COMMAND_TIME, MAX_TERMINAL_INACTIVE_TIME } from '../common/prompt/prompts.js';\nimport { IVoidSettingsService } from '../common/voidSettingsService.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/toolsService.js",
+			"why": "The agent's file tools open paths under the workspace's own scheme (vs/ahafrog/toolURI.js)",
+			"find": "        try {\n            const uri = URI.parse(uriStr);\n            return uri;\n        }\n        catch (e) {",
+			"replace": "        try {\n            const uri = URI.parse(uriStr);\n            return afToolURI(uriStr, uri);\n        }\n        catch (e) {"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/toolsService.js",
+			"why": "The agent's file tools open paths under the workspace's own scheme (vs/ahafrog/toolURI.js)",
+			"find": "        // No scheme present, treat as file path\n        // This handles regular file paths like /home/user/file.txt or C:\\Users\\file.txt\n        const uri = URI.file(uriStr);\n        return uri;\n    }\n};",
+			"replace": "        // No scheme present, treat as file path\n        // This handles regular file paths like /home/user/file.txt or C:\\Users\\file.txt\n        // AhaFrog: under the workspace's own scheme, not file:// (vs/ahafrog/toolURI.js)\n        const uri = URI.file(uriStr);\n        return afToolURI(uriStr, uri);\n    }\n};"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/toolsService.js",
+			"why": "The agent's file tools open paths under the workspace's own scheme (vs/ahafrog/toolURI.js)",
+			"find": "        this.markerService = markerService;\n        this.voidSettingsService = voidSettingsService;\n        const queryBuilder = instantiationService.createInstance(QueryBuilder);\n        this.validateParams = {",
+			"replace": "        this.markerService = markerService;\n        this.voidSettingsService = voidSettingsService;\n        afSetToolWorkspace(workspaceContextService);\n        const queryBuilder = instantiationService.createInstance(QueryBuilder);\n        this.validateParams = {"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/chatThreadService.js",
+			"why": "A picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)",
+			"find": "import { IFileService } from '../../../../platform/files/common/files.js';\nimport { IMCPService } from '../common/mcpService.js';\n// related to retrying when LLM message has error\nconst CHAT_RETRIES = 3;",
+			"replace": "import { IFileService } from '../../../../platform/files/common/files.js';\nimport { IMCPService } from '../common/mcpService.js';\nimport { afAgentAttach, afAgentRun, afAgentAnswer, afAgentAbort, afAgentSelected } from '../../../../ahafrog/agentChat.js';\n// related to retrying when LLM message has error\nconst CHAT_RETRIES = 3;"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/chatThreadService.js",
+			"why": "A picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)",
+			"find": "        this._fileService = _fileService;\n        this._mcpService = _mcpService;\n        // this fires when the current thread changes at all (a switch of currentThread, or a message added to it, etc)\n        this._onDidChangeCurrentThread = new Emitter();",
+			"replace": "        this._fileService = _fileService;\n        this._mcpService = _mcpService;\n        // AhaFrog: a picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)\n        afAgentAttach(this);\n        // this fires when the current thread changes at all (a switch of currentThread, or a message added to it, etc)\n        this._onDidChangeCurrentThread = new Emitter();"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/chatThreadService.js",
+			"why": "A picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)",
+			"find": "    }\n    approveLatestToolRequest(threadId) {\n        const thread = this.state.allThreads[threadId];\n        if (!thread)",
+			"replace": "    }\n    approveLatestToolRequest(threadId) {\n        if (afAgentAnswer(this, threadId, true))\n            return; // AhaFrog: the agent's own request\n        const thread = this.state.allThreads[threadId];\n        if (!thread)"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/chatThreadService.js",
+			"why": "A picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)",
+			"find": "    }\n    rejectLatestToolRequest(threadId) {\n        const thread = this.state.allThreads[threadId];\n        if (!thread)",
+			"replace": "    }\n    rejectLatestToolRequest(threadId) {\n        if (afAgentAnswer(this, threadId, false))\n            return; // AhaFrog: the agent's own request\n        const thread = this.state.allThreads[threadId];\n        if (!thread)"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/chatThreadService.js",
+			"why": "A picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)",
+			"find": "    }\n    async abortRunning(threadId) {\n        const thread = this.state.allThreads[threadId];\n        if (!thread)",
+			"replace": "    }\n    async abortRunning(threadId) {\n        if (afAgentAbort(this, threadId))\n            return; // AhaFrog: the agent's turn\n        const thread = this.state.allThreads[threadId];\n        if (!thread)"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/chatThreadService.js",
+			"why": "A picked agent CLI runs the chat instead of Void's loop (vs/ahafrog/agentChat.js)",
+			"find": "    }\n    async _runChatAgent({ threadId, modelSelection, modelSelectionOptions, callThisToolFirst, }) {\n        let interruptedWhenIdle = false;\n        const idleInterruptor = Promise.resolve(() => { interruptedWhenIdle = true; });",
+			"replace": "    }\n    async _runChatAgent({ threadId, modelSelection, modelSelectionOptions, callThisToolFirst, }) {\n        if (afAgentSelected() && !callThisToolFirst)\n            return afAgentRun(this, threadId); // AhaFrog: the picked agent CLI answers\n        let interruptedWhenIdle = false;\n        const idleInterruptor = Promise.resolve(() => { interruptedWhenIdle = true; });"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/convertToLLMMessageService.js",
+			"why": "An agent CLI's tool calls reach AhaFrog AI's model as text",
+			"find": "                });\n            }\n            else if (m.role === 'tool') {\n                simpleLLMMessages.push({",
+			"replace": "                });\n            }\n            else if (m.role === 'tool' && m.afAgent) {\n                // AhaFrog: a call an agent CLI made earlier in this thread (vs/ahafrog/agentChat.js),\n                // not one of this model's tools: what it did, as text\n                simpleLLMMessages.push({\n                    role: 'assistant',\n                    content: `[${m.afAgent} ran ${m.name} ${JSON.stringify(m.rawParams ?? {}).slice(0, 300)}]\\n${String(m.content ?? '').slice(0, 2000)}`,\n                    anthropicReasoning: null,\n                });\n            }\n            else if (m.role === 'tool') {\n                simpleLLMMessages.push({"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/common/prompt/prompts.js",
+			"why": "Research commands get three quiet minutes; a dropped PDF is sent as its extracted text (vs/ahafrog/selectionText.js)",
+			"find": "import { os } from '../helpers/systemInfo.js';\nimport { approvalTypeOfBuiltinToolName } from '../toolsServiceTypes.js';\n// Triple backtick wrapper used throughout the prompts for code blocks\nexport const tripleTick = ['```', '```'];",
+			"replace": "import { os } from '../helpers/systemInfo.js';\nimport { approvalTypeOfBuiltinToolName } from '../toolsServiceTypes.js';\nimport { afSelectionText } from '../../../../../ahafrog/selectionText.js';\n// Triple backtick wrapper used throughout the prompts for code blocks\nexport const tripleTick = ['```', '```'];"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/common/prompt/prompts.js",
+			"why": "Research commands get three quiet minutes; a dropped PDF is sent as its extracted text (vs/ahafrog/selectionText.js)",
+			"find": "// terminal tool info\nexport const MAX_TERMINAL_CHARS = 100_000;\nexport const MAX_TERMINAL_INACTIVE_TIME = 8; // seconds\nexport const MAX_TERMINAL_BG_COMMAND_TIME = 5;\n// Maximum character limits for prefix and suffix context\nexport const MAX_PREFIX_SUFFIX_CHARS = 20_000;",
+			"replace": "// terminal tool info\nexport const MAX_TERMINAL_CHARS = 100_000;\n// AhaFrog: research commands (pip install, model fitting, reading a large\n// dataset, an R script) routinely print nothing for well over Void's 8s, and\n// a timeout here also Ctrl+C's the command -- the agent killed half the work\n// and reported a timeout. Three quiet minutes before giving up.\nexport const MAX_TERMINAL_INACTIVE_TIME = 180; // seconds\n// A background command (a dev server, a watcher) reports what it printed in\n// its first seconds; 15 lets a slow start say whether it came up\nexport const MAX_TERMINAL_BG_COMMAND_TIME = 15;\n// Maximum character limits for prefix and suffix context\nexport const MAX_PREFIX_SUFFIX_CHARS = 20_000;"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/common/prompt/prompts.js",
+			"why": "Research commands get three quiet minutes; a dropped PDF is sent as its extracted text (vs/ahafrog/selectionText.js)",
+			"find": "    try {\n        const fileContent = await fileService.readFile(uri);\n        const val = fileContent.value.toString();\n        if (val.length > fileSizeLimit)\n            return { val: val.substring(0, fileSizeLimit), truncated: true, fullFileLen: val.length };",
+			"replace": "    try {\n        const fileContent = await fileService.readFile(uri);\n        // AhaFrog: a PDF as its extracted text, other binaries by name (vs/ahafrog/selectionText.js)\n        const val = await afSelectionText(fileService, uri, fileContent.value);\n        if (val.length > fileSizeLimit)\n            return { val: val.substring(0, fileSizeLimit), truncated: true, fullFileLen: val.length };"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "import '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';",
+			"replace": "// AhaFrog: the workbench language (set by workbench.html), so these follow the zh/en choice\nfunction afIsZh() { return /^zh/i.test(globalThis._VSCODE_NLS_LANGUAGE || \"\"); }\nimport { afTranslateTree } from '../../../../../../../ahafrog/i18n.js';\nimport { afChatDrop } from '../../../../../../../ahafrog/chatDrop.js';\nimport { afAgentChatAgents, afAgentAllAgents, afAgentSelected, afAgentSelect, afAgentSubscribe, afAgentOpenTerminal, afAgentLabels, afAgentToolView } from '../../../../../../../ahafrog/agentChat.js';\nimport '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));",
+			"replace": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  // AhaFrog: Void's copy in the app's language (vs/ahafrog/i18n.js)\n  afTranslateTree(rootElement);\n  // AhaFrog: files dropped on the chat become its context (vs/ahafrog/chatDrop.js)\n  afChatDrop(rootElement, (name) => reactAccessor_?.[name]);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  return true;\n};\nvar ModelSelectBox = ({ options: options2, featureName, className }) => {\n  const accessor = useAccessor();\n  const voidSettingsService = accessor.get(\"IVoidSettingsService\");",
+			"replace": "  return true;\n};\n// AhaFrog: the picked agent CLI, re-rendering whoever shows it (vs/ahafrog/agentChat.js)\nvar useAfAgent = () => {\n  const [, bump] = (0, import_react13.useState)(0);\n  (0, import_react13.useEffect)(() => afAgentSubscribe(() => bump((n) => n + 1)), []);\n  return afAgentSelected();\n};\n// AhaFrog: the chat's one picker -- the agent CLIs that can run the chat, AhaFrog AI's\n// models, and every agent CLI found as \"open in a terminal\"\nvar AfChatPicker = ({ options: options2, featureName, className }) => {\n  const accessor = useAccessor();\n  const voidSettingsService = accessor.get(\"IVoidSettingsService\");\n  const agent = useAfAgent();\n  const labels = afAgentLabels();\n  const agentOptions = afAgentChatAgents().map((a) => ({ afAgent: a, selection: { providerName: \"afAgent\", modelName: a.id } }));\n  const terminalOptions = afAgentAllAgents().map((a) => ({ afTerminal: a, selection: { providerName: \"afTerminal\", modelName: a.id } }));\n  const all = [...agentOptions, ...options2, ...terminalOptions];\n  const selection = voidSettingsService.state.modelSelectionOfFeature[featureName];\n  const selectedOption = agent ? agentOptions.find((o) => o.afAgent.id === agent.id) : selection ? options2.find((v) => modelSelectionsEqual(v.selection, selection)) || options2[0] : options2[0];\n  const onChangeOption = (0, import_react13.useCallback)((newOption) => {\n    if (newOption.afTerminal) {\n      afAgentOpenTerminal(newOption.afTerminal.id);\n      return;\n    }\n    if (newOption.afAgent) {\n      afAgentSelect(newOption.afAgent.id);\n      return;\n    }\n    afAgentSelect(null);\n    voidSettingsService.setModelSelectionOfFeature(featureName, newOption.selection);\n  }, [voidSettingsService, featureName]);\n  const nameOf = (option) => option.afAgent ? option.afAgent.name : option.afTerminal ? labels.openInTerminal(option.afTerminal.name) : labels.builtin(option.selection.modelName);\n  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(\n    VoidCustomDropdownBox,\n    {\n      options: all,\n      selectedOption: selectedOption || all[0],\n      onChangeOption,\n      getOptionDisplayName: nameOf,\n      getOptionDropdownName: nameOf,\n      getOptionDropdownDetail: (option) => option.afAgent ? labels.inChat : option.afTerminal ? \"\" : option.selection.providerName,\n      getOptionsEqual: (a, b) => modelSelectionsEqual(a.selection, b.selection),\n      className,\n      matchInputWidth: false\n    }\n  );\n};\nvar ModelSelectBox = ({ options: options2, featureName, className }) => {\n  if (featureName === \"Chat\") return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(AfChatPicker, { options: options2, featureName, className });\n  const accessor = useAccessor();\n  const voidSettingsService = accessor.get(\"IVoidSettingsService\");"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "    oldOptionsRef.current = newOptions;\n  }, [settingsState2._modelOptions, filter]);\n  if (memoizedOptions.length === 0) {\n    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(WarningBox, { text: emptyMessage?.message || \"No models available\" });\n  }",
+			"replace": "    oldOptionsRef.current = newOptions;\n  }, [settingsState2._modelOptions, filter]);\n  if (memoizedOptions.length === 0 && !(featureName === \"Chat\" && afAgentChatAgents().length)) {\n    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(WarningBox, { text: emptyMessage?.message || \"No models available\" });\n  }"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  };\n  const { emptyMessage } = modelFilterOfFeatureName[featureName];\n  const isDisabled = isFeatureNameDisabled(featureName, settingsState2);\n  if (isDisabled)\n    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(WarningBox, { onClick: openSettings, text: emptyMessage && emptyMessage.priority === \"always\" ? emptyMessage.message : isDisabled === \"needToEnableModel\" ? \"Enable a model\" : isDisabled === \"addModel\" ? \"Add a model\" : isDisabled === \"addProvider\" || isDisabled === \"notFilledIn\" || isDisabled === \"providerNotAutoDetected\" ? \"Provider required\" : \"Provider required\" });",
+			"replace": "  };\n  const { emptyMessage } = modelFilterOfFeatureName[featureName];\n  const isDisabled = isFeatureNameDisabled(featureName, settingsState2) && !(featureName === \"Chat\" && afAgentChatAgents().length);\n  if (isDisabled)\n    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(WarningBox, { onClick: openSettings, text: emptyMessage && emptyMessage.priority === \"always\" ? emptyMessage.message : isDisabled === \"needToEnableModel\" ? \"Enable a model\" : isDisabled === \"addModel\" ? \"Add a model\" : isDisabled === \"addProvider\" || isDisabled === \"notFilledIn\" || isDisabled === \"providerNotAutoDetected\" ? \"Provider required\" : \"Provider required\" });"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  loadingIcon\n}) => {\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\n    \"div\",",
+			"replace": "  loadingIcon\n}) => {\n  const afAgent = useAfAgent();\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\n    \"div\","
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-flex-row void-justify-between void-items-end void-gap-1\", children: [\n          showModelDropdown && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-flex-col void-gap-y-1\", children: [\n            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ReasoningOptionSlider, { featureName }),\n            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-items-center void-flex-wrap void-gap-x-2 void-gap-y-1 void-text-nowrap \", children: [\n              featureName === \"Chat\" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ChatModeDropdown, { className: \"void-text-xs void-text-void-fg-3 void-bg-void-bg-1 void-border void-border-void-border-2 void-rounded void-py-0.5 void-px-1\" }),\n              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ModelDropdown, { featureName, className: \"void-text-xs void-text-void-fg-3 void-bg-void-bg-1 void-rounded\" })\n            ] })",
+			"replace": "        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-flex-row void-justify-between void-items-end void-gap-1\", children: [\n          showModelDropdown && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-flex-col void-gap-y-1\", children: [\n            !(featureName === \"Chat\" && afAgent) && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ReasoningOptionSlider, { featureName }),\n            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-items-center void-flex-wrap void-gap-x-2 void-gap-y-1 void-text-nowrap \", children: [\n              featureName === \"Chat\" && !afAgent && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ChatModeDropdown, { className: \"void-text-xs void-text-void-fg-3 void-bg-void-bg-1 void-border void-border-void-border-2 void-rounded void-py-0.5 void-px-1\" }),\n              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ModelDropdown, { featureName, className: \"void-text-xs void-text-void-fg-3 void-bg-void-bg-1 void-rounded\" })\n            ] })"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  }\n};\nvar ToolRequestAcceptRejectButtons = ({ toolName }) => {\n  const accessor = useAccessor();\n  const chatThreadsService = accessor.get(\"IChatThreadService\");",
+			"replace": "  }\n};\nvar ToolRequestAcceptRejectButtons = ({ toolName, afAgent }) => {\n  const accessor = useAccessor();\n  const chatThreadsService = accessor.get(\"IChatThreadService\");"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "    }\n  );\n  const approvalType = isABuiltinToolName(toolName) ? approvalTypeOfBuiltinToolName[toolName] : \"MCP tools\";\n  const approvalToggle = approvalType ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(\"div\", { className: \"void-flex void-items-center void-ml-2 void-gap-x-1\", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolApprovalTypeSwitch, { size: \"xs\", approvalType, desc: `Auto-approve ${approvalType}` }) }, approvalType) : null;\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-gap-2 void-mx-0.5 void-items-center\", children: [",
+			"replace": "    }\n  );\n  const approvalType = afAgent ? null : isABuiltinToolName(toolName) ? approvalTypeOfBuiltinToolName[toolName] : \"MCP tools\";\n  const approvalToggle = approvalType ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(\"div\", { className: \"void-flex void-items-center void-ml-2 void-gap-x-1\", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolApprovalTypeSwitch, { size: \"xs\", approvalType, desc: `Auto-approve ${approvalType}` }) }, approvalType) : null;\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(\"div\", { className: \"void-flex void-gap-2 void-mx-0.5 void-items-center\", children: ["
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  } else if (toolMessage.type === \"rejected\" || toolMessage.type === \"tool_request\") ;\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolHeaderWrapper, { ...componentParams, isOpen: type === \"run_command\" && toolMessage.type === \"running_now\" ? true : void 0 }) });\n};\nvar MCPToolWrapper = ({ toolMessage }) => {",
+			"replace": "  } else if (toolMessage.type === \"rejected\" || toolMessage.type === \"tool_request\") ;\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolHeaderWrapper, { ...componentParams, isOpen: type === \"run_command\" && toolMessage.type === \"running_now\" ? true : void 0 }) });\n};\n// AhaFrog: a tool call the picked agent CLI made itself (vs/ahafrog/agentChat.js afAgentToolView)\nvar AfAgentToolCard = ({ toolMessage }) => {\n  const view = afAgentToolView(toolMessage);\n  const componentParams = {\n    title: toolMessage.type === \"running_now\" ? loadingTitleWrapper(view.title) : view.title,\n    desc1: view.desc1,\n    isError: view.isError,\n    icon: null,\n    isRejected: toolMessage.type === \"rejected\"\n  };\n  if (view.body) {\n    componentParams.children = /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolChildrenWrapper, { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SmallProseWrapper, { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(\n      ChatMarkdownRender,\n      {\n        string: view.body,\n        chatMessageLocation: void 0,\n        isApplyEnabled: false,\n        isLinkDetectionEnabled: true\n      }\n    ) }) });\n  }\n  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolHeaderWrapper, { ...componentParams });\n};\nvar MCPToolWrapper = ({ toolMessage }) => {"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "    const toolName = chatMessage.name;\n    const isBuiltInTool = isABuiltinToolName(toolName);\n    const ToolResultWrapper = isBuiltInTool ? builtinToolNameToComponent[toolName]?.resultWrapper : MCPToolWrapper;\n    if (ToolResultWrapper)\n      return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [",
+			"replace": "    const toolName = chatMessage.name;\n    const isBuiltInTool = isABuiltinToolName(toolName);\n    const ToolResultWrapper = chatMessage.afAgent ? AfAgentToolCard : isBuiltInTool ? builtinToolNameToComponent[toolName]?.resultWrapper : MCPToolWrapper;\n    if (ToolResultWrapper)\n      return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: ["
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "          }\n        ) }),\n        chatMessage.type === \"tool_request\" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(\"div\", { className: `${isCheckpointGhost ? \"void-opacity-50 void-pointer-events-none\" : \"\"}`, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolRequestAcceptRejectButtons, { toolName: chatMessage.name }) }) : null\n      ] });\n    return null;",
+			"replace": "          }\n        ) }),\n        chatMessage.type === \"tool_request\" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(\"div\", { className: `${isCheckpointGhost ? \"void-opacity-50 void-pointer-events-none\" : \"\"}`, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToolRequestAcceptRejectButtons, { toolName: chatMessage.name, afAgent: chatMessage.afAgent }) }) : null\n      ] });\n    return null;"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "  const toolIsGenerating = toolCallSoFar && !toolCallSoFar.isDone;\n  const [instructionsAreEmpty, setInstructionsAreEmpty] = (0, import_react16.useState)(true);\n  const isDisabled = instructionsAreEmpty || !!isFeatureNameDisabled(\"Chat\", settingsState2);\n  const sidebarRef = (0, import_react16.useRef)(null);\n  const scrollContainerRef = (0, import_react16.useRef)(null);",
+			"replace": "  const toolIsGenerating = toolCallSoFar && !toolCallSoFar.isDone;\n  const [instructionsAreEmpty, setInstructionsAreEmpty] = (0, import_react16.useState)(true);\n  const afAgent = useAfAgent();\n  const isDisabled = instructionsAreEmpty || !afAgent && !!isFeatureNameDisabled(\"Chat\", settingsState2);\n  const sidebarRef = (0, import_react16.useRef)(null);\n  const scrollContainerRef = (0, import_react16.useRef)(null);"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/sidebar-tsx/index.js",
+			"why": "The chat in the app's language; files dropped on it; the picked agent CLI running it",
+			"find": "          enableAtToMention: true,\n          className: `void-min-h-[81px] void-px-0.5 void-py-0.5`,\n          placeholder: `@ to mention files, ${keybindingString ? `${keybindingString} to add a selection, ` : \"\"}type your instruction…`,\n          onChangeText,\n          onKeyDown,",
+			"replace": "          enableAtToMention: true,\n          className: `void-min-h-[81px] void-px-0.5 void-py-0.5`,\n          placeholder: afIsZh() ? `@ 引用文件，${keybindingString ? `${keybindingString} 添加选中内容，` : \"\"}输入你的指令…` : `@ to mention files, ${keybindingString ? `${keybindingString} to add a selection, ` : \"\"}type your instruction…`,\n          onChangeText,\n          onKeyDown,"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/quick-edit-tsx/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "import '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';",
+			"replace": "import { afTranslateTree } from '../../../../../../../ahafrog/i18n.js';\nimport '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/quick-edit-tsx/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));",
+			"replace": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  // AhaFrog: Void's copy in the app's language (vs/ahafrog/i18n.js)\n  afTranslateTree(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-editor-widgets-tsx/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "import '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';",
+			"replace": "import { afTranslateTree } from '../../../../../../../ahafrog/i18n.js';\nimport '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-editor-widgets-tsx/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component, { ...props2 }));",
+			"replace": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  // AhaFrog: Void's copy in the app's language (vs/ahafrog/i18n.js)\n  afTranslateTree(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component, { ...props2 }));"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-onboarding/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "import '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';",
+			"replace": "import { afTranslateTree } from '../../../../../../../ahafrog/i18n.js';\nimport '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-onboarding/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));",
+			"replace": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  // AhaFrog: Void's copy in the app's language (vs/ahafrog/i18n.js)\n  afTranslateTree(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-settings-tsx/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "import { DisposableStore } from '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';",
+			"replace": "import { afTranslateTree } from '../../../../../../../ahafrog/i18n.js';\nimport { DisposableStore } from '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-settings-tsx/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));",
+			"replace": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  // AhaFrog: Void's copy in the app's language (vs/ahafrog/i18n.js)\n  afTranslateTree(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component2, { ...props2 }));"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-tooltip/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "import '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';",
+			"replace": "import { afTranslateTree } from '../../../../../../../ahafrog/i18n.js';\nimport '../../../../../../../base/common/lifecycle.js';\nimport { ColorScheme } from '../../../../../../../platform/theme/common/theme.js';"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-tooltip/index.js",
+			"why": "Void's copy in the app's language (vs/ahafrog/i18n.js)",
+			"find": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component, { ...props2 }));",
+			"replace": "  const disposables = _registerServices(accessor);\n  const root = ReactDOM.createRoot(rootElement);\n  // AhaFrog: Void's copy in the app's language (vs/ahafrog/i18n.js)\n  afTranslateTree(rootElement);\n  const rerender = (props2) => {\n    root.render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Component, { ...props2 }));"
+		},
+		{
+			"file": "out/vs/nls.js",
+			"why": "VS Code's own strings in the app's language (vs/ahafrog/nls/zh-cn.js)",
+			"find": "        return _format(lookupMessage(data, message), args);\n    }\n    return _format(message, args);\n}\n/**",
+			"replace": "        return _format(lookupMessage(data, message), args);\n    }\n    return _format(ahafrogLookup(data, message), args);\n}\n/**\n * AhaFrog: this out/ is a dev transpile, so every call carries its key and\n * English inline and there is no nls.messages table. When the app runs in\n * Chinese the server loads out/vs/ahafrog/nls/zh-cn.js first, which sets\n * globalThis._AF_NLS = { k: { \"key\\u0001English\": zh }, m: { English: zh } }:\n * `k` holds only the pairs whose English means different things in\n * different places, `m` everything else. Built by\n * features/experiment/coding/scripts/build-nls-table.mjs.\n */\nfunction ahafrogLookup(data, message) {\n    const table = globalThis._AF_NLS;\n    if (!table || typeof message !== 'string') {\n        return message;\n    }\n    const key = typeof data === 'string' ? data : data?.key;\n    const byKey = key !== undefined ? table.k?.[key + '\\u0001' + message] : undefined;\n    if (typeof byKey === 'string') {\n        return byKey;\n    }\n    const byMessage = table.m?.[message];\n    return typeof byMessage === 'string' ? byMessage : message;\n}\n/**"
+		},
+		{
+			"file": "out/vs/nls.js",
+			"why": "VS Code's own strings in the app's language (vs/ahafrog/nls/zh-cn.js)",
+			"find": "    }\n    else {\n        message = originalMessage;\n    }\n    const value = _format(message, args);",
+			"replace": "    }\n    else {\n        message = ahafrogLookup(data, originalMessage);\n    }\n    const value = _format(message, args);"
+		},
+		{
+			"file": "out/vs/code/browser/workbench/workbench.html",
+			"why": "The workbench's language and Chinese table, from ?afLocale=",
+			"find": "\t\tperformance.mark('code/willLoadWorkbenchMain');\n\t</script>\n\t<!-- always ensure built in english NLS messages -->\n\t<script type=\"module\" src=\"{{WORKBENCH_NLS_FALLBACK_URL}}\"></script>",
+			"replace": "\t\tperformance.mark('code/willLoadWorkbenchMain');\n\t</script>\n\t<!-- AhaFrog: the app's interface language (webClientServer.js, ?afLocale=) -->\n\t<script>\n\t\tglobalThis._VSCODE_NLS_LANGUAGE = '{{AF_NLS_LANGUAGE}}';\n\t\tdocument.documentElement.lang = '{{AF_NLS_LANGUAGE}}';\n\t</script>\n\t{{AF_NLS_TABLE}}\n\t<!-- always ensure built in english NLS messages -->\n\t<script type=\"module\" src=\"{{WORKBENCH_NLS_FALLBACK_URL}}\"></script>"
+		},
+		{
+			"file": "out/vs/code/browser/workbench/workbench-dev.html",
+			"why": "The workbench's language and Chinese table, from ?afLocale=",
+			"find": "\n\t<!-- Startup (do not modify order of script tags!) -->\n\t<script>\n\t\tconst baseUrl = new URL('{{WORKBENCH_WEB_BASE_URL}}', window.location.origin).toString();",
+			"replace": "\n\t<!-- Startup (do not modify order of script tags!) -->\n\t<!-- AhaFrog: the app's interface language (webClientServer.js, ?afLocale=) -->\n\t<script>\n\t\tglobalThis._VSCODE_NLS_LANGUAGE = '{{AF_NLS_LANGUAGE}}';\n\t\tdocument.documentElement.lang = '{{AF_NLS_LANGUAGE}}';\n\t</script>\n\t{{AF_NLS_TABLE}}\n\t<script>\n\t\tconst baseUrl = new URL('{{WORKBENCH_WEB_BASE_URL}}', window.location.origin).toString();"
+		},
+		{
+			"file": "out/vs/workbench/contrib/files/browser/fileActions.js",
+			"why": "The explorer's delete is to the Trash, and its label says so",
+			"find": "export const MOVE_FILE_TO_TRASH_LABEL = nls.localize('delete', \"Delete\");",
+			"replace": "// AhaFrog: the explorer's delete goes to the Trash (vs/ahafrog/fileActions.js), and says so\nexport const MOVE_FILE_TO_TRASH_LABEL = nls.localize('moveFileToTrash', \"Move to Trash\");"
+		},
+		{
+			"file": "out/vs/platform/extensionManagement/common/extensionsScannerService.js",
+			"why": "Built-in extensions' menu titles in the app's language (package.nls.zh-cn.json)",
+			"find": "            if (nlsConfiguration.devMode || nlsConfiguration.pseudo || !nlsConfiguration.language) {",
+			"replace": "            // AhaFrog: the server runs out of sources (devMode) yet speaks the app's language, so a\n            // built-in extension's package.nls.<language>.json is read here too\n            if (nlsConfiguration.pseudo || !nlsConfiguration.language) {"
+		},
+		{
+			"file": "out/vs/workbench/contrib/void/browser/react/out/void-onboarding/index.js",
+			"why": "The welcome screen showed the AhaFrog frog at 50% opacity and colour-inverted in light themes (Void's treatment of its own mark), which turned it purple-grey; show the logo as it is",
+			"find": "        divRef.current.style.maxWidth = \"220px\";\n        divRef.current.style.opacity = \"50%\";\n        divRef.current.style.filter = isDark ? \"\" : \"invert(1)\";",
+			"replace": "        divRef.current.style.maxWidth = \"220px\";\n        divRef.current.style.opacity = \"100%\";\n        divRef.current.style.filter = \"\";"
+		}
+	]
+}

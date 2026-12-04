@@ -1,0 +1,48 @@
+{
+  "slug": "interactive-learn-biennale-yellow",
+  "name": "Biennale Yellow · Concept Map Explorer",
+  "tagline": "Parchment and solar yellow skin for clickable concept-map learning.",
+  "mood": [
+    "editorial",
+    "atmospheric",
+    "warm",
+    "cultural-institution",
+    "poster-like"
+  ],
+  "occasion": [
+    "journal club prep",
+    "classroom",
+    "self-study",
+    "interactive learning",
+    "public science talk",
+    "knowledge visualization",
+    "science museum programme"
+  ],
+  "tone": [
+    "literary",
+    "considered",
+    "contemplative",
+    "warm-modern",
+    "Dutch-editorial"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "paper": "#F7F0E0",
+    "ink": "#2A2540",
+    "sun": "#F5C518",
+    "indigo": "#1B1F4A",
+    "description": "warm parchment ground with solar yellow accent and deep indigo serif typography"
+  },
+  "typography": {
+    "display": "Libre Baskerville",
+    "body": "DM Sans",
+    "style": "transitional serif display paired with a clean grotesk sans for UI chips and labels"
+  },
+  "scheme": "light",
+  "best_for": "Interactive learning PPT, knowledge visualization deck, game-based learning slides — clickable concept-map infographic nodes embedded in full Biennale Yellow multi-slide deck.",
+  "avoid_for": "Decks that need visual punch or saturated multi-color energy — the warm-paper canvas and one-yellow palette are intentionally quiet and atmospheric.",
+  "slide_count": 8,
+  "navigation": "multi-slide deck (arrows, space, swipe) + clickable concept-map lab on programme slide",
+  "source": "https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/biennale-yellow"
+}

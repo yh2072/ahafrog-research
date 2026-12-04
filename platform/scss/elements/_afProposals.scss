@@ -1,0 +1,200 @@
+// AI proposals beside slides, drawings and canvases (ui/proposals/proposals.js).
+// The panel itself is the document review panel (.office-review in
+// _office.scss); this adds what proposals show that revisions do not.
+
+.af-proposals-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+
+	&:empty {
+		display: none;
+	}
+
+	.office-ribbon-btn {
+		height: auto;
+		min-height: 26px;
+		padding: 3px 9px;
+		border: var(--af-rule-thin);
+		background: var(--af-surface-raised);
+		white-space: normal;
+		text-align: start;
+
+		&.primary {
+			border-color: transparent;
+			background: var(--af-accent);
+			margin-inline-end: 0;
+		}
+	}
+}
+
+.af-proposals-row {
+	display: flex;
+	gap: var(--af-space-2);
+	align-items: center;
+}
+
+.af-proposals-select,
+.af-proposals-number {
+	box-sizing: border-box;
+	padding: 4px 6px;
+	border-radius: var(--af-radius-sm);
+	border: var(--af-rule);
+	background: var(--af-surface-raised);
+	color: var(--af-ink);
+	font: inherit;
+}
+
+.af-proposals-select {
+	flex: 1;
+	min-width: 0;
+}
+
+.af-proposals-number {
+	width: 56px;
+}
+
+.af-proposal-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.af-proposal-text {
+	white-space: pre-wrap;
+}
+
+.af-proposal-note {
+	color: var(--af-ink-soft);
+	font-size: 11.5px;
+	white-space: pre-wrap;
+}
+
+.af-proposal-title {
+	font-weight: var(--af-weight-strong);
+}
+
+// A slide drawn small from its page JSON (officeSlides.js pagePreview).
+// The slide keeps its own colours AND its own face in both themes: it is the
+// content, and the preview has to look like what the deck will export as, not
+// like the app around it. This is the one place a literal family is correct.
+.af-slide-preview {
+	position: relative;
+	overflow: hidden;
+	flex: none;
+	border-radius: var(--af-radius-sm);
+	border: var(--af-rule-thin);
+	box-shadow: var(--af-shadow-card);
+}
+
+.af-slide-preview-el {
+	position: absolute;
+	box-sizing: border-box;
+	overflow: hidden;
+	line-height: 1.25;
+	white-space: pre-wrap;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+.af-slide-preview-image {
+	background: repeating-linear-gradient(45deg, rgba(30, 36, 48, .08) 0 4px, transparent 4px 8px);
+}
+
+// What to check on a proposed slide before accepting (officeSlides.js)
+.af-slide-warning {
+	color: var(--af-tangerine-ink);
+}
+
+// A proposed drawing, as an image (never inline: it is drawn, not run)
+.af-draw-preview {
+	display: block;
+	max-width: 100%;
+	max-height: 200px;
+	object-fit: contain;
+	border-radius: var(--af-radius-sm);
+	border: var(--af-rule-thin);
+	// White behind the figure in dark mode too: it is drawn for a page
+	background: #fff;
+}
+
+// Where a proposed drawing came from, and what in it nothing supports
+// (drawAI.js checkNotes)
+.af-draw-proposal {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.af-draw-check {
+	font-size: 11.5px;
+	line-height: 1.4;
+	color: var(--af-ink-soft);
+}
+
+.af-draw-check-warn {
+	color: var(--af-tangerine-ink);
+}
+
+.af-theme-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 6px;
+}
+
+.af-theme-swatch {
+	appearance: none;
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	height: 54px;
+	padding: 6px 8px 6px 16px;
+	border: var(--af-rule-thin);
+	border-radius: var(--af-radius-md);
+	font: inherit;
+	font-size: 12px;
+	font-weight: var(--af-weight-strong);
+	cursor: pointer;
+	text-align: start;
+
+	&:hover {
+		border-color: var(--af-accent);
+	}
+}
+
+.af-theme-swatch-bar {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	width: 8px;
+	border-start-start-radius: var(--af-radius-md);
+	border-end-start-radius: var(--af-radius-md);
+}
+
+// The proposals toggle in the slides ribbon and the drawing bar
+.af-proposals-toggle {
+	margin-inline-start: auto;
+	border: var(--af-rule-thin);
+
+	&.active {
+		background: var(--af-butter-soft);
+		color: var(--af-ink);
+	}
+}
+
+.office-bar .draw-ai-toggle {
+	&.active {
+		background: var(--af-butter-soft);
+		color: var(--af-ink);
+	}
+}
+
+// On a canvas the panel stands beside the board's iframe
+.af-canvas-proposals {
+	flex: none;
+}
+
+// display:flex on the review classes would otherwise beat [hidden]
+.af-proposals .af-proposals-actions[hidden],
+.af-proposals .office-review-history[hidden] {
+	display: none;
+}

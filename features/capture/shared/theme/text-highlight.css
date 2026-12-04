@@ -1,0 +1,83 @@
+/* Text highlight palette for the engine's Highlight menu.
+ *
+ * The engine reads --affine-text-highlight-{color} (background) and
+ * --affine-text-highlight-foreground-{color} (text colour) for each of its
+ * nine swatches. Neither the engine nor our other theme files define them --
+ * upstream's app shell supplies them -- so every swatch in the menu rendered
+ * as an empty white square and picking one applied nothing.
+ *
+ * Backgrounds are Zotero's own annotation colours (Zotero.Annotations.COLORS),
+ * so a highlight made in a note matches one made in the reader. Foregrounds
+ * are the same hues taken darker: the annotation colours are tuned to sit
+ * behind black text and are far too pale to be text themselves.
+ *
+ * The engine's palette has a `teal` where Zotero has a `magenta`; teal comes
+ * from the project's aqua ramp (colors.css) so the set stays coherent.
+ */
+
+:root {
+	/* Backgrounds -- Zotero.Annotations.COLORS verbatim */
+	--affine-text-highlight-red: #e88a80;
+	--affine-text-highlight-orange: #fbb28b;
+	--affine-text-highlight-yellow: #f7e289;
+	--affine-text-highlight-green: #a8c48a;
+	--affine-text-highlight-teal: var(--aqua-200, #a1dadc);
+	--affine-text-highlight-blue: #9bc0cc;
+	--affine-text-highlight-purple: #dbc0e8;
+	--affine-text-highlight-grey: #c3bfb0;
+
+	/* Foregrounds -- same hues at text weight (WCAG AA on the note surface) */
+	--affine-text-highlight-foreground-red: #b03a2c;
+	--affine-text-highlight-foreground-orange: #a85820;
+	--affine-text-highlight-foreground-yellow: #8a6d10;
+	--affine-text-highlight-foreground-green: #4f6b34;
+	--affine-text-highlight-foreground-teal: var(--aqua-400, #25a7ae);
+	--affine-text-highlight-foreground-blue: #2f6b80;
+	--affine-text-highlight-foreground-purple: #7a4a94;
+	--affine-text-highlight-foreground-grey: var(--ink-700, #5c6650);
+}
+
+/* Dark: the same hues, lightened so they read on a dark surface. Backgrounds
+   carry an alpha so the highlight tints the surface instead of covering it. */
+[data-theme="dark"],
+:root[data-app-theme="dark"] {
+	--affine-text-highlight-red: #e8887f66;
+	--affine-text-highlight-orange: #fbb28b66;
+	--affine-text-highlight-yellow: #f7e28966;
+	--affine-text-highlight-green: #a8c48a66;
+	--affine-text-highlight-teal: #a1dadc66;
+	--affine-text-highlight-blue: #9bc0cc66;
+	--affine-text-highlight-purple: #dbc0e866;
+	--affine-text-highlight-grey: #c3bfb066;
+
+	--affine-text-highlight-foreground-red: #f0a49b;
+	--affine-text-highlight-foreground-orange: #fbc4a6;
+	--affine-text-highlight-foreground-yellow: #f2dfa0;
+	--affine-text-highlight-foreground-green: #bcd6a2;
+	--affine-text-highlight-foreground-teal: #a1dadc;
+	--affine-text-highlight-foreground-blue: #b3d2dc;
+	--affine-text-highlight-foreground-purple: #e0cdea;
+	--affine-text-highlight-foreground-grey: #cfcabb;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]):not([data-app-theme="light"]) {
+		--affine-text-highlight-red: #e8887f66;
+		--affine-text-highlight-orange: #fbb28b66;
+		--affine-text-highlight-yellow: #f7e28966;
+		--affine-text-highlight-green: #a8c48a66;
+		--affine-text-highlight-teal: #a1dadc66;
+		--affine-text-highlight-blue: #9bc0cc66;
+		--affine-text-highlight-purple: #dbc0e866;
+		--affine-text-highlight-grey: #c3bfb066;
+
+		--affine-text-highlight-foreground-red: #f0a49b;
+		--affine-text-highlight-foreground-orange: #fbc4a6;
+		--affine-text-highlight-foreground-yellow: #f2dfa0;
+		--affine-text-highlight-foreground-green: #bcd6a2;
+		--affine-text-highlight-foreground-teal: #a1dadc;
+		--affine-text-highlight-foreground-blue: #b3d2dc;
+		--affine-text-highlight-foreground-purple: #e0cdea;
+		--affine-text-highlight-foreground-grey: #cfcabb;
+	}
+}

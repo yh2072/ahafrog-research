@@ -1,0 +1,488 @@
+// Ahafrog 2.0 theme -- applied to the real Zotero UI.
+//
+// The brand's @font-face declarations used to live next door in
+// _ahafrog-fonts.scss, a second copy of the ones the note and canvas hosts
+// load. They are now declared once, in af-tokens.css, and reach chrome through
+// the generated partial below -- so a face added for the app is a face the
+// iframes have too.
+@import "ahafrog-palette";
+// The palette the note and canvas hosts load, generated so chrome and the
+// iframes cannot drift apart (see tooling/scripts/gen-af-tokens-scss.mjs).
+// Imported before the block below, so chrome-only tokens still win.
+@import "af-tokens-generated";
+// The shared card/button/chip/kicker vocabulary. After the tokens, because
+// every rule in it is written against them.
+@import "af-components";
+
+
+// Zotero's Appearance setting (automatic / light / dark) reaches CSS as
+// prefers-color-scheme, so each map goes under its query and "automatic"
+// follows macOS with no code of ours. color-scheme is left to Zotero -- forcing
+// it to light here is what used to pin every native control to light.
+@media (prefers-color-scheme: light) {
+	:root {
+		@include derive-colors($ahafrog-colors);
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		@include derive-colors($ahafrog-colors-dark);
+	}
+}
+
+:root {
+	font-family: var(--af-font-body);
+	color: var(--fill-primary);
+
+	// The type tokens are NOT re-declared here. They are assembled from the
+	// user's face (Settings -> General -> 界面字体) in af-tokens.css, which the
+	// generator copies into _af-tokens-generated.scss, so chrome and the
+	// iframes read one definition. This file used to carry a second copy under
+	// its own family names, and the two had already drifted.
+	//
+	// `ui-rounded` is deliberately absent from every stack there: Gecko does
+	// not implement the ui-* generic families (verified -- the keyword is not in
+	// the XUL binary), so it would be dead weight.
+	//
+	// Chrome-only aliases, mapped onto the Creative Mode tokens that
+	// af-tokens-generated brings in. These are re-declarations, so anything left
+	// at an old literal here would quietly beat the shared palette -- which is
+	// why every one of them now points at a token rather than a hex value.
+	--af-page: var(--af-surface);
+	--af-card: var(--af-surface-raised);
+	--af-cream: var(--af-surface-sunken);
+	// Named for the old mint sidebar. The aliases now carry *roles* rather than
+	// hues: --af-mint is the Sky-tinted sidebar ground, --af-mint-strong the
+	// neutral hover (a full pastel on every pointer sweep flickered), --af-leaf
+	// the Sky "selected" fill. Kept so the many call sites need not change yet.
+	--af-mint: var(--af-surface-accent);
+	--af-mint-strong: var(--af-hover);
+	--af-leaf: var(--af-accent);
+	--af-leaf-hover: var(--af-accent-hover);
+	--af-blush: var(--af-callout-pin-bg);
+	--af-aqua: var(--af-accent);
+	--af-sand: var(--af-line);
+	--af-shadow-card: var(--af-shadow-hard);
+	--af-shadow-float: var(--af-shadow-hard-lg);
+	--af-ring: var(--af-focus-ring);
+
+	// Spacing scale. Every offset in this theme comes from here so the rhythm
+	// stays consistent -- 4px base, doubling at the top end.
+	--af-space-5: 24px;
+
+	// The rail that marks a selected row. Drawn as an inset box-shadow rather
+	// than a border or pseudo-element because rows in the virtualized tables are
+	// absolutely positioned to a height JS computed -- anything that adds to the
+	// box would desync the row from its slot. box-shadow paints inside the
+	// existing box and costs no layout.
+	--af-rail-width: 3px;
+
+	// Motion. Creative Mode is a poster, not a toy: state changes snap rather
+	// than spring, and the only movement worth keeping is the press offset that
+	// pushes a control into the paper.
+	--af-dur-fast: var(--af-duration-quick);
+	--af-dur: var(--af-duration-normal);
+
+	--color-accent: var(--af-accent);
+	// Deep ink, not white: white on Sky is 2.1:1. Fixed across themes, because
+	// the pastel underneath does not change between light and dark.
+	--color-accent-text: var(--af-accent-ink);
+	// Zotero's own accent vocabulary, re-pointed at the chosen primary so the
+	// stock chrome (checkboxes, links, focus, drop targets) follows the picker
+	// at runtime. The palette maps above give these literal values for the
+	// first paint; this later :root wins once the tokens resolve. accent-blue is
+	// drawn as a foreground (link text, icon tint), so it takes the text shade
+	// rather than the pastel, which would not clear contrast on paper.
+	--accent-blue: var(--af-accent-text);
+	--accent-azure: var(--af-accent);
+	--accent-blue10: color-mix(in srgb, var(--af-accent) 12%, transparent);
+	--accent-blue30: color-mix(in srgb, var(--af-accent) 30%, transparent);
+	--accent-blue50: color-mix(in srgb, var(--af-accent) 50%, transparent);
+	--color-focus-border: var(--af-line);
+	--width-focus-border: var(--af-line-width);
+}
+
+:root, window, dialog, wizard, body {
+	background: var(--af-page);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+}
+
+// A XUL tooltip or panel is its own top-level frame, and the platform's UA
+// sheet gives it `font: message-box` -- a shorthand, so it resets the family to
+// the OS font. Tooltips therefore read in a different face from the control
+// they describe, which is the kind of difference nobody can name and everybody
+// notices. Native menus are left alone on purpose: macOS draws those itself.
+tooltip, panel {
+	font-family: var(--af-font-body);
+}
+
+#main-window, #zotero-pane, #zotero-pane-stack, #browser, #tabs-deck {
+	background: var(--af-page);
+}
+
+#zotero-collections-pane {
+	background: var(--af-mint);
+	border-inline-end: 1px solid var(--af-sand);
+}
+
+#zotero-layout-switcher .zotero-toolbar,
+#zotero-toolbar-collection-tree,
+#zotero-items-toolbar,
+#zotero-tabs-toolbar,
+#zotero-item-pane-header,
+.zotero-context-pane-editor-parent-line {
+	background: var(--af-page);
+	border-color: var(--af-sand);
+}
+
+#zotero-context-pane-inner,
+.zotero-context-note-container {
+	background: var(--af-cream);
+	font-family: var(--af-font-body);
+}
+
+#zotero-items-pane,
+#zotero-item-pane,
+.virtualized-table-container > div,
+.virtualized-table {
+	background: var(--af-page);
+}
+
+splitter {
+	background: var(--af-sand);
+	border: 0;
+}
+
+toolbarbutton,
+.tag-selector-actions {
+	border-radius: var(--af-radius-pill) !important;
+	color: var(--af-ink-soft);
+	// Colour only. The previous rule lifted every toolbar button 1px on hover,
+	// which turns an ordinary sweep of the pointer across a toolbar into a row
+	// of things twitching. Reserve movement for deliberate state changes.
+	transition: background-color var(--af-dur-fast) var(--af-ease-soft),
+		color var(--af-dur-fast) var(--af-ease-soft);
+
+	&:hover:not([disabled="true"]) {
+		background: var(--af-mint-strong);
+		color: var(--af-ink);
+	}
+
+	&:active, &[selected], &[open="true"] {
+		background: var(--af-accent-soft);
+		color: var(--af-accent-text);
+	}
+}
+
+#zotero-tb-add, #zotero-tb-collection-add {
+	background: var(--af-leaf);
+	color: var(--af-accent-ink);
+}
+
+// A pill radius is a shape for something small and single-line. Applied to
+// every field regardless of size it made a ten-row textarea render as an
+// ellipse, with the text spilling outside the outline -- the same mistake as
+// blanket-styling someone else's cards: the rule was written for one size of
+// element and matched all of them.
+input:not([type="checkbox"], [type="radio"]),
+textarea,
+search-textbox,
+quick-search-textbox,
+menulist,
+select {
+	appearance: none;
+	background: var(--af-card);
+	border: 1px solid var(--af-sand);
+	border-radius: var(--af-radius-md);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+
+	&:focus, &:focus-within {
+		border-color: var(--af-aqua);
+		box-shadow: var(--af-ring);
+		outline: none;
+	}
+}
+
+button {
+	appearance: none;
+	min-height: 32px;
+	padding: 4px 16px;
+	background: var(--af-card);
+	border: 1px solid var(--af-sand);
+	border-radius: var(--af-radius-md);
+	color: var(--af-ink);
+	font-family: var(--af-font-body);
+	font-weight: 600;
+	// The lift below is a discrete target's response, so it keeps the bounce --
+	// unlike toolbar icons, which the pointer sweeps across and which therefore
+	// animate colour only. Without this transition the 1px shift snapped, which
+	// reads as a glitch rather than as motion.
+	transition: background-color var(--af-dur) var(--af-ease-soft),
+		border-color var(--af-dur) var(--af-ease-soft),
+		transform var(--af-dur) var(--af-ease-bounce);
+
+	&:hover:not(:disabled) {
+		background: var(--af-mint-strong);
+		border-color: var(--af-line-strong);
+	}
+
+	&:active:not(:disabled) {
+		transform: none;
+	}
+
+	&[default="true"], &.primary {
+		background: var(--af-leaf);
+		border-color: var(--af-leaf);
+		color: var(--af-accent-ink);
+
+		&:hover:not(:disabled) {
+			background: var(--af-leaf-hover);
+			border-color: var(--af-leaf-hover);
+		}
+	}
+}
+
+// Tab bar: sheets of paper lying on the cream desk. The bar itself is the desk
+// (--color-tabbar), an unselected tab is flush with it, and the selected tab is
+// the sheet picked up off the surface -- white, softly shadowed.
+.tabs {
+	column-gap: var(--af-space-1);
+	padding-block: var(--af-space-1);
+	padding-inline: var(--af-space-2);
+}
+
+.tab {
+	border-radius: var(--af-radius-md) var(--af-radius-md) var(--af-space-1) var(--af-space-1);
+	color: var(--af-ink-soft);
+	transition: background-color var(--af-dur-fast) var(--af-ease-soft),
+		color var(--af-dur-fast) var(--af-ease-soft);
+
+	&.selected {
+		background: var(--af-card);
+		// Shadow only above and to the sides -- a sheet resting on the desk is
+		// lit from above, and a full drop shadow would make the tab look like it
+		// is floating away from the pane it actually belongs to.
+		box-shadow: var(--af-shadow-hard);
+		color: var(--af-ink);
+		font-weight: 600;
+	}
+
+	&:not(.selected):hover {
+		background: var(--color-background50);
+		color: var(--af-ink);
+	}
+}
+
+.virtualized-table .row,
+richlistitem {
+	color: var(--af-ink);
+	// Only background and shadow animate. Rows are recycled by the virtualizer
+	// as you scroll, so transitioning anything geometric makes reused rows slide
+	// into place instead of appearing.
+	transition: background-color var(--af-dur-fast) var(--af-ease-soft),
+		box-shadow var(--af-dur-fast) var(--af-ease-soft);
+
+	&:hover:not(.selected):not([selected="true"]) {
+		background: var(--af-cream);
+	}
+}
+
+// Selected rows get a leaf rail down their leading edge. Drawn with an inset
+// box-shadow: it paints inside the row's existing box, so it costs no layout
+// and cannot desync a row from the absolute slot the virtualizer put it in.
+//
+// Zotero already tags the ends of a contiguous run with .first-selected /
+// .last-selected and zeroes the radius in between, so the rail reads as one
+// unbroken bar down a multi-row selection rather than a stack of pills. That
+// existing rounding is left alone here on purpose.
+.virtualized-table .row.selected,
+richlistitem[selected="true"] {
+	background: var(--af-accent-soft);
+	color: var(--af-ink);
+	box-shadow: inset var(--af-rail-width) 0 0 0 var(--af-leaf);
+}
+
+// box-shadow has no logical-property form, so the rail has to be mirrored by
+// hand. Zotero sets dir="rtl" on the root element for RTL locales.
+:root[dir="rtl"] {
+	.virtualized-table .row.selected,
+	richlistitem[selected="true"] {
+		box-shadow: inset calc(var(--af-rail-width) * -1) 0 0 0 var(--af-leaf);
+	}
+}
+
+// When the table does not have focus the selection is still meaningful but no
+// longer the thing being acted on, so it recedes to sand instead of leaf.
+.virtualized-table:not(:focus-within) .row.selected {
+	background: var(--fill-quarternary);
+	box-shadow: inset var(--af-rail-width) 0 0 0 var(--af-sand);
+}
+
+// The collections sidebar is a navigation list, not a data grid: single
+// selection, short labels, its own mint field. It reads better as a pill than
+// as a full-bleed row, so it opts out of the rail.
+#zotero-collections-tree {
+	.virtualized-table-body {
+		padding: var(--af-space-2);
+	}
+
+	.row {
+		border-radius: var(--af-radius-pill);
+
+		&.selected {
+			background: var(--af-leaf);
+			color: var(--af-accent-ink);
+			box-shadow: none;
+		}
+
+		&:hover:not(.selected) {
+			background: var(--color-background70);
+		}
+	}
+}
+
+.tag-selector-item {
+	border-radius: var(--af-radius-pill);
+	padding-inline: 8px;
+
+	&:hover { background: var(--af-blush); }
+	&.selected { background: var(--af-leaf); color: var(--af-accent-ink); }
+}
+
+// Column headers read as eyebrow labels rather than a heavy banner: small,
+// letterspaced, quiet. The design system's eyebrow spec is 12px caps at .14em
+// tracking; the caps transform is deliberately omitted because it does nothing
+// for Chinese, while the tracking flatters both scripts.
+//
+// Font-size is safe to change here: the header is a normal element, not one of
+// the absolutely-positioned rows whose height the virtualizer derives from a
+// measurement taken against the root font.
+.virtualized-table-header,
+.virtualized-table-header-row,
+listheader,
+treecols {
+	background: var(--af-page);
+	border-color: var(--af-sand);
+	color: var(--af-ink-soft);
+	font-family: var(--af-font-display);
+	font-size: .85em;
+	font-weight: 600;
+	font-synthesis-weight: none;
+	letter-spacing: .08em;
+}
+
+.collapsible-section-header,
+.section-head,
+.pane-header,
+.item-pane-header,
+h1, h2, h3, h4 {
+	color: var(--af-ink);
+	font-family: var(--af-font-display);
+	font-weight: 700;
+}
+
+// The display face is what carries the brand's personality, so it goes on the
+// chrome the user reads constantly -- library/collection names and tab titles --
+// rather than only on headings. Both are short, app- or user-named strings, so
+// they stay inside the display face's common-character coverage.
+//
+// Deliberately NOT applied to the items table: those cells hold paper titles and
+// author names, where a single uncommon character would swap faces mid-string.
+#zotero-collections-tree .cell-text,
+.tab-name {
+	font-family: var(--af-font-display);
+}
+
+// Several of the faces ship one weight -- 快乐体 (圆体's display face) and the
+// system's 楷体 and 宋体 -- so a bold request against them is synthesised: the
+// browser smears the outline, which is bad on Latin and much worse on dense CJK
+// strokes.
+//
+// `font-synthesis-weight: none` is the precise fix, and it is better than
+// pinning font-weight to 400: it is resolved per font, not per element. So in
+// one heading, Latin still gets a real bold from the face that has one
+// (Quicksand's 500-700 axis, or the system font's), while the Chinese falls
+// back to its regular cut instead of a smeared one.
+.collapsible-section-header,
+.section-head,
+.pane-header,
+.item-pane-header,
+h1, h2, h3, h4,
+#zotero-collections-tree .cell-text,
+.tab-name {
+	font-synthesis-weight: none;
+}
+
+menupopup, panel, popup {
+	--panel-background: var(--af-card);
+	background: var(--af-card);
+	border: 1px solid var(--af-sand);
+	border-radius: var(--af-radius-md);
+	box-shadow: var(--af-shadow-float);
+	color: var(--af-ink);
+}
+
+menu, menuitem {
+	border-radius: var(--af-radius-sm);
+	color: var(--af-ink);
+
+	&[_moz-menuactive="true"] { background: var(--af-accent-soft); color: var(--af-ink); }
+}
+
+#zotero-pane-overlay { background: rgba(20, 28, 40, .35); }
+
+#prefs-outer-container { background: var(--af-mint); }
+#prefs-inner-container, #prefs-content { background: var(--af-page); }
+#prefs-navigation > richlistitem {
+	border-radius: var(--af-radius-pill);
+	&:is([selected="true"], [data-parent-selected="true"]) {
+		background: var(--af-leaf);
+		color: var(--af-accent-ink);
+		font-weight: 700;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+// -- Chrome polish ------------------------------------------------------------
+
+// The sync reminder hard-codes a lemon yellow with black text, which is a
+// glare in dark mode. Butter tint + butter ink reads in both themes.
+#sync-reminder-banner {
+	background: var(--af-butter-soft);
+	color: var(--af-butter-ink);
+	border-bottom: var(--af-rule);
+}
+
+// One focus ring on search fields, not two: the outer box shows focus, and
+// the inner input's own ring (from focus-ring()) is suppressed
+search-textbox,
+quick-search-textbox {
+	&:focus-within {
+		border-color: var(--af-accent);
+		box-shadow: 0 0 0 3px var(--af-accent-soft);
+	}
+
+	input:focus-visible,
+	input:focus {
+		outline: none;
+		box-shadow: none;
+	}
+}
+
+// Selected tab: a raised sheet with the accent as a thin top rule, so the
+// active document is findable at a glance in a long tab strip
+.tab.selected {
+	box-shadow: var(--af-shadow-hard), inset 0 2px 0 var(--af-accent);
+}
+
+// Theme swatches need room from their label
+#af-accent-swatches {
+	margin-inline-start: 8px;
+}

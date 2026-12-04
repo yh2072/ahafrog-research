@@ -1,0 +1,18 @@
+{
+  "id": "science-figure-bar-ci",
+  "surface": "image",
+  "title": "Science Figure - Bar Chart with Error Whiskers",
+  "summary": "Clean educational bar chart on cream paper with olive ink labels, leaf-green and aqua bars, explicit units and caption strip. Ahafrog-inspired pastel science poster, not neon. Tuned for gpt-image-2, aspect 4:3.",
+  "category": "Science Infographic",
+  "tags": ["science", "education", "figure", "bar-chart", "error-bars", "ahafrog"],
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "prompt": "A SINGLE clean scientific bar-chart poster on warm cream paper ({argument name=\"paper\" default=\"#FFFDF8\"}). Olive-ink typography ({argument name=\"ink\" default=\"#414B36\"}). Two or three rounded bars in leaf green (#AFCF69) and aqua (#36C9D1) with thin olive error whiskers on each bar. Axis labels with UNITS clearly written. A caption strip at the bottom in plain language: {argument name=\"caption\" default=\"Mean score (%) by condition — illustrative demo, not real data.\"}. Soft pastel only — no purple gradients, no neon glow, no 3D skew, no photoreal lab photos. Small watercolor flower accent in one corner only, never covering the chart. Friendly rounded sans headlines. Aspect 4:3.\n\n# Negative prompt\nno watermark, no fake DOI, no illegible glyphs, no purple neon, no glassmorphism, no dark mode, no cluttered background behind bars",
+  "previewImageUrl": "",
+  "source": {
+    "repo": "nexu-io/open-design",
+    "license": "Apache-2.0",
+    "author": "open-design contributors",
+    "url": "https://github.com/nexu-io/open-design"
+  }
+}

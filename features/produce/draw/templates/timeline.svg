@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" font-family="-apple-system, PingFang SC, Helvetica Neue, sans-serif">
+  <rect width="1400" height="560" fill="#ffffff"/>
+  <text x="80" y="80" font-size="30" font-weight="700" fill="#1e2430">研究时间线</text>
+  <rect x="80" y="276" width="1240" height="8" rx="4" fill="#dde3ec"/>
+  <g font-size="16">
+    <circle cx="180" cy="280" r="18" fill="#7fb9e6"/><text x="180" y="240" fill="#2b6a9b" font-weight="700" text-anchor="middle">2026.01</text><text x="180" y="336" fill="#1e2430" text-anchor="middle">文献综述</text>
+    <circle cx="420" cy="280" r="18" fill="#b7c96a"/><text x="420" y="240" fill="#556a12" font-weight="700" text-anchor="middle">2026.03</text><text x="420" y="336" fill="#1e2430" text-anchor="middle">预实验</text>
+    <circle cx="660" cy="280" r="18" fill="#f4d77a"/><text x="660" y="240" fill="#7f5f00" font-weight="700" text-anchor="middle">2026.06</text><text x="660" y="336" fill="#1e2430" text-anchor="middle">正式实验</text>
+    <circle cx="900" cy="280" r="18" fill="#ff8f45"/><text x="900" y="240" fill="#a84a08" font-weight="700" text-anchor="middle">2026.09</text><text x="900" y="336" fill="#1e2430" text-anchor="middle">数据分析</text>
+    <circle cx="1140" cy="280" r="18" fill="#f98ba9"/><text x="1140" y="240" fill="#b8325c" font-weight="700" text-anchor="middle">2026.12</text><text x="1140" y="336" fill="#1e2430" text-anchor="middle">论文投稿</text>
+  </g>
+</svg>

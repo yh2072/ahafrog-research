@@ -1,0 +1,202 @@
+[
+	{
+		"id": "poster",
+		"file": "poster.svg",
+		"title": "学术海报",
+		"group": "海报",
+		"titleEn": "Academic poster",
+		"groupEn": "Posters"
+	},
+	{
+		"id": "poster-landscape",
+		"file": "poster-landscape.svg",
+		"title": "横版学术海报",
+		"group": "海报",
+		"titleEn": "Landscape academic poster",
+		"groupEn": "Posters"
+	},
+	{
+		"id": "poster-dark",
+		"file": "poster-dark.svg",
+		"title": "深色标题海报",
+		"group": "海报",
+		"titleEn": "Poster with dark header",
+		"groupEn": "Posters"
+	},
+	{
+		"id": "graphical-abstract",
+		"file": "graphical-abstract.svg",
+		"title": "图形摘要",
+		"group": "论文",
+		"titleEn": "Graphical abstract",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "figure-panels",
+		"file": "figure-panels.svg",
+		"title": "多面板插图",
+		"group": "论文",
+		"titleEn": "Multi-panel figure",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "experiment-design",
+		"file": "experiment-design.svg",
+		"title": "实验设计示意图",
+		"group": "论文",
+		"titleEn": "Experiment design",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "stats-significance",
+		"file": "stats-significance.svg",
+		"title": "显著性柱状图",
+		"group": "论文",
+		"titleEn": "Bar chart with significance",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "model-architecture",
+		"file": "model-architecture.svg",
+		"title": "模型架构图",
+		"group": "论文",
+		"titleEn": "Model architecture",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "pathway",
+		"file": "pathway.svg",
+		"title": "机制通路图",
+		"group": "论文",
+		"titleEn": "Mechanism pathway",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "figure-2x3",
+		"file": "figure-2x3.svg",
+		"title": "2×3 面板插图",
+		"group": "论文",
+		"titleEn": "2×3 panel figure",
+		"groupEn": "Paper figures"
+	},
+	{
+		"id": "flowchart",
+		"file": "flowchart.svg",
+		"title": "研究流程图",
+		"group": "图表",
+		"titleEn": "Research flowchart",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "timeline",
+		"file": "timeline.svg",
+		"title": "研究时间线",
+		"group": "图表",
+		"titleEn": "Research timeline",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "mindmap",
+		"file": "mindmap.svg",
+		"title": "思维导图",
+		"group": "图表",
+		"titleEn": "Mind map",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "venn",
+		"file": "venn.svg",
+		"title": "三集合韦恩图",
+		"group": "图表",
+		"titleEn": "Three-set Venn diagram",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "comparison-table",
+		"file": "comparison-table.svg",
+		"title": "方法对比表",
+		"group": "图表",
+		"titleEn": "Method comparison table",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "prisma",
+		"file": "prisma.svg",
+		"title": "PRISMA 筛选流程",
+		"group": "图表",
+		"titleEn": "PRISMA flow diagram",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "gantt",
+		"file": "gantt.svg",
+		"title": "研究计划甘特图",
+		"group": "图表",
+		"titleEn": "Research plan Gantt chart",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "quadrant",
+		"file": "quadrant.svg",
+		"title": "2×2 象限图",
+		"group": "图表",
+		"titleEn": "2×2 quadrant chart",
+		"groupEn": "Diagrams"
+	},
+	{
+		"id": "slide-cover",
+		"file": "slide-cover.svg",
+		"title": "汇报封面 16:9",
+		"group": "演示",
+		"titleEn": "Talk cover 16:9",
+		"groupEn": "Slides"
+	},
+	{
+		"id": "slide-section",
+		"file": "slide-section.svg",
+		"title": "章节页 16:9",
+		"group": "演示",
+		"titleEn": "Section slide 16:9",
+		"groupEn": "Slides"
+	},
+	{
+		"id": "slide-thanks",
+		"file": "slide-thanks.svg",
+		"title": "致谢页 16:9",
+		"group": "演示",
+		"titleEn": "Thank-you slide 16:9",
+		"groupEn": "Slides"
+	},
+	{
+		"id": "slide-conclusion",
+		"file": "slide-conclusion.svg",
+		"title": "结论页 16:9",
+		"group": "演示",
+		"titleEn": "Conclusion slide 16:9",
+		"groupEn": "Slides"
+	},
+	{
+		"id": "social-card",
+		"file": "social-card.svg",
+		"title": "论文分享卡片",
+		"group": "社交",
+		"titleEn": "Paper share card",
+		"groupEn": "Social"
+	},
+	{
+		"id": "xiaohongshu",
+		"file": "xiaohongshu.svg",
+		"title": "小红书竖版卡片",
+		"group": "社交",
+		"titleEn": "Xiaohongshu portrait card",
+		"groupEn": "Social"
+	},
+	{
+		"id": "wechat-cover",
+		"file": "wechat-cover.svg",
+		"title": "公众号封面",
+		"group": "社交",
+		"titleEn": "WeChat article cover",
+		"groupEn": "Social"
+	}
+]

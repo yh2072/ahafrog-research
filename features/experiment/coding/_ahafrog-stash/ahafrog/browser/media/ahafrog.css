@@ -1,0 +1,274 @@
+/*--------------------------------------------------------------------------------------
+ *  Copyright 2026 Ahafrog. All rights reserved.
+ *  Licensed under the Apache License, Version 2.0. See LICENSE.txt for more information.
+ *--------------------------------------------------------------------------------------*/
+
+.monaco-editor .ahafrog-sweepIdxBG {
+	background-color: var(--vscode-ahafrog-sweepIdxBG);
+}
+
+.monaco-editor .ahafrog-walkthrough-line {
+	background-color: rgba(255, 229, 102, 0.22);
+}
+
+.ahafrog-sweepBG {
+	background-color: var(--vscode-ahafrog-sweepBG);
+}
+
+.ahafrog-highlightBG {
+	background-color: var(--vscode-ahafrog-highlightBG);
+}
+
+.ahafrog-greenBG {
+	background-color: var(--vscode-ahafrog-greenBG);
+}
+
+.ahafrog-redBG {
+	background-color: var(--vscode-ahafrog-redBG);
+}
+
+
+/* Renamed from ahafrog-watermark-button to ahafrog-openfolder-button */
+.ahafrog-openfolder-button {
+	padding: 10px 24px;
+	background-color: #afcf69 !important;
+	color: #414b36 !important;
+	border: none;
+	border-radius: 999px !important;
+	outline: none !important;
+	box-shadow: 0 2px 4px rgba(65, 75, 54, 0.05), 0 8px 20px rgba(65, 75, 54, 0.08);
+	cursor: pointer;
+	font-weight: 600;
+	transition: background-color var(--duration-quick, 150ms) var(--ease-soft, ease),
+		transform var(--duration-quick, 150ms) var(--ease-soft, ease),
+		box-shadow var(--duration-quick, 150ms) var(--ease-soft, ease);
+}
+
+.ahafrog-openfolder-button:hover {
+	background-color: #8fb14b !important;
+	transform: translateY(-1px);
+}
+
+.ahafrog-openfolder-button:active {
+	background-color: #8fb14b !important;
+	box-shadow: inset 0 2px 4px rgba(65, 75, 54, 0.12);
+	transform: none;
+}
+
+/* Secondary open-SSH — ink muted, not gray-blue */
+.ahafrog-openssh-button {
+	padding: 10px 24px;
+	background-color: #5c6650 !important;
+	color: #fffdf8 !important;
+	border: none;
+	border-radius: 999px !important;
+	outline: none !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	font-weight: 600;
+	transition: background-color var(--duration-quick, 150ms) var(--ease-soft, ease);
+}
+
+.ahafrog-openssh-button:hover {
+	background-color: #414b36 !important;
+}
+
+.ahafrog-openssh-button:active {
+	background-color: #414b36 !important;
+}
+
+
+.ahafrog-settings-watermark-button {
+	margin: 8px 0;
+	padding: 8px 20px;
+	background-color: var(--vscode-input-background);
+	color: var(--vscode-input-foreground);
+	border: var(--border-control, 1.5px solid var(--sand-100, #ebdac1));
+	border-radius: var(--radius-pill, 999px);
+	outline: none !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	transition: all var(--duration-quick, 150ms) var(--ease-soft, ease);
+}
+
+.ahafrog-settings-watermark-button:hover {
+	filter: brightness(1.05);
+	transform: translateY(-1px);
+}
+
+.ahafrog-settings-watermark-button:active {
+	box-shadow: var(--shadow-press, none);
+	transform: none;
+}
+
+.ahafrog-link {
+	color: var(--text-link, var(--aqua-400, #25a7ae));
+	cursor: pointer;
+	transition: opacity var(--duration-quick, 150ms) var(--ease-soft, ease);
+}
+
+.ahafrog-link:hover {
+	opacity: 80%;
+}
+
+/* Workbench shell styles moved to ahafrog-workbench-shell.css */
+
+/* styles for all containers used by ahafrog */
+.ahafrog-scope {
+	--scrollbar-vertical-width: 8px;
+	--scrollbar-horizontal-height: 6px;
+}
+
+/* Target both ahafrog-scope and all its descendants with scrollbars */
+.ahafrog-scope,
+.ahafrog-scope * {
+	scrollbar-width: thin !important;
+	scrollbar-color: var(--ahafrog-bg-1) var(--ahafrog-bg-3) !important;
+	/* For Firefox */
+}
+
+.ahafrog-scope::-webkit-scrollbar,
+.ahafrog-scope *::-webkit-scrollbar {
+	width: var(--scrollbar-vertical-width) !important;
+	height: var(--scrollbar-horizontal-height) !important;
+	background-color: var(--ahafrog-bg-3) !important;
+}
+
+.ahafrog-scope::-webkit-scrollbar-thumb,
+.ahafrog-scope *::-webkit-scrollbar-thumb {
+	background-color: var(--ahafrog-bg-1) !important;
+	border-radius: var(--radius-sm, 10px) !important;
+	border: none !important;
+	-webkit-box-shadow: none !important;
+	box-shadow: none !important;
+}
+
+.ahafrog-scope::-webkit-scrollbar-thumb:hover,
+.ahafrog-scope *::-webkit-scrollbar-thumb:hover {
+	background-color: var(--ahafrog-bg-1) !important;
+	filter: brightness(1.1) !important;
+}
+
+.ahafrog-scope::-webkit-scrollbar-thumb:active,
+.ahafrog-scope *::-webkit-scrollbar-thumb:active {
+	background-color: var(--ahafrog-bg-1) !important;
+	filter: brightness(1.2) !important;
+}
+
+.ahafrog-scope::-webkit-scrollbar-track,
+.ahafrog-scope *::-webkit-scrollbar-track {
+	background-color: var(--ahafrog-bg-3) !important;
+	border: none !important;
+}
+
+.ahafrog-scope::-webkit-scrollbar-corner,
+.ahafrog-scope *::-webkit-scrollbar-corner {
+	background-color: var(--ahafrog-bg-3) !important;
+}
+
+/* Add ahafrog-scrollable-element styles to match */
+.ahafrog-scrollable-element {
+	background-color: var(--vscode-editor-background);
+	--scrollbar-vertical-width: 14px;
+	--scrollbar-horizontal-height: 6px;
+	overflow: auto;
+	/* Ensure scrollbars are shown when needed */
+}
+
+.ahafrog-scrollable-element,
+.ahafrog-scrollable-element * {
+	scrollbar-width: thin !important;
+	/* For Firefox */
+	scrollbar-color: var(--ahafrog-bg-1) var(--ahafrog-bg-3) !important;
+	/* For Firefox */
+}
+
+.ahafrog-scrollable-element::-webkit-scrollbar,
+.ahafrog-scrollable-element *::-webkit-scrollbar {
+	width: var(--scrollbar-vertical-width) !important;
+	height: var(--scrollbar-horizontal-height) !important;
+	background-color: var(--ahafrog-bg-3) !important;
+}
+
+.ahafrog-scrollable-element::-webkit-scrollbar-thumb,
+.ahafrog-scrollable-element *::-webkit-scrollbar-thumb {
+	background-color: var(--ahafrog-bg-1) !important;
+	border-radius: var(--radius-sm, 10px) !important;
+	border: none !important;
+	-webkit-box-shadow: none !important;
+	box-shadow: none !important;
+}
+
+.ahafrog-scrollable-element::-webkit-scrollbar-thumb:hover,
+.ahafrog-scrollable-element *::-webkit-scrollbar-thumb:hover {
+	background-color: var(--ahafrog-bg-1) !important;
+	filter: brightness(1.1) !important;
+}
+
+.ahafrog-scrollable-element::-webkit-scrollbar-thumb:active,
+.ahafrog-scrollable-element *::-webkit-scrollbar-thumb:active {
+	background-color: var(--ahafrog-bg-1) !important;
+	filter: brightness(1.2) !important;
+}
+
+.ahafrog-scrollable-element::-webkit-scrollbar-track,
+.ahafrog-scrollable-element *::-webkit-scrollbar-track {
+	background-color: var(--ahafrog-bg-3) !important;
+	border: none !important;
+}
+
+.ahafrog-scrollable-element::-webkit-scrollbar-corner,
+.ahafrog-scrollable-element *::-webkit-scrollbar-corner {
+	background-color: var(--ahafrog-bg-3) !important;
+}
+
+/* Chat dock: visible scrollbar (bg-1 on bg-3 is too low-contrast).
+   Prefer always-visible classic bars where the UA allows -- overlay
+   scrollbars make the pane look "unscrollable" even when content overflows. */
+.ahafrog-chat-scroll {
+	--scrollbar-vertical-width: 10px;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	scrollbar-gutter: stable;
+}
+
+.ahafrog-chat-scroll,
+.ahafrog-chat-scroll * {
+	scrollbar-width: thin !important;
+	scrollbar-color: var(--ahafrog-fg-3, #7d856e) var(--ahafrog-bg-3) !important;
+}
+
+.ahafrog-chat-scroll::-webkit-scrollbar,
+.ahafrog-chat-scroll *::-webkit-scrollbar {
+	width: var(--scrollbar-vertical-width) !important;
+	background-color: var(--ahafrog-bg-3) !important;
+}
+
+.ahafrog-chat-scroll::-webkit-scrollbar-thumb,
+.ahafrog-chat-scroll *::-webkit-scrollbar-thumb {
+	background-color: var(--ahafrog-fg-3, #7d856e) !important;
+	border-radius: var(--radius-sm, 10px) !important;
+	border: none !important;
+}
+
+.ahafrog-chat-scroll::-webkit-scrollbar-thumb:hover,
+.ahafrog-chat-scroll *::-webkit-scrollbar-thumb:hover {
+	background-color: var(--ahafrog-fg-2, #5c6650) !important;
+	filter: none !important;
+}
+
+.ahafrog-chat-scroll::-webkit-scrollbar-track,
+.ahafrog-chat-scroll *::-webkit-scrollbar-track {
+	background-color: var(--ahafrog-bg-3) !important;
+}
+
+/* Gecko embed (Zotero tab): ::-webkit-scrollbar rules above do nothing in
+   Firefox, whose classic scrollbars reserve fat layout gutters. Slim every
+   native scrollbar in the workbench. */
+.monaco-workbench,
+.monaco-workbench * {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--vscode-editor-foreground, #666) 35%, transparent) transparent;
+}
